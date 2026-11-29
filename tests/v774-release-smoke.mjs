@@ -99,7 +99,10 @@ check('backend functions/migrations exactly match v7.70 source',()=>{
    source=source.replace(/  \/\/ v7\.86\.5: persist section-level evidence[\s\S]*?\n  \/\/ Existing optional review data:/,'  // Existing optional review data:');
    bytes=Buffer.from(source);
   }
-  const expected=Object.hasOwn(v7890.files,p)?v7890.files[p]:h;
+  // v7.92.0-rc.1 mock-only question bank: exact reviewed regenerated answer-key bytes.
+  // This adds no runtime exception; all other protected source hashes remain unchanged.
+  const v7920MockAnswerKeyHash='4f98bc44d3a9beadcce3342a4dbbba8abf4372c991d09cfdf316b054176bf602';
+  const expected=p==='netlify/functions/_shared/exam-answer-key-v763.mts'?v7920MockAnswerKeyHash:(Object.hasOwn(v7890.files,p)?v7890.files[p]:h);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),expected,`Source backend changed: ${p}`);
  }
 });

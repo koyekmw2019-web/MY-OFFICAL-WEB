@@ -47,6 +47,9 @@ home=home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,(block)=>{
  return block;
 });
 assert.equal(removed,3,'Exactly three legacy exam script blocks should be removed');
+// Question-bank expansion belongs only to the dedicated Exam Center; allow its cache-busting query.
+home=home.replace(/<script\b[^>]*\bsrc="\/assets\/yk-ssw-mock-candidates-v7920\.js(?:\?[^"]*)?"[^>]*><\/script>(?:\r?\n)?/gi,'');
+assert(!home.includes('/assets/yk-ssw-mock-candidates-v7920.js'),'SSW candidate asset must not load on Home');
 const examOnly=/^(?:assets\/(?:yk-jlpt-furigana-v766|jlpt-chokuzen-bank-v750|jlpt-chokuzen-v750|jlpt-native-mock-bank-v752|jlpt-scoring-v755|jlpt-native-v750)\.js|\/assets\/yk-exam-autosave-v761\.js)$/;
 home=home.replace(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/gi,(block,src)=>examOnly.test(src)?'':block);
 home=home.replace(/<link\s+rel="stylesheet"\s+href="(?:assets\/jlpt-native-v750\.css|\/assets\/yk-exam-autosave-v761\.css)"\s*\/?\s*>/gi,'');
