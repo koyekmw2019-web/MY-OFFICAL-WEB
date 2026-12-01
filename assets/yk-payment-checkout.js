@@ -1,8 +1,9 @@
 window.YKPaymentCheckout=async function checkoutPayment(k,{requireAuth,PLANS,v737Lang,overlay,api,esc,$,showAuthError,save,LS_PENDING,syncStatus,v737Localize}){
-  if(!document.getElementById("yk-dual-payment-css")){const link=document.createElement("link");link.id="yk-dual-payment-css";link.rel="stylesheet";link.href="/assets/yk-payment-checkout.css?v=mmkqa1";document.head.appendChild(link)}
+  if(!document.getElementById("yk-dual-payment-css")){const link=document.createElement("link");link.id="yk-dual-payment-css";link.rel="stylesheet";link.href="/assets/yk-payment-checkout.css?v=mmkfixed1";document.head.appendChild(link)}
   const user=await requireAuth('Please login before purchasing an exam plan.');if(!user)return;
   const p=PLANS[k];if(!p)return;
   const lang=v737Lang(),tr=(en,my,ja)=>lang==='my'?my:lang==='ja'?ja:en;
+  const planLabel=({week:tr('1 Week','၁ ပတ်','1週間'),month:tr('1 Month','၁ လ','1か月'),'3months':tr('3 Months','၃ လ','3か月'),year:tr('1 Year','၁ နှစ်','1年')})[k]||p.name;
   const o=overlay(`<div class="exam-v728-modal-head"><h3>Checkout · ${p.name}</h3><button class="exam-v728-close">✕</button></div><div class="exam-pending-v728"><div class="big">⏳</div><p>Loading secure bank details…</p></div>`);
   const modal=o.querySelector('.exam-v728-modal');
   try{
@@ -11,7 +12,7 @@ window.YKPaymentCheckout=async function checkoutPayment(k,{requireAuth,PLANS,v73
     const banks=Array.isArray(data?.banks)?data.banks:[];
     if(!banks.length&&!data?.mmkAvailable)throw new Error('Bank details are not configured yet.');
     const opts=banks.map((b,i)=>`<option value="${esc(b.bank||b.name||b.key||'')}">${esc(b.bank||b.name||b.key||`Bank ${i+1}`)}</option>`).join('');
-    modal.innerHTML=`<div class="exam-v728-modal-head"><h3>Checkout · ${p.name}</h3><button class="exam-v728-close">✕</button></div><div class="exam-checkout-v728"><div class="exam-checkout-box"><h4>Selected Plan</h4><p><b>${p.name} — ¥${p.price.toLocaleString()}</b><br>Access starts when Admin approves your receipt.</p></div>
+    modal.innerHTML=`<div class="exam-v728-modal-head"><h3>Checkout · ${p.name}</h3><button class="exam-v728-close">✕</button></div><div class="exam-checkout-v728"><div class="exam-checkout-box"><h4>Selected Plan</h4><p><b id="paySelectedAmount">${p.name} — ¥${p.price.toLocaleString()}</b><br>Access starts when Admin approves your receipt.</p></div>
     <div class="exam-checkout-box yk-payment-methods"><h4>${tr('Payment method','ငွေပေးချေမည့်နည်းလမ်း','お支払い方法')}</h4><div class="yk-pay-choices" role="group" aria-label="Payment method">${banks.length?'<button type="button" id="payJPY" aria-pressed="true">🇯🇵 Japan Bank <small>JPY</small></button>':''}${data.mmkAvailable?'<button type="button" id="payMMK" aria-pressed="false"><img src="/assets/cb-pay-logo.jpg" alt="" width="32" height="32"> CB Pay <small>MMK</small></button>':''}</div>
     <div id="payJPDetails"><select id="payBank" class="bank-select-v735" aria-label="Bank">${opts}</select><div id="payBankDetails" class="exam-bank-placeholder bank-details-v735"></div></div>
     <div id="payMMKDetails" hidden aria-live="polite"></div><ol class="payment-steps-v737"><li>Transfer the exact plan amount to the selected bank account.</li><li>Save the transfer receipt or screenshot.</li><li>Upload the receipt below and submit the request.</li><li>Wait for Admin approval. Paid access starts at the approval time.</li></ol></div>
@@ -30,23 +31,24 @@ window.YKPaymentCheckout=async function checkoutPayment(k,{requireAuth,PLANS,v73
     const renderQuote=()=>{
       const {quote:q,destination:d}=issued;
       const expired=Date.now()>q.expiresAt;
-      cb.innerHTML=`<div class="yk-pay-rate"><small>SBI Remit · ${tr('Bank transfer reference rate','ဘဏ်ငွေလွှဲ ရည်ညွှန်းနှုန်း','銀行口座宛参考レート')}</small><b>¥1 = ${esc(q.rate)} MMK</b><small>${tr('Rate updated','နှုန်းထား Update','レート更新')}: ${esc(time(q.rateUpdatedAt))}</small><div class="yk-pay-amount"><span>${tr('Exact amount to transfer','လွှဲရမည့် ငွေပမာဏ','振込金額')}</span><strong>${Number(q.amountMMK).toLocaleString('en-US')} MMK</strong><button type="button" id="copyPayAmount">${tr('Copy amount','ငွေပမာဏ ကူးယူရန်','金額コピー')}</button></div><small>${tr('Valid until','နှုန်းထား သက်တမ်း','有効期限')}: ${esc(time(q.expiresAt))}</small></div>
+      $('#paySelectedAmount',o).textContent=planLabel+' — '+Number(q.amountMMK).toLocaleString('en-US')+' MMK';
+      cb.innerHTML=`<div class="yk-pay-rate"><small>${q.source==='YKOC Fixed'?tr('Fixed plan price','Plan အလိုက် သတ်မှတ်ဈေးနှုန်း','プラン固定価格'):tr('Locked payment amount','သတ်မှတ်ထားသည့် ငွေပမာဏ','確定振込金額')}</small><div class="yk-pay-amount"><span>${tr('Exact amount to transfer','လွှဲရမည့် ငွေပမာဏ','振込金額')}</span><strong>${Number(q.amountMMK).toLocaleString('en-US')} MMK</strong><button type="button" id="copyPayAmount">${tr('Copy amount','ငွေပမာဏ ကူးယူရန်','金額コピー')}</button></div><small>${tr('Payment details valid until','ငွေလွှဲအချက်အလက် သက်တမ်း','振込情報の有効期限')}: ${esc(time(q.expiresAt))}</small></div>
       <div class="yk-pay-account"><b>CB Pay · Digital Account</b><span>${tr('Account holder','အကောင့်ပိုင်ရှင်','口座名義')}</span><strong>${esc(d.holder)}</strong><span>CB Pay Phone</span><div><b>${esc(d.phone)}</b><button type="button" id="copyPayPhone">Copy</button></div><span>Digital Account Number</span><div><b>${esc(d.number)}</b><button type="button" id="copyPayAccount">Copy</button></div></div>
-      <p class="payment-hint-v737">${expired?tr('Quote expired. If you already paid before expiry, upload the original receipt for Admin review. Do not transfer again.','နှုန်းသက်တမ်းကုန်ပါပြီ။ သက်တမ်းအတွင်း လွှဲပြီးပါက မူရင်းပြေစာတင်ပါ။ ထပ်မလွှဲပါနှင့်။','有効期限切れ。期限内に振込済みの場合は領収書を提出してください。再振込しないでください。'):tr('Transfer directly to CB Pay.','CB Pay သို့ တိုက်ရိုက်လွှဲပါ။','CB Payへ直接お振り込みください。')}</p>
-      <button type="button" id="payRefreshQuote">${tr('Get new quote (not yet paid)','မလွှဲရသေးပါက နှုန်းအသစ်ယူရန်','未振込の場合のみ再計算')}</button>`;
+      <p class="payment-hint-v737">${expired?tr('Payment details expired. If you already paid before expiry, upload the original receipt for Admin review. Do not transfer again.','ငွေလွှဲအချက်အလက် သက်တမ်းကုန်ပါပြီ။ သက်တမ်းအတွင်း လွှဲပြီးပါက မူရင်းပြေစာတင်ပါ။ ထပ်မလွှဲပါနှင့်။','有効期限切れ。期限内に振込済みの場合は領収書を提出してください。再振込しないでください。'):tr('Transfer directly to CB Pay.','CB Pay သို့ တိုက်ရိုက်လွှဲပါ။','CB Payへ直接お振り込みください。')}</p>
+      <button type="button" id="payRefreshQuote">${tr('Refresh payment details (not yet paid)','မလွှဲရသေးပါက ငွေလွှဲအချက်အလက် အသစ်ယူရန်','未振込の場合のみ振込情報を更新')}</button>`;
       bindCopy('copyPayAmount',q.amountMMK);bindCopy('copyPayPhone',d.phone);bindCopy('copyPayAccount',d.number);
       if(expired){['copyPayAmount','copyPayPhone','copyPayAccount'].forEach(id=>{$('#'+id,o).disabled=true})}
-      $('#payRefreshQuote',o).onclick=()=>{if(!confirm(tr('Only refresh if you have NOT transferred. Continue?','ငွေ မလွှဲရသေးမှသာ နှုန်းအသစ်ယူပါ။ ဆက်လုပ်မလား။','未振込の場合のみ更新してください。続行しますか？')))return;issued=null;saveQuote(null);loadQuote()};
+      $('#payRefreshQuote',o).onclick=()=>{if(!confirm(tr('Only refresh if you have NOT transferred. Continue?','ငွေ မလွှဲရသေးမှသာ အချက်အလက် အသစ်ယူပါ။ ဆက်လုပ်မလား။','未振込の場合のみ更新してください。続行しますか？')))return;issued=null;saveQuote(null);loadQuote()};
       setSubmit();
     };
     async function loadQuote(){
-      const run=++sequence;setSubmit();cb.innerHTML='<p>⏳ Loading SBI Remit reference rate…</p>';
+      const run=++sequence;$('#paySelectedAmount',o).textContent=planLabel;setSubmit();cb.innerHTML='<p>⏳ Loading payment details…</p>';
       try{
         const {res,data}=await api('exam-payment-quote',{method:'POST',body:JSON.stringify({plan:k})});
         if(run!==sequence||mode!=='MMK'||!o.classList.contains('open'))return;
-        if(!res.ok||!data?.quote||!data?.token||!data?.destination)throw new Error(data?.error||'Rate unavailable');
+        if(!res.ok||!data?.quote||!data?.token||!data?.destination)throw new Error(data?.error||'Payment details unavailable');
         issued=data;saveQuote(issued);renderQuote();
-      }catch(e){if(run!==sequence||mode!=='MMK')return;issued=null;cb.innerHTML=`<p class="auth-error-v735">${tr('SBI rate is unavailable. Do not transfer yet.','SBI နှုန်းထား မရနိုင်သေးပါ။ ငွေမလွှဲပါနှင့်။','SBIレートを取得できません。振込しないでください。')}</p><button id="payRetryQuote" type="button">Retry</button>`;$('#payRetryQuote',o).onclick=loadQuote;setSubmit()}
+      }catch(e){if(run!==sequence||mode!=='MMK')return;issued=null;cb.innerHTML=`<p class="auth-error-v735">${tr('CB Pay payment details are unavailable. Do not transfer yet.','CB Pay ငွေလွှဲအချက်အလက် မရနိုင်သေးပါ။ ငွေမလွှဲပါနှင့်။','CB Payの振込情報を取得できません。振込しないでください。')}</p><button id="payRetryQuote" type="button">Retry</button>`;$('#payRetryQuote',o).onclick=loadQuote;setSubmit()}
     }
     function choose(next){
       if(submitting)return;
@@ -54,7 +56,7 @@ window.YKPaymentCheckout=async function checkoutPayment(k,{requireAuth,PLANS,v73
       $('#payJPY',o)?.setAttribute('aria-pressed',String(mode==='JPY'));
       $('#payMMK',o)?.setAttribute('aria-pressed',String(mode==='MMK'));
       $('#payJPDetails',o).hidden=mode!=='JPY';cb.hidden=mode!=='MMK';
-      if(mode==='MMK'){issued=issued||previousQuote();if(issued)renderQuote();else loadQuote()}
+      if(mode==='MMK'){issued=issued||previousQuote();if(issued)renderQuote();else {$('#paySelectedAmount',o).textContent=planLabel;loadQuote()}}else $('#paySelectedAmount',o).textContent=planLabel+' — ¥'+p.price.toLocaleString()
       setSubmit();
     }
     renderBank();sel.onchange=renderBank;
@@ -66,7 +68,7 @@ window.YKPaymentCheckout=async function checkoutPayment(k,{requireAuth,PLANS,v73
       const m=$('#payMsg',o),file=$('#payReceipt',o).files?.[0],date=$('#payDate',o).value;
       m.style.display='block';m.classList.remove('auth-error-v735');
       if(!$('#payName',o).value.trim()||!file){showAuthError(m,'Name and receipt file are required.');return}
-      if(mode==='MMK'&&(!issued||!date)){showAuthError(m,tr('A valid quote and transfer date are required.','သတ်မှတ်ထားသောနှုန်းနှင့် ငွေလွှဲရက် လိုအပ်ပါတယ်။','有効な見積もりと振込日が必要です。'));return}
+      if(mode==='MMK'&&(!issued||!date)){showAuthError(m,tr('A valid quote and transfer date are required.','ငွေလွှဲအချက်အလက်နှင့် ငွေလွှဲရက် လိုအပ်ပါတယ်။','有効な見積もりと振込日が必要です。'));return}
       const fd=new FormData();fd.append('plan',k);fd.append('name',$('#payName',o).value.trim());fd.append('bank',mode==='MMK'?'cb-pay-mmk':sel.value);fd.append('transferDate',date);fd.append('receipt',file);if(mode==='MMK')fd.append('quoteToken',issued.token);
       submitting=true;setSubmit();m.textContent='Uploading receipt…';
       try{

@@ -89,6 +89,10 @@ for (const asset of ['yk-v7891-dictionary-hotfix.css','yk-v7892-navigation.css',
 let accessCardPages=0;
 for (const page of walk(dist)) {
  let body=readFileSync(page,'utf8');
+ // Payment asset versions are isolated to generated checkout/dashboard routes.
+ body=body.replaceAll('yk-payment-checkout.js?v=mmkqa1','yk-payment-checkout.js?v=mmkfixed1')
+   .replaceAll('yk-dashboard-v758.js?v=7912-fix04','yk-dashboard-v758.js?v=7912-fix04-mmkfixed1');
+
  // Match the original Exam Access markup, regardless of additional classes.
  if(body.includes('class="exam-access-card"')){
    assert(body.includes("<div class=\"exam-access-actions\"><button id=\"examAccountV735\">👤 Login / Register</button><button id=\"examStudentVerifyV728\">🎓 Student Verify</button><button class=\"primary\" id=\"examPlansV728\">💳 View Plans</button></div>"),'Expected original Exam Access buttons in '+page);
@@ -147,3 +151,6 @@ await import('./apply-exam-start-ui.mjs');
 
 await import('../tests/exam-start-ui.release.mjs');
 
+
+// TEMPORARY QA ONLY: guarded fixture, remove after fixed-payment visual check.
+await import('../qa/payment-fixed/build-preview.mjs');

@@ -19,7 +19,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(DIST)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
 prices={'week':1000,'month':2000,'3months':3000,'year':5000}
-amounts={'week':28774,'month':57547,'3months':86321,'year':143867}
+amounts={'week':30000,'month':60000,'3months':90000,'year':150000}
 dest={'bank':'CB Pay','key':'cb-pay-mmk','currency':'MMK','type':'Digital Account','holder':'QA TEST ONLY — DO NOT TRANSFER','phone':'09000000000','number':'0000-0000-0000-0000'}
 def stamp(dt): return dt.isoformat().replace('+00:00','Z')
 def check(width,lang,theme,plan,mode,b):
@@ -35,13 +35,13 @@ def check(width,lang,theme,plan,mode,b):
         if p.startswith('/.netlify/functions/'):
             ep=p.split('/')[-1]
             if ep=='exam-status':return r.fulfill(json={'authenticated':True,'email':'qa@example.invalid','roles':[],'student':None,'paid':None,'pendingPayment':None,'freeUsedTypes':['truck']})
-            if ep=='exam-bank-details':return r.fulfill(json={'banks':[{'bank':'QA Japan Bank','holder':'QA TEST','number':'0000000','type':'Ordinary'}],'mmkAvailable':state['available']})
+            if ep=='exam-bank-details':return r.fulfill(json={'banks':[{'bank':'QA Japan Bank','holder':'QA TEST','number':'0000000','type':'Ordinary'}],'mmkAvailable':state['available'],'mmkPrices':amounts if state['available'] else None})
             if ep=='exam-payment-quote':
                 state['quote_calls']+=1
                 assert r.request.method=='POST'
-                if state['fail']:return r.fulfill(status=503,json={'error':'QA rate unavailable'})
+                if state['fail']:return r.fulfill(status=503,json={'error':'QA payment details unavailable'})
                 k=r.request.post_data_json['plan']; now=datetime.now(timezone.utc)
-                quote={'id':'qa-only','plan':k,'currency':'MMK','amountYen':prices[k],'amountMMK':amounts[k],'rate':'28.773400','source':'SBI Remit','rateUpdatedAt':stamp(now),'issuedAt':int(now.timestamp()*1000),'expiresAt':int((now+timedelta(minutes=30)).timestamp()*1000)}
+                quote={'id':'qa-only','plan':k,'currency':'MMK','amountYen':prices[k],'amountMMK':amounts[k],'source':'YKOC Fixed','priceVersion':'2026-12-01-fixed-v1','issuedAt':int(now.timestamp()*1000),'expiresAt':int((now+timedelta(minutes=30)).timestamp()*1000)}
                 return r.fulfill(json={'quote':quote,'destination':dest,'token':'QA-SIMULATED-TOKEN'})
             if ep=='exam-payment-submit':
                 state['submit'].append(r.request.post_data)
@@ -54,6 +54,10 @@ def check(width,lang,theme,plan,mode,b):
         p.wait_for_function('!!window.YKExamAccess')
         p.wait_for_function("document.documentElement.getAttribute('data-yk-ui-theme')==="+json.dumps(theme))
         p.evaluate('window.YKExamAccess.planModal()')
+        if mode!='jp-only':
+            p.wait_for_function("Array.from(document.querySelectorAll('[data-mmk-plan-price]')).filter(e=>!e.hidden).length===4")
+            for key,amount in amounts.items():
+                assert f'{amount:,} MMK' in p.locator(f'[data-plan="{key}"] [data-mmk-plan-price]').inner_text()
         p.locator(f'#examV728Overlay [data-plan="{plan}"]').click()
         p.locator('#payBank').wait_for()
         p.wait_for_function("document.querySelector('#yk-dual-payment-css')?.sheet")
@@ -68,6 +72,9 @@ def check(width,lang,theme,plan,mode,b):
                 state['fail']=False;p.locator('#payRetryQuote').click()
             p.locator('#copyPayAmount').wait_for()
             assert f'{amounts[plan]:,} MMK' in p.locator('#payMMKDetails').inner_text()
+            assert f'{amounts[plan]:,} MMK' in p.locator('#paySelectedAmount').inner_text()
+            assert 'SBI' not in p.locator('#payMMKDetails').inner_text()
+            assert 'undefined' not in p.locator('#payMMKDetails').inner_text()
             assert 'QA TEST ONLY' in p.locator('#payMMKDetails').inner_text()
             assert p.locator('#paySubmit').is_enabled()
             p.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.__qaCopied=v}}})")

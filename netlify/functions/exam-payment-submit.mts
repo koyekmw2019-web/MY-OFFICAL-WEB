@@ -26,7 +26,7 @@ export default async (req: Request) => {
       verifyRequestOrigin(req);
       try {
         // Already issued quotes may be submitted during the receipt grace period,
-        // even if a newer rate is available or new MMK quotes are disabled.
+        // even if the plan price changes or new MMK quotes are disabled.
         quote = verifyQuote(String(form.get("quoteToken") || ""),user.id,plan,env("EXAM_PAYMENT_QUOTE_SECRET") || "");
       } catch { return Response.json({error:"Invalid or expired CB Pay quote. If already transferred, contact Admin."},{status:400}); }
       if (!await quoteSchemaReady(db)) return Response.json({error:"Myanmar payment is temporarily unavailable"},{status:503});
@@ -67,7 +67,7 @@ export default async (req: Request) => {
     }
     // A mail outage must not cause a successful request to be resubmitted.
     let email;
-    try { email = await sendAdminPaymentEmail({id:row.id,name,email:user.email ?? "",plan,amount:PLAN_PRICE[plan],transferDate,amountMMK:quote?.amountMMK,rate:quote?.rate,lateSubmission}); }
+    try { email = await sendAdminPaymentEmail({id:row.id,name,email:user.email ?? "",plan,amount:PLAN_PRICE[plan],transferDate,amountMMK:quote?.amountMMK,pricingSource:quote?.source,rate:quote?.rate,lateSubmission}); }
     catch { email={sent:false,reason:"email_unavailable"}; }
     return Response.json({ok:true,paymentId:row.id,status:"pending",adminEmailNotification:email,lateSubmission});
 

@@ -1,7 +1,7 @@
 import { getDatabase } from "@netlify/database";
 import { verifyRequestOrigin } from "@netlify/identity";
 import { requireAdmin, asResponse } from "./_shared/auth.mts";
-import { CB_PAY_KEY, calculateMMK } from './_shared/payment-quote.mts';
+import { CB_PAY_KEY, validStoredQuote } from './_shared/payment-quote.mts';
 import { PLAN_DAYS } from "./_shared/security.mts";
 
 /** Uses the existing exam_payment_requests table. A delete hides the request
@@ -44,8 +44,7 @@ export default async (req: Request) => {
       }
       if (p.bank_key === CB_PAY_KEY) {
         const q=p.payment_quote;
-        if (!q || q.currency !== "MMK" || q.amountMMK !== calculateMMK(p.plan_code,q.rate) ||
-            q.amountYen !== p.amount_yen || body.confirmedMMK !== q.amountMMK) {
+        if (!validStoredQuote(q,p.plan_code,p.amount_yen) || body.confirmedMMK !== q.amountMMK) {
           await client.query("ROLLBACK");
           return Response.json({error:"Confirm the exact CB Pay amount against the receipt before approving."},{status:400});
         }

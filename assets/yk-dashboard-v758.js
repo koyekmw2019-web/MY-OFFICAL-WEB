@@ -8,7 +8,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const when=x=>{if(!x)return '—';const d=new Date(x);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('ja-JP')};
 const money=x=>'¥'+Number(x||0).toLocaleString('ja-JP');
 const paymentMoney=p=>p.payment_quote?.currency==='MMK'?Number(p.payment_quote.amountMMK).toLocaleString('en-US')+' MMK ('+money(p.amount_yen)+')':money(p.amount_yen);
-const paymentRate=p=>p.payment_quote?.currency==='MMK'?'<br>SBI rate: ¥1 = '+esc(p.payment_quote.rate)+' MMK · '+esc(p.payment_quote.rateUpdatedAt)+(p.payment_quote.lateSubmission?'<br>⚠ Late receipt: verify transfer was within original quote validity.':''):'';
+const paymentRate=p=>p.payment_quote?.currency==='MMK'?(p.payment_quote.source==='SBI Remit'?'<br>Historical exchange quote: ¥1 = '+esc(p.payment_quote.rate)+' MMK · '+esc(p.payment_quote.rateUpdatedAt):'<br>Fixed MMK plan price')+(p.payment_quote.lateSubmission?'<br>⚠ Late receipt: verify transfer was within original payment validity.':''):'';
 const badge=x=>`<span class="tag ${esc(x)}">${esc(x)}</span>`;
 const status=(text,error=false)=>{message.hidden=!text;message.textContent=text||'';message.classList.toggle('error',error)};
 function cards(items){return `<div class="stats">${items.map(x=>`<div class="stat"><span>${esc(x[0])}</span><b>${esc(x[1]??'—')}</b></div>`).join('')}</div>`}
