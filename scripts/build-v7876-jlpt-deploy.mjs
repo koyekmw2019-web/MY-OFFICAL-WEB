@@ -32,7 +32,7 @@ const guestGuide = 'STUDYING WITH YE KUN students can use the exams free after S
 const miniPattern = /<div class="exam-plan-mini" id="examPlanMiniV739">[\s\S]*?<\/div>/g;
 const modalBlock = `function planModal(){
   const cards=Object.entries(PLANS).map(([k,p])=>\`<button type="button" class="exam-plan-card-v728" data-plan="\${k}" aria-label="\${p.name} ¥\${p.price.toLocaleString()}"><small>\${p.name}</small><b>¥\${p.price.toLocaleString()}</b><span>Select to purchase this plan</span></button>\`).join('');
-  const o=overlay(\`<div class="exam-v728-modal-head"><h3>💳 Exam Plans</h3><button class="exam-v728-close">✕</button></div><p class="yk88-plan-instruction">To buy a plan, select the plan you want below. Then follow the bank transfer steps.</p><div class="exam-plans-v728">\${cards}</div><div class="exam-backend-note-v728">Access begins only after an Admin approves the payment receipt.</div>\`);
+  const o=overlay(\`<div class="exam-v728-modal-head"><h3>💳 Exam Plans</h3><button class="exam-v728-close">✕</button></div><p class="yk88-plan-instruction">To buy a plan, select the plan you want below. Then follow the bank transfer steps.</p><p class="yk88-plan-instruction yk88-plan-mmk">When CB Pay (MMK) is available, choose it to pay in Myanmar kyat. The transfer amount is automatically calculated using the current exchange rate.</p><div class="exam-plans-v728">\${cards}</div><div class="exam-backend-note-v728">Access begins only after an Admin approves the payment receipt.</div>\`);
   $$('[data-plan]',o).forEach(c=>c.onclick=()=>checkout(c.dataset.plan));
 }
 `;
@@ -41,6 +41,7 @@ Object.assign(V737_TEXT.my,{
  'Open All Lessons ↗':'သင်ခန်းစာအားလုံး ဖွင့်ရန် ↗',
  '${guestGuide}':'STUDYING WITH YE KUN သင်တန်းသားဖြစ်ပါက Student Verify ဖြင့် အတည်ပြုပြီး သင်တန်းသက်တမ်းရှိနေစဉ် စာမေးပွဲများကို အခမဲ့ အသုံးပြုနိုင်ပါတယ်။ သင်တန်းသားမဟုတ်ပါက စာမေးပွဲအမျိုးအစားတစ်ခုလျှင် အခမဲ့ ၁ ကြိမ် ဖြေဆိုနိုင်ပြီး ထပ်မံလေ့ကျင့်ရန် View Plans မှ Plan ကို ရွေးချယ်ဝယ်ယူနိုင်ပါတယ်။',
  'To buy a plan, select the plan you want below. Then follow the bank transfer steps.':'Plan ဝယ်ယူရန် အောက်ပါ Plan များထဲမှ မိမိလိုချင်သော Plan ကို နှိပ်ပြီး ရွေးချယ်ပါ။ ထို့နောက် ဘဏ်ငွေလွှဲရန် လမ်းညွှန်ချက်များအတိုင်း ဆက်လုပ်ပါ။',
+ 'When CB Pay (MMK) is available, choose it to pay in Myanmar kyat. The transfer amount is automatically calculated using the current exchange rate.':'CB Pay (MMK) ရွေးချယ်နိုင်ပါက မြန်မာကျပ်ဖြင့် ပေးချေနိုင်ပါတယ်။ လွှဲရမည့် ကျပ်ငွေပမာဏကို လက်ရှိငွေလဲနှုန်းအတိုင်း အလိုအလျောက်တွက်ပြပေးပါမယ်။',
  'Select to purchase this plan':'ဒီ Plan ကို ဝယ်ယူရန် နှိပ်ပါ',
  'Access begins only after an Admin approves the payment receipt.':'ငွေလွှဲပြေစာကို Admin က အတည်ပြုပြီးမှသာ Access စတင်အသုံးပြုနိုင်ပါမယ်။'
 });
@@ -48,6 +49,7 @@ Object.assign(V737_TEXT.ja,{
  'Open All Lessons ↗':'すべてのレッスンを開く ↗',
  '${guestGuide}':'STUDYING WITH YE KUN の受講生は在籍期間内に学生認証をすると試験を無料で利用できます。受講生以外の方は試験種類ごとに1回無料で受けられ、追加練習には「View Plans」から練習用プランを購入できます。',
  'To buy a plan, select the plan you want below. Then follow the bank transfer steps.':'購入したいプランを下から選択し、銀行振込の案内に従って手続きを進めてください。',
+ 'When CB Pay (MMK) is available, choose it to pay in Myanmar kyat. The transfer amount is automatically calculated using the current exchange rate.':'CB Pay（MMK）が利用できる場合は、ミャンマーチャットでお支払いできます。振込金額は現在の為替レートで自動計算されます。',
  'Select to purchase this plan':'このプランを選んで購入',
  'Access begins only after an Admin approves the payment receipt.':'振込明細を管理者が承認した後にアクセスが有効になります。'
 });
