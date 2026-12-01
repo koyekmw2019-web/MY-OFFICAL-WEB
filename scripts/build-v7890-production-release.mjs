@@ -151,6 +151,3 @@ await import('./apply-exam-start-ui.mjs');
 
 await import('../tests/exam-start-ui.release.mjs');
 
-
-// TEMPORARY QA ONLY: guarded fixture, remove after fixed-payment visual check.
-await import('../qa/payment-fixed/build-preview.mjs');

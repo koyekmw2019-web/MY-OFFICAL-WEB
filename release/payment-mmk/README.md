@@ -172,3 +172,16 @@ in the test. Never connect these tests to a hosted DB.
   regression retained for environments with browser installed.
 - Test fixtures contain no real customer accounts, receipt, bank destination,
   live rate, or notification credentials. No external FX requests.
+
+- Existing private QA site deploy `6b0e7a514cc28d7cd9f2a609` of
+  `f82a2e3`: opened exact generated Exam Center through temporary
+  QA-only site/team/SSO guarded fixture. Browser rendered MY instructions,
+  all four plan cards with both prices, individual CB Pay checkouts with
+  30,000 / 60,000 / 90,000 / 150,000 MMK, no SBI rate copy; one-month
+  Japan Bank switch restored ¥2,000. Three additional checkout modal
+  horizontal-overflow checks passed in the browser's current viewport.
+  Fixture API responses, identity, bank details and transfer actions only
+  simulated; no hosted DB writes, real receipt, email or real payment.
+  Not actual mobile-device or actual Identity checkout QA.
+- Remove all temporary fixture files/build hook; final QA deploy must
+  have 25 functions only. Keep activation disabled and main unchanged.
