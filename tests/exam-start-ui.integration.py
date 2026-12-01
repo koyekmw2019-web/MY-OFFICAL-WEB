@@ -77,13 +77,20 @@ def wait(p,fn,timeout=8000):p.wait_for_function(fn,timeout=timeout)
 def check(p,m,t):
  p.goto(origin+endpoint(t),wait_until='domcontentloaded');expect(p,'.yk-start-metrics')
  wait(p,'''()=>document.querySelector('.yk-start-card button[data-yk-resume=false]') && !document.querySelector('.yk-start-card button[data-yk-resume=false]').innerText.includes('/')''')
+ if t=='ordinary_second':
+  toggle=p.locator('#furiganaToggleV7');assert toggle.get_attribute('aria-checked')=='true';toggle.click();assert toggle.get_attribute('aria-checked')=='false'
  p.locator(selector(t)).click()
  live='#examView.open' if t=='ordinary_second' else '#examPanel.active'
  expect(p,live);wait(p,"()=>!document.body.classList.contains('yk-start-scroll-active')")
  answer=('[data-choice]' if t=='ordinary_second' or t.startswith('jlpt') else '[data-v]' if t in ('truck','taxi','bus') else '[data-ma-v]' if t=='maintenance' else '[data-va]')
  if t=='ordinary_second': answer='#examView '+answer
  else:answer='#examPanel '+answer
- expect(p,answer);p.locator(answer).first.click()
+ expect(p,answer)
+ if t=='ordinary_second':
+  assert not p.locator('#rubyToggle').is_checked();assert p.locator('#examView .qtext rt').count()==0
+  p.locator('#rubyToggle').check();assert p.locator('#examView .qtext rt').count()>0
+  p.locator('#rubyToggle').uncheck();assert p.locator('#examView .qtext rt').count()==0
+ p.locator(answer).first.click()
  if t=='truck':p.locator('#examBookmarkV7').click()
  p.wait_for_timeout(700)
  assert m.cp and m.cp['snapshot'] and m.cp['version']>0,(t,'no checkpoint')
@@ -96,11 +103,15 @@ def check(p,m,t):
  wait(p,f'''()=>document.querySelector('{selector(t)}')?.dataset.ykResume==='true' ''')
  close_status=p.locator(selector(t)).get_attribute('data-yk-resume')
  assert close_status=='true',(t,'same-page close did not refresh Resume status')
+ if t=='ordinary_second':assert p.locator('#furiganaToggleV7').get_attribute('aria-checked')=='false'
  if t=='truck':
   p.locator('#examBookmarkListBtnV7').click();expect(p,'#examHistoryPanelV7.open .history-item-v7');
  # Validate after actual reload, not a new attempt.
  p.goto(origin+endpoint(t),wait_until='domcontentloaded');expect(p,'.yk-start-metrics');wait(p,f'''()=>document.querySelector('{selector(t)}')?.dataset.ykResume==='true' ''')
+ if t=='ordinary_second':
+  assert p.locator('#furiganaToggleV7').get_attribute('aria-checked')=='false';p.locator('#furiganaToggleV7').click();assert p.locator('#furiganaToggleV7').get_attribute('aria-checked')=='true'
  p.locator(selector(t)).click();expect(p,live);expect(p,answer)
+ if t=='ordinary_second':assert p.locator('#rubyToggle').is_checked() and p.locator('#examView .qtext rt').count()>0
  assert m.start_count==1,(t,'duplicate attempt')
  assert p.locator(answer+'.selected').count()>=1,(t,'answer not restored',snap)
  assert not p.evaluate("document.body.classList.contains('yk-start-scroll-active')")

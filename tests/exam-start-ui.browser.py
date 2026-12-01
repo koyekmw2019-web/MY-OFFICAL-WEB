@@ -99,7 +99,9 @@ def outcome(page, typ, role, mode, width, theme):
   page.evaluate("document.querySelector('body > .wrap, main.site-main').scrollTop=0;window.scrollTo(0,0)")
  if typ not in ('ordinary_second','center'):
   assert res['access']==(role not in ('admin','student','paid')),(role,res)
-  toggle=page.locator('#furiganaToggleV7'); before=toggle.get_attribute('aria-checked');toggle.click();page.wait_for_function('(old)=>document.querySelector("#furiganaToggleV7").getAttribute("aria-checked")!==old',arg=before)
+ if typ!='center':
+  toggle=page.locator('#furiganaToggleV7'); assert toggle.is_visible(),(typ,'missing start switch'); before=toggle.get_attribute('aria-checked'); assert before in ('true','false'),(typ,'no switch semantics',before)
+  toggle.scroll_into_view_if_needed();toggle.click();page.wait_for_function('(old)=>document.querySelector("#furiganaToggleV7").getAttribute("aria-checked")!==old',arg=before)
   if typ=='truck' and width==390 and theme=='dark' and role=='admin' and mode=='none':
    page.screenshot(path='truck.png',full_page=False)
  if mode=='conflict':

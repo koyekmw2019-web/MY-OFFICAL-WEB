@@ -8,9 +8,11 @@ for(const p of paths){
  const s=read('dist/'+p);
  assert.match(s,/<body class="[^"]*yk-exam-start-ui"/,p);
  assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=4"').length,2,p);
- assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=3"').length,2,p);
+ assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=4"').length,2,p);
  if(p==='mock-second-license.html'){
   assert(s.includes('id="startSecond"')&&s.includes('yk-ordinary-second-online.js'));
+  assert.equal(s.split('id="furiganaToggleV7"').length,2,'ordinary-second must contain exactly one start switch');
+  assert(s.includes('id="rubyToggle"')&&s.includes('setFurigana(e.target.checked)')&&s.includes("FURIGANA_PREFERENCE='yk_furigana_v7'"),'ordinary-second switch must share the actual question renderer preference');
   assert(!s.includes('QA PREVIEW / NOT PRODUCTION'));
  }else{
   assert(s.includes('id="furiganaToggleV7"')&&s.includes('id="examHistoryBtnV7"')&&s.includes('id="examBookmarkListBtnV7"'));
