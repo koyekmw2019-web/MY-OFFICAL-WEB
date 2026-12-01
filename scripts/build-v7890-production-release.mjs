@@ -141,3 +141,8 @@ await import('./apply-v7912-account-role-fix09.mjs');
 
 // FIX11: correct only the displayed free-attempt copy and one dictionary gloss.
 await import('./apply-v7912-copy-dictionary-fix11.mjs');
+
+// Mobile-first exam start/resume presentation, after the stable release patches.
+await import('./apply-exam-start-ui.mjs');
+
+await import('../tests/exam-start-ui.release.mjs');
