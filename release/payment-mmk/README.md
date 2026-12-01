@@ -143,3 +143,24 @@ in the test. Never connect these tests to a hosted DB.
   MMK activation OFF. A fresh, provenance-verified rate and real isolated
   app Identity checkout/approval are still needed before release. No real
   recipient configured; no production merge or payment migration.
+
+### Real Identity follow-up (16:22 JST)
+
+- Isolated QA site's Identity enabled, Invite-only registration and email
+  confirmation required. Existing QA site/branch reused. No customer accounts
+  or real payment details were accessed. No email sent.
+- Temporary `9c6ac12` / deploy `6b0e758d24d7020db9d6249c`: guarded
+  real Identity/HTTP diagnostic verified unauthenticated bank API returns 401.
+  Setup stopped at Identity settings request with HTTP 502 before creating any
+  synthetic user or accessing payment data. Dashboard confirmed Identity
+  enabled, correct endpoint and zero registered users. One retry returned
+  the same 502. Actual student/admin session, receipt submission and approval
+  through actual Identity cookies therefore remain NOT VERIFIED. The prior
+  14/14 hosted exact-handler fixture tests remain separate evidence.
+- One read-only SBI follow-up returned HTTP 200 but the same last update
+  2026-12-01 14:05:52 (over 120 minutes old). Rejected as stale; no rate quote
+  issued. Neither source verification nor live CB Pay activation is enabled.
+- Temporary synthetic bank variable and signing-secret variable deleted from
+  the isolated QA project; remove diagnostic from branch head and redeploy
+  clean candidate. Keep QA Identity invite-only for future retest. No new QA
+  project/branch, no real transfers, and no main/production release.
