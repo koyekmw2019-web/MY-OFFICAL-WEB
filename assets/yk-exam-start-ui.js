@@ -184,6 +184,25 @@ async function refresh(){
  }catch{/* Guest or offline: original Start / Resume remains usable. */ }
  finally{clearTimeout(watchdog);}
 }
+/* The page stays mounted when an exam is saved and closed. Re-read the
+ * server's checkpoint when the intro becomes visible again, including a
+ * bounded follow-up for a final autosave which is still in flight. This
+ * deliberately does not flush, write, or infer saved answers locally. */
+const panel=$('#examPanel');
+const live=()=>intro?intro.hidden===true:!!panel?.classList.contains('active');
+let wasLive=live(),returnTimers=[];
+function checkReturn(){
+ const running=live();
+ if(running===wasLive)return;
+ wasLive=running;
+ returnTimers.forEach(clearTimeout);returnTimers=[];
+ if(running)return;
+ refresh();
+ returnTimers=[setTimeout(()=>{if(!live()&&!actualConflict)refresh();},900),
+   setTimeout(()=>{if(!live()&&!active&&!actualConflict)refresh();},2500)];
+}
+const returnTarget=intro||panel;
+if(returnTarget)new MutationObserver(checkReturn).observe(returnTarget,{attributes:true,attributeFilter:[intro?'hidden':'class']});
 if(access)new MutationObserver(refresh).observe(access,{attributes:true,attributeFilter:['data-yk-access-state']});
 new MutationObserver(()=>draw(true)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 // Ordinary-second's existing language and finally handlers can rewrite its label.
