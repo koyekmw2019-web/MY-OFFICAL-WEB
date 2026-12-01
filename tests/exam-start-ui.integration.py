@@ -91,7 +91,8 @@ def check(p,m,t):
   p.locator('#rubyToggle').check();assert p.locator('#examView .qtext rt').count()>0
   p.locator('#rubyToggle').uncheck();assert p.locator('#examView .qtext rt').count()==0
  p.locator(answer).first.click()
- if t=='truck':p.locator('#examBookmarkV7').click()
+ if t in ('truck','ordinary_second'):p.locator('#examBookmarkV7').click()
+ if t=='ordinary_second':assert p.locator('#examBookmarkV7').get_attribute('aria-pressed')=='true'
  p.wait_for_timeout(700)
  assert m.cp and m.cp['snapshot'] and m.cp['version']>0,(t,'no checkpoint')
  snap=m.cp['snapshot'];assert m.start_count==1
@@ -104,6 +105,8 @@ def check(p,m,t):
  close_status=p.locator(selector(t)).get_attribute('data-yk-resume')
  assert close_status=='true',(t,'same-page close did not refresh Resume status')
  if t=='ordinary_second':assert p.locator('#furiganaToggleV7').get_attribute('aria-checked')=='false'
+ if t=='ordinary_second':
+  p.locator('#examBookmarkListBtnV7').click();expect(p,'#examHistoryPanelV7 .yk-second-tool-item');p.locator('#examBookmarkListBtnV7').click()
  if t=='truck':
   p.locator('#examBookmarkListBtnV7').click();expect(p,'#examHistoryPanelV7.open .history-item-v7');
  # Validate after actual reload, not a new attempt.
@@ -117,7 +120,9 @@ def check(p,m,t):
  assert not p.evaluate("document.body.classList.contains('yk-start-scroll-active')")
  # Test successful POST on all non-JLPT modes via final question. JLPT phase advancement verified separately.
  if t=='ordinary_second':
+  assert p.locator('#examBookmarkV7').get_attribute('aria-pressed')=='true'
   p.locator('#submitExam').click();expect(p,'#reviewToggle');assert m.attempt['status']=='submitted'
+  p.goto(origin+endpoint(t),wait_until='domcontentloaded');expect(p,'.yk-start-metrics');p.locator('#examHistoryBtnV7').click();expect(p,'#examHistoryPanelV7 .yk-second-score-item');assert '1/100' in p.locator('#examHistoryPanelV7').inner_text()
  elif not t.startswith('jlpt'):
   nxt='#examNext' if t in ('truck','taxi','bus') else '#maintenanceNext' if t=='maintenance' else '#licenseNext'
   sub='#examSubmit' if t in ('truck','taxi','bus') else '#maintenanceSubmit' if t=='maintenance' else '#licenseSubmit'
@@ -173,3 +178,4 @@ with sync_playwright() as pw:
  print('TOTAL',allres,flush=True)
  b.close()
  if any(row[1]=='FAIL' for row in allres):raise SystemExit(1)
+

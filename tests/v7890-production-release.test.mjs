@@ -1,3 +1,5 @@
+import './exam-start-ui.release.mjs';
+import './ordinary-second-toolbar.test.mjs';
 import assert from 'node:assert/strict';
 import {Script} from 'node:vm';
 import {test} from 'node:test';
@@ -334,3 +336,4 @@ test('v7.90.0 QA mobile Home is add-on only and keeps existing site routes',asyn
  const {Script}=await import('node:vm');
  new Script(source,{filename:'yk-v7900-mobile-home.js'});
 });
+

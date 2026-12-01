@@ -100,8 +100,19 @@ def outcome(page, typ, role, mode, width, theme):
  if typ not in ('ordinary_second','center'):
   assert res['access']==(role not in ('admin','student','paid')),(role,res)
  if typ!='center':
+  for id in ('furiganaToggleV7','examHistoryBtnV7','examBookmarkListBtnV7'):
+   assert page.locator('#'+id).is_visible(),(typ,'missing toolbar control',id)
+  row=page.evaluate('''()=>['furiganaToggleV7','examHistoryBtnV7','examBookmarkListBtnV7'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.x,r.y,r.width,r.height]})''')
+  assert max(r[1] for r in row)-min(r[1] for r in row)<2,(typ,'toolbar wrapping',row)
+  assert max(r[2] for r in row)-min(r[2] for r in row)<2,(typ,'toolbar unequal widths',row)
   toggle=page.locator('#furiganaToggleV7'); assert toggle.is_visible(),(typ,'missing start switch'); before=toggle.get_attribute('aria-checked'); assert before in ('true','false'),(typ,'no switch semantics',before)
   toggle.scroll_into_view_if_needed();toggle.click();page.wait_for_function('(old)=>document.querySelector("#furiganaToggleV7").getAttribute("aria-checked")!==old',arg=before)
+  if typ=='ordinary_second':
+   page.locator('#examHistoryBtnV7').click();page.wait_for_selector('#examHistoryPanelV7:not([hidden])')
+   page.wait_for_function("()=>!document.querySelector('#examHistoryPanelV7').innerText.includes('ရယူနေပါသည်')")
+   page.locator('#examHistoryBtnV7').click();assert page.locator('#examHistoryPanelV7').is_hidden()
+   page.locator('#examBookmarkListBtnV7').click();assert page.locator('#examHistoryPanelV7').is_visible()
+   page.locator('#examBookmarkListBtnV7').click();assert page.locator('#examHistoryPanelV7').is_hidden()
   if typ=='truck' and width==390 and theme=='dark' and role=='admin' and mode=='none':
    page.screenshot(path='truck.png',full_page=False)
  if mode=='conflict':
@@ -151,3 +162,4 @@ with sync_playwright() as p:
  pathlib.Path('mobile-results.json').write_text(json.dumps({'pass':results,'fail':fail},ensure_ascii=False,indent=2))
  print('TOTAL',len(results),'PASS',len(fail),'FAIL')
  if fail: raise SystemExit(1)
+

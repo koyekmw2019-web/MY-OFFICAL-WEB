@@ -139,7 +139,7 @@ html[data-yk-ui-theme="light"] :is(.qtext,#examIntro .intro-top p,.qnumber,.qmm,
 <body class="qa-exam-flow yk874-education-menu">
 <!-- SITE_HEADER -->
 <main class="site-main">
-<section id="examIntro"><div class="yk-second-start-tools" aria-label="Exam display settings"><button type="button" id="furiganaToggleV7" class="exam-tool-v7 active" role="switch" aria-checked="true">ふりがな ON</button></div><div class="intro-frame"><a class="intro-back" href="/mock-exams.html">← Exam Center</a><div class="intro-top"><div><small>QA · ဒီစက်ပေါ်တွင်သာ သိမ်းထားမည်</small><h1>普通第二種免許</h1><p>ဒုတိယအမျိုးအစား ယာဉ်မောင်းလိုင်စင်</p></div><img class="intro-cover" src="/assets/yk-second-license-qa-cover.png" alt="第二種免許"></div>
+<section id="examIntro"><div class="exam-feature-row-v7 yk-second-start-tools" aria-label="Exam tools"><button type="button" id="furiganaToggleV7" class="exam-tool-v7 active" role="switch" aria-checked="true">ふりがな ON</button><button type="button" id="examHistoryBtnV7" class="exam-tool-v7" aria-controls="examHistoryPanelV7" aria-expanded="false">↺ Score History</button><button type="button" id="examBookmarkListBtnV7" class="exam-tool-v7" aria-controls="examHistoryPanelV7" aria-expanded="false">★ Bookmarked</button></div><section id="examHistoryPanelV7" class="yk-second-tool-panel" aria-live="polite" hidden></section><div class="intro-frame"><a class="intro-back" href="/mock-exams.html">← Exam Center</a><div class="intro-top"><div><small>QA · ဒီစက်ပေါ်တွင်သာ သိမ်းထားမည်</small><h1>普通第二種免許</h1><p>ဒုတိယအမျိုးအစား ယာဉ်မောင်းလိုင်စင်</p></div><img class="intro-cover" src="/assets/yk-second-license-qa-cover.png" alt="第二種免許"></div>
 <p>95問 · 50分 · 90/100点で合格</p><p>စာမေးပွဲတွင် စာသားမေးခွန်း ၉၀ နှင့် ပုံမေးခွန်း ၅ ခု ပါဝင်သည်။ ပုံတစ်ပုံ၏ အဖြေ ၃ ခုလုံးမှန်လျှင် ၂ မှတ်ရမည်။</p>
 <div class="intro-cta"><button class="ctrl primary" id="startSecond">模擬試験 · စတင် / ဆက်ဖြေရန်</button><button class="ctrl" id="studySecond">学習 · လေ့ကျင့်ရန်</button></div></div></section>
 <section id="examView"></section></main><!-- MOBILE_NAV -->
@@ -154,7 +154,70 @@ function readFurigana(){try{return localStorage.getItem(FURIGANA_PREFERENCE)!=='
 let state=null,clock=null,furigana=readFurigana(),showMyanmar=true;
 const $=q=>document.querySelector(q);
 function syncFuriganaSwitch(){const button=$('#furiganaToggleV7');if(!button)return;button.classList.toggle('active',furigana);button.setAttribute('aria-checked',String(furigana));button.textContent='ふりがな '+(furigana?'ON':'OFF')}
-function setFurigana(enabled){furigana=Boolean(enabled);try{localStorage.setItem(FURIGANA_PREFERENCE,furigana?'on':'off')}catch(_){}syncFuriganaSwitch()}
+function setFurigana(enabled){furigana=Boolean(enabled);try{localStorage.setItem(FURIGANA_PREFERENCE,furigana?'on':'off')}catch(_){}syncFuriganaSwitch();if(secondPanelMode==='bookmarks')drawSecondBookmarks()}
+const SECOND_BOOKMARK_KEY='yk_ordinary_second_bookmarks_v1';
+let secondPanelMode=null;
+const secondText=(my,en,ja)=>({my,en,ja}[document.documentElement?.lang]||my);
+function readSecondBookmarks(){
+ try{const stored=JSON.parse(localStorage.getItem(SECOND_BOOKMARK_KEY)||'[]');
+  return Array.isArray(stored)?[...new Set(stored.filter(id=>typeof id==='string'&&(mapText.has(id)||mapScenes.has(id))))].slice(0,120):[];
+ }catch(_){return []}
+}
+function isSecondBookmarked(id){return readSecondBookmarks().includes(id)}
+function toggleSecondBookmark(id){
+ if(!mapText.has(id)&&!mapScenes.has(id))return false;
+ const list=readSecondBookmarks(),next=list.includes(id)?list.filter(v=>v!==id):[id,...list].slice(0,120);
+ try{localStorage.setItem(SECOND_BOOKMARK_KEY,JSON.stringify(next));return true}catch(_){return false}
+}
+function removeSecondBookmark(id){try{localStorage.setItem(SECOND_BOOKMARK_KEY,JSON.stringify(readSecondBookmarks().filter(v=>v!==id)));return true}catch(_){return false}}
+function secondBookmarkLabel(id){return isSecondBookmarked(id)?'★ Bookmarked':'☆ Bookmark'}
+function syncSecondBookmarkButton(id){
+ const button=$('#examBookmarkV7');if(!button)return;
+ button.textContent=secondBookmarkLabel(id);button.setAttribute('aria-pressed',String(isSecondBookmarked(id)));
+}
+function secondPanel(mode){
+ secondPanelMode=mode;
+ const panel=$('#examHistoryPanelV7');if(!panel)return null;
+ panel.hidden=!mode;
+ if(!mode)panel.replaceChildren();
+ for(const [selector,value] of [['#examHistoryBtnV7','history'],['#examBookmarkListBtnV7','bookmarks']]){
+  const button=$(selector);if(button)button.setAttribute('aria-expanded',String(mode===value));
+ }
+ return panel;
+}
+function secondPanelTitle(panel,title){
+ panel.replaceChildren();
+ const top=document.createElement('div');top.className='yk-second-panel-head';
+ const heading=document.createElement('strong');heading.textContent=title;
+ const close=document.createElement('button');close.type='button';close.className='yk-second-panel-close';close.textContent='×';
+ close.setAttribute('aria-label',secondText('ပိတ်ရန်','Close','閉じる'));close.onclick=()=>secondPanel(null);
+ top.append(heading,close);panel.append(top);
+}
+function secondPanelMessage(panel,text){
+ const p=document.createElement('p');p.className='yk-second-panel-message';p.textContent=text;panel.append(p);
+}
+function drawSecondBookmarks(){
+ const panel=$('#examHistoryPanelV7');if(!panel||secondPanelMode!=='bookmarks')return;
+ secondPanelTitle(panel,'★ Bookmarked');
+ secondPanelMessage(panel,secondText('ဤစက်တွင် သိမ်းထားသော 普通第二種免許 မေးခွန်းများ','普通第二種免許 questions saved on this device','この端末に保存した普通第二種免許の問題'));
+ const ids=readSecondBookmarks();
+ if(!ids.length){secondPanelMessage(panel,secondText('သိမ်းထားသော မေးခွန်း မရှိသေးပါ။','No bookmarked questions yet.','ブックマークした問題はありません。'));return}
+ for(const id of ids){
+  const q=mapText.get(id)||mapScenes.get(id);
+  const card=document.createElement('article');card.className='yk-second-tool-item';
+  const prompt=document.createElement('div');
+  prompt.innerHTML='<b>'+fmt(q.jp||q.title)+'</b><p>'+escapeHTML(q.mm)+'</p>'+
+   (mapScenes.has(id)?sceneSvg(q.kind)+q.statements.map((entry,i)=>'<p>'+String(i+1)+'. '+fmt(entry.jp)+'<br>'+escapeHTML(entry.mm)+'</p>').join(''):'');
+  const remove=document.createElement('button');remove.type='button';remove.className='yk-second-panel-action';
+  remove.textContent=secondText('★ သိမ်းထားခြင်းဖြုတ်ရန်','★ Remove bookmark','★ 解除');
+  remove.onclick=()=>{if(removeSecondBookmark(id))drawSecondBookmarks();else secondPanelMessage(panel,secondText('သိမ်းထားမှု ပြင်ဆင်၍မရပါ။','Could not update bookmark storage.','保存内容を更新できません。'))};
+  card.append(prompt,remove);panel.append(card);
+ }
+}
+function openSecondBookmarks(){
+ if(secondPanelMode==='bookmarks'){secondPanel(null);return}
+ secondPanel('bookmarks');drawSecondBookmarks();
+}
 const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
 const readings={
   "歩行者": "ほこうしゃ",
@@ -873,7 +936,8 @@ function render(shouldScroll=true){const p=$('#examView');p.classList.add('open'
  let content;if(isc){const items=inDisplayOrder(q,(x,j,position)=>`<div class="scenario-item"><h4>${position+1}. ${fmt(x.jp)}</h4>${showMyanmar?`<p>${escapeHTML(x.mm)}</p>`:''}<div class="smallanswers"><button class="answer ${value[j]===true?'selected':''}" data-sub="${j}" data-choice="true">〇 正しい</button><button class="answer ${value[j]===false?'selected':''}" data-sub="${j}" data-choice="false">✕ 誤り</button></div></div>`).join('');content=`<div class="qnumber">Q${state.i+1} · イラスト危険予測 · 2点</div><div class="qtext">${fmt(q.title)}</div>${showMyanmar?`<div class="qmm">${escapeHTML(q.mm)}</div>`:''}${sceneSvg(q.kind)}<p class="meta">イラスト1問につき3つの〇✕すべて正解で2点。</p><div class="scenario-list">${items}</div>`}
  else content=`<div class="qnumber">Q${state.i+1} · ○ / × · 1点 · ${escapeHTML(bank.categories[q.category][0])}</div><div class="qtext">${fmt(q.jp)}</div>${showMyanmar?`<div class="qmm">${escapeHTML(q.mm)}</div>`:''}<div class="answers"><button class="answer ${value===true?'selected':''}" data-choice="true">〇 正しい</button><button class="answer ${value===false?'selected':''}" data-choice="false">✕ 誤り</button></div>`;
  const studyFeedback=state.mode==='study'&&value!==null&&!isc?`<div class="feedback ${value===q.answer?'':'bad'}"><b>${value===q.answer?'✓ 正解':'✕ 不正解'} · ${q.answer?'〇':'✕'}</b>${fmt(q.explanationJP)}<br>${escapeHTML(q.explanationMM)}</div>`:'';
- p.innerHTML=`<div class="exam-shell"><div class="examtoolbar"><div class="flex"><button class="back" id="closeExam">✕ 閉じる</button><span class="examtype">🚕 普通第二種免許 · ${state.mode==='exam'?'模擬試験':'学習'}</span></div><span class="timer ${state.mode==='study'?'study':''}" id="licenseTimer">${clockText()}</span></div><div class="progressarea"><div class="progressinfo"><span>問題 ${state.i+1} / ${state.questions.length}</span><span>回答済み ${t} / ${state.questions.length}</span></div><div class="progress"><i style="width:${(state.i+1)/state.questions.length*100}%"></i></div></div><div class="examquestion"><div class="inlineopts"><label><input type="checkbox" id="rubyToggle" ${furigana?'checked':''}> ふりがな</label><label><input type="checkbox" id="myToggle" ${showMyanmar?'checked':''}> Myanmar</label><span class="meta">${state.mode==='exam'?'Auto Save · この端末のみ':'学習モード'}</span></div>${content}${studyFeedback}<div class="footeract"><button id="prevQ" class="ctrl" ${state.i===0?'disabled':''}>← 前へ</button><div class="flex"><button class="ctrl ${state.i<state.questions.length-1?'primary':''}" id="nextQ">${state.i===state.questions.length-1?'結果を見る':'次へ →'}</button><button class="ctrl subtle" id="submitExam">${state.mode==='exam'?'試験を提出':'学習を終了'}</button></div></div></div></div>`;
+ p.innerHTML=`<div class="exam-shell"><div class="examtoolbar"><div class="flex"><button class="back" id="closeExam">✕ 閉じる</button><span class="examtype">🚕 普通第二種免許 · ${state.mode==='exam'?'模擬試験':'学習'}</span></div><span class="timer ${state.mode==='study'?'study':''}" id="licenseTimer">${clockText()}</span></div><div class="progressarea"><div class="progressinfo"><span>問題 ${state.i+1} / ${state.questions.length}</span><span>回答済み ${t} / ${state.questions.length}</span></div><div class="progress"><i style="width:${(state.i+1)/state.questions.length*100}%"></i></div></div><div class="examquestion"><div class="inlineopts"><label><input type="checkbox" id="rubyToggle" ${furigana?'checked':''}> ふりがな</label><label><input type="checkbox" id="myToggle" ${showMyanmar?'checked':''}> Myanmar</label><button type="button" class="yk-second-question-bookmark" id="examBookmarkV7" aria-pressed="${isSecondBookmarked(qid)}">${secondBookmarkLabel(qid)}</button><span id="secondBookmarkMessage" role="status"></span><span class="meta">${state.mode==='exam'?'Auto Save · この端末のみ':'学習モード'}</span></div>${content}${studyFeedback}<div class="footeract"><button id="prevQ" class="ctrl" ${state.i===0?'disabled':''}>← 前へ</button><div class="flex"><button class="ctrl ${state.i<state.questions.length-1?'primary':''}" id="nextQ">${state.i===state.questions.length-1?'結果を見る':'次へ →'}</button><button class="ctrl subtle" id="submitExam">${state.mode==='exam'?'試験を提出':'学習を終了'}</button></div></div></div></div>`;
+ $('#examBookmarkV7').onclick=()=>{if(toggleSecondBookmark(qid)){syncSecondBookmarkButton(qid);$('#secondBookmarkMessage').textContent=''}else $('#secondBookmarkMessage').textContent=secondText('မေးခွန်း သိမ်း၍မရပါ။','Could not save bookmark.','ブックマークを保存できません。')};
  $('#rubyToggle').onchange=e=>{setFurigana(e.target.checked);render(false)};$('#myToggle').onchange=e=>{showMyanmar=e.target.checked;render(false)};$('#closeExam').onclick=()=>{if(confirm('試験画面を閉じますか？\nBrowser ထဲမှာ အဖြေတွေသိမ်းထားပါမယ်။')){$('#examView').classList.remove('open');$('#examIntro').hidden=false;if(clock)clearInterval(clock)}};$('#prevQ').onclick=()=>{state.i--;save();render()};$('#nextQ').onclick=()=>{if(state.i<state.questions.length-1){state.i++;save();render()}else submit(false)};$('#submitExam').onclick=()=>submit(false);
  for(const b of p.querySelectorAll('[data-choice]'))b.onclick=()=>{if(state.mode==='exam'&&Date.now()>=state.deadline){submit(true);return}const val=b.dataset.choice==='true',sub=b.dataset.sub;if(sub===undefined){state.answers[state.i]=val}else{state.answers[state.i][Number(sub)]=val;}save();render(false)};
  if(shouldScroll)p.scrollIntoView({behavior:'smooth',block:'start'});startClock();}
@@ -883,7 +947,13 @@ function submit(auto=false){if(!state||state.completed)return;const unanswered=s
  const review=wrong.map(({i,q,v,isScene})=>{let detail='';if(isScene){detail=inDisplayOrder(q,(s,j,position)=>`<p>${position+1}. ${fmt(s.jp)}<br><span lang="my">${escapeHTML(s.mm)}</span> · <b>正解 ${s.answer?'〇':'✕'}</b> / あなた ${v[j]===null?'未回答':v[j]?'〇':'✕'}</p><p class="why">${fmt(s.explanationJP)}<br>${escapeHTML(s.explanationMM)}</p>`).join('')}else{detail=`<p class="mm">${escapeHTML(q.mm)}</p><p>正解 <b>${q.answer?'〇':'✕'}</b> / あなた <b>${v===null?'未回答':v?'〇':'✕'}</b></p><p class="why">${fmt(q.explanationJP)}<br>${escapeHTML(q.explanationMM)}</p>`;}return `<article class="review-item"><b>Q${i+1} · ${isScene?'イラスト':'文章'}</b><h4>${fmt(q.jp||q.title)}</h4>${detail}</article>`}).join('');
  $('#examView').innerHTML=`<div class="exam-shell result"><div class="eyebrow">RESULT · 🚕 普通第二種免許</div><div class="score">${score}<span style="font-size:21px;color:#aaa">/${max}</span></div>${study?'<div class="resulttag">学習モード完了</div>':`<div class="resulttag ${pass?'':'fail'}">${pass?'PASS · 合格':'FAIL · 不合格'}</div>`}<div class="stats"><div class="stat"><b>${textHits}</b><small>文章正解</small></div><div class="stat"><b>${sceneHits}</b><small>イラスト正解</small></div><div class="stat"><b>${wrong.length}</b><small>要復習</small></div></div><p class="mm">${study?'သင်ယူမှု ပြီးဆုံးပါပြီ။':'အောင်မှတ် 90 / 100 · အစစ်စာမေးပွဲ မဟုတ်ပါ။'}</p><div class="flex" style="justify-content:center;margin:22px 0"><button class="ctrl primary" id="retryExam">↻ 新しい Random Exam</button><button class="ctrl" id="reviewToggle">間違えた問題を見る (${wrong.length})</button><button class="ctrl subtle" id="backCards">Card に戻る</button></div><section class="review" id="reviewList" hidden>${review||'<p>間違えた問題はありません。</p>'}</section></div>`;
  $('#retryExam').onclick=()=>start('exam',true);$('#reviewToggle').onclick=()=>{$('#reviewList').hidden=!$('#reviewList').hidden};$('#backCards').onclick=()=>{$('#examView').classList.remove('open');location.href='/mock-exams.html'};$('#examView').scrollIntoView({behavior:'smooth',block:'start'});}
-$('#startSecond').onclick=()=>start('exam',false);
+$('#startSecond').onclick=()=>{secondPanel(null);start('exam',false)};
+$('#examBookmarkListBtnV7').onclick=openSecondBookmarks;
+$('#examHistoryBtnV7').onclick=()=>{
+ if(secondPanelMode==='history'){secondPanel(null);return}
+ const panel=secondPanel('history');secondPanelTitle(panel,'↺ Score History');
+ secondPanelMessage(panel,secondText('Online Mock Exam တွင် ရမှတ်မှတ်တမ်းကို ကြည့်နိုင်ပါသည်။','Score history is available in the online exam.','オンライン試験で成績履歴を確認できます。'));
+};
 $('#furiganaToggleV7').onclick=()=>setFurigana(!furigana);
 syncFuriganaSwitch();
 $('#studySecond').onclick=()=>start('study',true);
@@ -916,3 +986,4 @@ const languages=['my','en','ja'];
 if(!languages.includes(language))language='my';
 setLang(language,document.querySelectorAll('.lang-switch button')[languages.indexOf(language)]);
 </script></body></html>
+

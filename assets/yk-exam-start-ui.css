@@ -13,11 +13,11 @@ html[data-yk-ui-theme="light"] body.yk-exam-start-ui{
 /* Entitlement is determined by the existing successful status response.
    Do not hide the guest, pending, expired, inactive, loading or retry UI. */
 body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-v728-access:has(.yk-approved-access:is([data-yk-access-state="admin"],[data-yk-access-state="student"],[data-yk-access-state="paid"])) {display:none!important}
-body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 {
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7 {
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;
  margin:0 0 18px!important;align-items:stretch;
 }
-body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7 .exam-tool-v7{
  display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:54px;
  white-space:normal;overflow-wrap:anywhere;line-height:1.26!important;
  color:var(--yk-start-ink)!important;background:var(--yk-start-raised)!important;
@@ -25,15 +25,15 @@ body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{
  padding:8px 5px!important;font-size:clamp(11px,3vw,14px)!important;font-weight:750;
  box-shadow:none!important;
 }
-body.yk-exam-start-ui #online-mock-exam #furiganaToggleV7 {position:relative;flex-direction:column}
-body.yk-exam-start-ui #online-mock-exam #furiganaToggleV7::after{
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) #furiganaToggleV7 {position:relative;flex-direction:column}
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) #furiganaToggleV7::after{
  content:"";display:block;width:30px;height:16px;border-radius:999px;background:#777d89;
  background-image:radial-gradient(circle at 8px 8px,#fff 0 5px,transparent 6px);
 }
-body.yk-exam-start-ui #online-mock-exam #furiganaToggleV7.active::after{
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) #furiganaToggleV7.active::after{
  background-color:var(--yk-start-green);background-image:radial-gradient(circle at 22px 8px,#fff 0 5px,transparent 6px);
 }
-body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 button:focus-visible,
+body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7 button:focus-visible,
 body.yk-exam-start-ui .yk-start-card :is(button,a):focus-visible,
 body.yk-exam-start-ui #examIntro :is(button,a):focus-visible{
  outline:3px solid #ea6173!important;outline-offset:3px!important;
@@ -145,8 +145,8 @@ body.yk-exam-start-ui #examIntro #yk-second-login-link:not([hidden]){display:fle
 body.yk-exam-start-ui:has(#examIntro:not([hidden])) main.site-main{display:block!important;min-height:0!important;max-width:800px;margin:0 auto!important;padding:16px 12px 110px!important}
 @media(max-width:720px){
  body.yk-exam-start-ui.yk872-single-exam .wrap{padding-left:12px!important;padding-right:12px!important}
- body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7{gap:6px!important}
- body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{padding:6px 4px!important}
+ body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7{gap:6px!important}
+ body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7 .exam-tool-v7{padding:6px 4px!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742{gap:7px}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742>.icon{flex-basis:38px;height:38px;font-size:23px!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-float-v743{flex-basis:clamp(55px,18vw,78px);width:clamp(55px,18vw,78px)!important;height:clamp(77px,25vw,108px)!important}
@@ -173,7 +173,7 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .yk-start-notice{margin:0
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-desc-v744 p + p{margin-top:6px!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-cover-v754{flex-basis:clamp(57px,19vw,80px);width:clamp(57px,19vw,80px)!important;height:clamp(77px,26vw,109px)!important}
  body.yk-exam-start-ui #examIntro .intro-cover{flex-basis:clamp(60px,20vw,82px);width:clamp(60px,20vw,82px)!important;height:clamp(83px,27vw,112px)!important}
- body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{min-height:56px}
+ body.yk-exam-start-ui :is(#online-mock-exam,#examIntro) .exam-feature-row-v7 .exam-tool-v7{min-height:56px}
  body.yk-exam-start-ui .yk-start-notice,body.yk-exam-start-ui #yk-second-api-status{padding:14px 15px!important;font-size:14px!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-launch-v728,
  body.yk-exam-start-ui #examIntro #startSecond{min-height:60px!important}
@@ -229,22 +229,37 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .yk-start-notice{margin:0
  }
 }
 
-/* Ordinary-second has its own renderer. Match the shared start switch without
-   adding unsupported history/bookmark controls or altering the active exam. */
-body.yk-exam-start-ui #examIntro > .yk-second-start-tools{
- display:flex!important;align-items:stretch;gap:8px;margin:0 0 16px!important;
+/* Ordinary-second shares the three equal-width tool buttons above.
+   The panel grows the existing scrollport only while open. */
+body.yk-exam-start-ui #examIntro .yk-second-tool-panel{
+ background:var(--yk-start-surface);color:var(--yk-start-ink);
+ border:1px solid var(--yk-start-line);border-radius:14px;padding:12px;
+ margin:0 0 16px;overflow-wrap:anywhere;
 }
-body.yk-exam-start-ui #examIntro .yk-second-start-tools #furiganaToggleV7{
- display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:5px;
- min-width:0;width:clamp(112px,34vw,164px);min-height:54px!important;padding:8px 7px!important;
+body.yk-exam-start-ui #examIntro .yk-second-tool-panel[hidden]{display:none!important}
+body.yk-exam-start-ui #examIntro .yk-second-start-tools button[aria-expanded="true"]{border-color:#ad5265!important}
+body.yk-exam-start-ui #examIntro .yk-second-panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px}
+body.yk-exam-start-ui #examIntro .yk-second-panel-close,
+body.yk-exam-start-ui #examIntro .yk-second-panel-action,
+body.yk-exam-start-ui #examView .yk-second-question-bookmark{
+ display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:12px;font-weight:750;
+ min-height:44px;padding:8px 12px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
  color:var(--yk-start-ink)!important;background:var(--yk-start-raised)!important;
- border:1px solid var(--yk-start-line)!important;border-radius:12px!important;
- font-size:clamp(11px,3vw,14px)!important;line-height:1.26!important;font-weight:750;box-shadow:none!important;
+ border:1px solid var(--yk-start-line);border-radius:9px;cursor:pointer;text-decoration:none;
 }
-body.yk-exam-start-ui #examIntro .yk-second-start-tools #furiganaToggleV7::after{
- content:"";display:block;width:30px;height:16px;border-radius:999px;background:#777d89;
- background-image:radial-gradient(circle at 8px 8px,#fff 0 5px,transparent 6px);
-}
-body.yk-exam-start-ui #examIntro .yk-second-start-tools #furiganaToggleV7.active::after{
- background-color:var(--yk-start-green);background-image:radial-gradient(circle at 22px 8px,#fff 0 5px,transparent 6px);
+body.yk-exam-start-ui #examIntro .yk-second-panel-close{min-width:44px;font-size:22px;line-height:1}
+body.yk-exam-start-ui #examIntro .yk-second-panel-message,
+body.yk-exam-start-ui #examIntro .yk-second-tool-item p,
+body.yk-exam-start-ui #examIntro .yk-second-tool-item small{color:var(--yk-start-muted);font-size:13px;line-height:1.65;margin:5px 0}
+body.yk-exam-start-ui #examIntro .yk-second-tool-item{padding:12px;border:1px solid var(--yk-start-line);border-radius:10px;margin:8px 0;background:var(--yk-start-raised)}
+body.yk-exam-start-ui #examIntro .yk-second-tool-item .illustration{display:block;max-width:100%;height:auto}
+body.yk-exam-start-ui #examIntro .yk-second-score-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+body.yk-exam-start-ui #examView .yk-second-question-bookmark[aria-pressed="true"]{color:#e9b947!important;border-color:#b68c39}
+body.yk-exam-start-ui #examView #secondBookmarkMessage:not(:empty){font-size:12px;color:var(--yk-start-muted)}
+/* Keep the ordinary-second back link and heading compact like the other cards.
+   The content remains scrollable on short real-phone viewports. */
+body.yk-exam-start-ui #examIntro .intro-back{margin:0!important;align-self:flex-start;min-height:30px;align-items:center}
+body.yk-exam-start-ui #examIntro .intro-top{margin:0!important}
+@media(max-width:720px){
+ body.yk-exam-start-ui #examIntro .intro-frame{justify-content:flex-start!important;gap:14px!important}
 }
