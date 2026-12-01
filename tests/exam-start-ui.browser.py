@@ -8,6 +8,31 @@ routes=['truck','taxi','bus','maintenance','car','motorcycle','moped','jlpt_n1',
 now=datetime.datetime.now(datetime.timezone.utc)
 def endpoint(type):
  return '/mock-second-license.html' if type=='ordinary_second' else '/mock-exams.html' if type=='center' else '/exams/'+type+'.html'
+def check_scroll_end(page, typ):
+ # The document never drifts under the dock. Overflow is limited to real content.
+ page.wait_for_function("document.body.classList.contains('yk-start-scroll-active')")
+ result=page.evaluate('''() => {
+  const port=document.querySelector('body > .wrap, main.site-main');
+  const nav=document.querySelector('#yk-mobile-nav');
+  const last=[...document.querySelectorAll('.yk-start-card,.intro-frame,.yk-start-notice,#yk-second-api-status,#yk-second-login-link')]
+   .filter(e=>!e.hidden&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none');
+  const end=()=>Math.max(...last.map(e=>e.getBoundingClientRect().bottom));
+  port.scrollTop=0;window.scrollTo(0,99999);
+  const naturalEnd=end(),max=Math.max(0,port.scrollHeight-port.clientHeight);
+  port.scrollTop=99999;
+  const out={max,scroll:port.scrollTop,root:document.scrollingElement.scrollTop,rootMax:document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight,
+   end:end(),naturalEnd,portBottom:port.getBoundingClientRect().bottom,navTop:nav.getBoundingClientRect().top};
+  port.scrollTop=0;window.scrollTo(0,0);return out;
+ }''')
+ assert result['root']==0 and result['rootMax']<=1,(typ,'root scroll',result)
+ assert result['portBottom']<=result['navTop']+1,(typ,'nav overlap',result)
+ assert result['end']<=result['navTop']+1,(typ,'last content behind dock',result)
+ if result['naturalEnd']<=result['portBottom']-12:
+  assert result['max']<=1,(typ,'unnecessary scroll',result)
+ if result['max']>1:
+  assert result['navTop']-result['end']<=24,(typ,'trailing blank scroll',result)
+ return result
+
 def outcome(page, typ, role, mode, width, theme):
  errors=[]; posts=[]
  def intercept(route):
@@ -66,11 +91,12 @@ def outcome(page, typ, role, mode, width, theme):
  assert all(h>=59.25 for h in res['ctas']),(typ,'CTA',res)
  assert not posts,(typ,'unexpected POST',posts)
  if width<=720:
+  res['scroll']=check_scroll_end(page,typ)
   assert res['cardBounds'][0][3]-res['cardBounds'][0][2]>=395 or page.viewport_size['height']<=660,(typ,'card too compressed',res)
   launch=page.locator('#startSecond' if typ=='ordinary_second' else '[data-exam-v728='+typ+']')
   launch.scroll_into_view_if_needed()
   assert launch.evaluate('(el)=>{const r=el.getBoundingClientRect();let x=r.left+r.width/2,y=r.top+r.height/2;return x>=0&&y>=0&&y<innerHeight&&el.contains(document.elementFromPoint(x,y));}'),(typ,'CTA is occluded')
-  page.evaluate('window.scrollTo(0,0)')
+  page.evaluate("document.querySelector('body > .wrap, main.site-main').scrollTop=0;window.scrollTo(0,0)")
  if typ not in ('ordinary_second','center'):
   assert res['access']==(role not in ('admin','student','paid')),(role,res)
   toggle=page.locator('#furiganaToggleV7'); before=toggle.get_attribute('aria-checked');toggle.click();page.wait_for_function('(old)=>document.querySelector("#furiganaToggleV7").getAttribute("aria-checked")!==old',arg=before)
@@ -80,6 +106,7 @@ def outcome(page, typ, role, mode, width, theme):
   page.locator('#startSecond' if typ=='ordinary_second' else '[data-exam-v728='+typ+']').click()
   page.wait_for_selector('.yk-start-notice:not([hidden])',timeout=8000)
   assert posts==['exam-access'],(typ,posts)
+  if width<=720: check_scroll_end(page,typ)
  if role not in ('guest','error') and typ!='center':
   assert res['green']==int(mode=='same'),(typ,mode,res)
   assert res['notices']==int(mode=='other'),(typ,mode,res)
@@ -87,11 +114,25 @@ def outcome(page, typ, role, mode, width, theme):
   page.screenshot(path='second.png',full_page=False)
  if typ=='jlpt_n5' and width==390 and theme=='dark':
   page.screenshot(path='jlpt.png',full_page=False)
+ if width<=720 and role=='admin' and mode=='none':
+  page.evaluate("document.body.classList.add('menu-open')")
+  page.wait_for_function("!document.body.classList.contains('yk-start-scroll-active')")
+  page.evaluate("document.body.classList.remove('menu-open')")
+  page.wait_for_function("document.body.classList.contains('yk-start-scroll-active')")
+  if typ=='ordinary_second':
+   page.evaluate("document.querySelector('#examIntro').hidden=true")
+   page.wait_for_function("!document.body.classList.contains('yk-start-scroll-active')")
+   page.evaluate("document.querySelector('#examIntro').hidden=false")
+  else:
+   page.evaluate("document.querySelector('#examPanel').classList.add('active')")
+   page.wait_for_function("!document.body.classList.contains('yk-start-scroll-active')")
+   page.evaluate("document.querySelector('#examPanel').classList.remove('active')")
+  page.wait_for_function("document.body.classList.contains('yk-start-scroll-active')")
  assert not errors,(typ,errors)
  return res,errors
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
- combinations=[(t,'admin','none',390,'dark') for t in routes]+[(t,'student','none',320,'light') for t in routes]+[(t,'paid','other',430,'dark') for t in routes if t!='center']+[(t,'admin','same',360,'light') for t in ('truck','ordinary_second','jlpt_n5','maintenance')]+[('truck',role,mode,w,theme) for role,mode,w,theme in [('guest','none',390,'dark'),('error','none',390,'dark'),('admin','expired',390,'light'),('admin','partial',390,'dark'),('admin','none',768,'light'),('admin','none',1280,'dark')]]+[(t,'admin','other',390,'dark') for t in ('ordinary_second','truck')]+[(t,'admin','conflict',390,'dark') for t in ('ordinary_second','truck')]
+ combinations=[(t,'admin','none',390,'dark') for t in routes]+[(t,'student','none',320,'light') for t in routes]+[(t,'paid','other',430,'dark') for t in routes]+[(t,'admin','same',360,'light') for t in routes]+[(t,'guest','none',360,'dark') for t in routes if t!='ordinary_second']+[('truck',role,mode,w,theme) for role,mode,w,theme in [('guest','none',390,'dark'),('error','none',390,'dark'),('admin','expired',390,'light'),('admin','partial',390,'dark'),('admin','none',768,'light'),('admin','none',1280,'dark')]]+[(t,'admin','other',390,'dark') for t in ('ordinary_second','truck')]+[(t,'admin','conflict',390,'dark') for t in ('ordinary_second','truck')]
  results=[];fail=[]
  for typ,role,mode,width,theme in combinations:
   height=({320:640,360:740,390:844,430:932}.get(width,900))
@@ -107,3 +148,4 @@ with sync_playwright() as p:
  browser.close()
  pathlib.Path('mobile-results.json').write_text(json.dumps({'pass':results,'fail':fail},ensure_ascii=False,indent=2))
  print('TOTAL',len(results),'PASS',len(fail),'FAIL')
+ if fail: raise SystemExit(1)

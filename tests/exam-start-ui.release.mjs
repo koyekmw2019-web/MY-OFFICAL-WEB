@@ -7,8 +7,8 @@ const paths=['mock-second-license.html',...types.map(t=>'exams/'+t+'.html')];
 for(const p of paths){
  const s=read('dist/'+p);
  assert.match(s,/<body class="[^"]*yk-exam-start-ui"/,p);
- assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=2"').length,2,p);
- assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=2"').length,2,p);
+ assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=3"').length,2,p);
+ assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=3"').length,2,p);
  if(p==='mock-second-license.html'){
   assert(s.includes('id="startSecond"')&&s.includes('yk-ordinary-second-online.js'));
   assert(!s.includes('QA PREVIEW / NOT PRODUCTION'));

@@ -45,6 +45,44 @@ for(const card of document.querySelectorAll('#online-mock-exam article.exam-cate
 }
 const intro=$('#examIntro');
 if(intro&&$('#startSecond'))insertEntry(intro,$('#startSecond'),'ordinary_second');
+/* Measure the usable phone viewport instead of stacking document, nav
+ * spacer and content padding. Lock only the intro; never lock a live exam.
+ * Shared by all 13 dedicated routes including ordinary-second. */
+function installStartScroll(){
+ const port=root.classList.contains('yk872-single-exam')?root.querySelector(':scope > .wrap'):$('main.site-main');
+ const nav=$('#yk-mobile-nav'),header=$('.top');
+ if(!port||!nav)return;
+ const media=window.matchMedia('(max-width:720px)');
+ let raf=0;
+ const release=()=>{
+  if(root.classList.contains('yk-start-scroll-active'))root.classList.remove('yk-start-scroll-active');
+  port.style.removeProperty('--yk-start-scroll-height');
+ };
+ const measure=()=>{
+  raf=0;
+  const blocked=root.classList.contains('menu-open')||root.classList.contains('yk872-running')||
+   !!$('#examPanel.active,#examView.open,dialog[open],.exam-v728-overlay.open')||
+   (intro&&intro.hidden)||nav.hidden||getComputedStyle(nav).display==='none';
+  if(!media.matches||blocked||nav.getBoundingClientRect().height<20){release();return;}
+  if(!root.classList.contains('yk-start-scroll-active'))root.classList.add('yk-start-scroll-active');
+  const usable=Math.floor(nav.getBoundingClientRect().top-port.getBoundingClientRect().top-2);
+  if(usable<120){release();return;}
+  const next=usable+'px';
+  if(port.style.getPropertyValue('--yk-start-scroll-height')!==next)port.style.setProperty('--yk-start-scroll-height',next);
+ };
+ const schedule=()=>{if(!raf)raf=requestAnimationFrame(measure);};
+ if(media.addEventListener)media.addEventListener('change',schedule);else media.addListener?.(schedule);
+ for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,schedule,{passive:true});
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ const resize=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;resize?.observe(nav);if(header)resize?.observe(header);
+ const observer=new MutationObserver(records=>{
+  if(records.some(({target})=>target===root||target===nav||target===intro||target.matches?.('#examPanel,#examView,dialog,.exam-v728-overlay')))schedule();
+ });
+ observer.observe(root,{subtree:true,attributes:true,attributeFilter:['class','open','hidden']});
+ document.fonts?.ready?.then(schedule).catch(()=>{});
+ schedule();
+}
+installStartScroll();
 const access=$('#online-mock-exam .yk-approved-access');
 const furi=$('#furiganaToggleV7');
 if(furi){

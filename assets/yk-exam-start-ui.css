@@ -188,3 +188,43 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .yk-start-notice{margin:0
  body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-category.yk-start-card,
  body.yk-exam-start-ui #examIntro .intro-frame{min-height:0!important;gap:14px!important;justify-content:flex-start!important}
 }
+
+/* Dedicated start/resume pages only: one mobile scrollport, ending above
+   the actual fixed dock. No duplicate dock reserve or trailing blank scroll.
+   Active exams, dialogs, menus and desktop retain the existing layout. */
+@media (max-width:720px) {
+ html:has(body.yk-exam-start-ui.yk-start-scroll-active) {
+  overflow:hidden!important;overscroll-behavior-y:none;
+ }
+ body.yk-exam-start-ui.yk-start-scroll-active {
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  overflow:hidden!important;overscroll-behavior-y:none;padding-bottom:0!important;
+ }
+ body.yk-exam-start-ui.yk-start-scroll-active > .yk-mobile-nav-space {
+  display:none!important;height:0!important;min-height:0!important;
+ }
+ body.yk787-exam-page.yk-exam-start-ui.yk-start-scroll-active.yk872-single-exam:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open)) > .wrap,
+ body.yk-exam-start-ui.yk-start-scroll-active:has(#examIntro:not([hidden])) main.site-main {
+  box-sizing:border-box!important;
+  height:var(--yk-start-scroll-height,calc(100dvh - 140px))!important;
+  max-height:var(--yk-start-scroll-height,calc(100dvh - 140px))!important;
+  min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain;scrollbar-gutter:auto;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  padding-bottom:12px!important;
+ }
+ body.yk-exam-start-ui.yk-start-scroll-active.yk872-single-exam #online-mock-exam {
+  padding-bottom:0!important;margin-bottom:0!important;
+ }
+ body.yk-exam-start-ui.yk-start-scroll-active.yk872-single-exam #online-mock-exam .yk-start-notice {
+  margin-bottom:0!important;
+ }
+}
+/* The ordinary-second engine keeps an empty examView in the DOM with
+   20px/40px margins even before the exam opens. Remove only that inactive
+   placeholder from the intro scrollport; the real exam view is unchanged. */
+@media (max-width:720px) {
+ body.yk-exam-start-ui.yk-start-scroll-active:has(#examIntro:not([hidden])) #examView:not(.open) {
+  display:none!important;margin:0!important;
+ }
+}
