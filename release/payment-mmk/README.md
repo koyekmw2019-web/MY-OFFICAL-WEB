@@ -107,3 +107,39 @@ in the test. Never connect these tests to a hosted DB.
   with JST but timezone semantics and ongoing automated reuse still lack an
   explicit stable feed contract. No live recurring requests were activated.
 - No real payment details, production database access or messages to SBI.
+
+## 2026-12-01 hosted QA — existing private site
+
+- Existing Netlify project `yekun-ui-private-preview` is linked to
+  `qa/mobile-exam-ui-20261201` (not main), private Team SSO only, in the
+  separate `yekun-qa-isolated` team. Deploy
+  `6b0e709b7f62b3260cdd8e73` published candidate `c24b406`, 25 functions,
+  14 baseline database migrations. No site or team-level application env
+  variables were present. No production site/DB, YKCR or real bank transfer.
+- Temporary SHA `60af8fd`, deploy `6b0e71e834635398a83be52e`: a site-ID,
+  team-ID, SSO-user and origin guarded tool ran the exact candidate payment
+  handlers, with actual Netlify Database and Blob, synthetic app Identity
+  roles/origin/FX transport, no email. It proved the QA database was empty,
+  exercised the staged additive MMK migration (including reapplication),
+  legacy JPY before and after, four plan quotes, rejection of forged quotes
+  and receipts, duplicate prevention, stored receipt read-back, sanitized
+  member history, exact manual admin approval and 30-day access, replay
+  rejection, late receipt, and scoped cleanup. 14/14 core checks PASS.
+  All synthetic rows and receipts cleaned; additive QA schema retained.
+  The public payment bank-details handler also returned Unauthorized without
+  an app session. Real Netlify Identity student/admin sessions, real
+  notification integrations and real transfers have not been tested and
+  must not be claimed as passing.
+- One hosted live read failed freshness. Independent read-only test returned
+  HTTP 200 in 5.65s; adjusted fetch timeout from 5s to 12s without relaxing the
+  120-minute freshness policy. Unit suite 11/11 PASS. A second, read-only
+  diagnostic (deploy `6b0e72ad08c5ac0d09cf0731`, commit `2fdbc95`) confirmed
+  HTTP 200 in 512ms, recognized schema, published sample 28.656300 MMK/JPY,
+  source timestamp 2026-12-01 14:05:52 at about 16:10 JST. It was correctly
+  rejected as stale. Not a usable customer quote. No recurring production
+  requests activated.
+- Remove temporary QA diagnostic function and its handler fixture module
+  from branch head before the clean follow-up deploy. Keep source flags and
+  MMK activation OFF. A fresh, provenance-verified rate and real isolated
+  app Identity checkout/approval are still needed before release. No real
+  recipient configured; no production merge or payment migration.
