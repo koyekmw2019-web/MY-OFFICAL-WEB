@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 const types=['truck','taxi','bus','maintenance','car','motorcycle','moped','jlpt_n1','jlpt_n2','jlpt_n3','jlpt_n4','jlpt_n5'];
-const paths=['mock-exams.html','mock-second-license.html',...types.map(t=>'exams/'+t+'.html')];
+const paths=['mock-second-license.html',...types.map(t=>'exams/'+t+'.html')];
 for(const p of paths){
  const s=read('dist/'+p);
  assert.match(s,/<body class="[^"]*yk-exam-start-ui"/,p);
- assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=1"').length,2,p);
- assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=1"').length,2,p);
+ assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=2"').length,2,p);
+ assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=2"').length,2,p);
  if(p==='mock-second-license.html'){
   assert(s.includes('id="startSecond"')&&s.includes('yk-ordinary-second-online.js'));
   assert(!s.includes('QA PREVIEW / NOT PRODUCTION'));
@@ -16,11 +16,14 @@ for(const p of paths){
   assert(s.includes('id="furiganaToggleV7"')&&s.includes('id="examHistoryBtnV7"')&&s.includes('id="examBookmarkListBtnV7"'));
   assert(s.includes('id="examPanel"')&&s.includes('id="examAccountV735"'));
   assert(s.includes("if(r.res.status===409&&r.data?.reason==='resume_other')"));
-  assert.equal((s.match(/data-exam-v728=/g)||[]).length,p==='mock-exams.html'?12:1);
+  assert.equal((s.match(/data-exam-v728=/g)||[]).length,1);
  }
 }
-for(const p of ['index.html','login.html','dashboard.html','member-dashboard.html','admin-dashboard.html'])
+for(const p of ['index.html','mock-exams.html','login.html','dashboard.html','member-dashboard.html','admin-dashboard.html'])
  assert(!read('dist/'+p).includes('yk-exam-start-ui'),p+' must not receive exam page styles');
+const center=read('dist/mock-exams.html');
+assert.equal((center.match(/data-exam-v728=/g)||[]).length,12,'directory original launch buttons');
+assert(center.includes('examAccountV735')&&center.includes('furiganaToggleV7'),'directory original access and tools');
 const client=read('assets/yk-exam-start-ui.js');
 assert(!/method\s*:\s*["'](?:POST|PUT|DELETE|PATCH)/.test(client),'Presentation must use read-only requests');
 assert(!client.includes('localStorage'),'Do not persist checkpoint or account data');
@@ -28,4 +31,4 @@ const css=read('assets/yk-exam-start-ui.css');
 assert(css.includes('yk872-single-exam')&&css.includes('[data-yk-access-state="admin"]')&&css.includes('[data-yk-access-state="student"]')&&css.includes('[data-yk-access-state="paid"]'));
 const engine=read('assets/jlpt-native-v750.js');
 assert(engine.includes('vocabulary:36,grammar:24,reading:20,listening:20'),'100 question metrics must match original native engine');
-console.log('PASS exam UI contract: 13 exam types + center; original Start, tools, role gates and fallback conflict action intact');
+console.log('PASS exam UI contract: 13 dedicated exam types; directory and Home excluded; original Start, tools, role gates and fallback conflict action intact');

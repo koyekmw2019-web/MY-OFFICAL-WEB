@@ -4,7 +4,7 @@ Set CHROMIUM_EXECUTABLE for a locally installed Chromium binary.
 """
 from playwright.sync_api import sync_playwright
 import json, pathlib, datetime, mimetypes, urllib.parse, os
-routes=['truck','taxi','bus','maintenance','car','motorcycle','moped','jlpt_n1','jlpt_n2','jlpt_n3','jlpt_n4','jlpt_n5','ordinary_second','center']
+routes=['truck','taxi','bus','maintenance','car','motorcycle','moped','jlpt_n1','jlpt_n2','jlpt_n3','jlpt_n4','jlpt_n5','ordinary_second']
 now=datetime.datetime.now(datetime.timezone.utc)
 def endpoint(type):
  return '/mock-second-license.html' if type=='ordinary_second' else '/mock-exams.html' if type=='center' else '/exams/'+type+'.html'
@@ -61,10 +61,16 @@ def outcome(page, typ, role, mode, width, theme):
  return {width:document.documentElement.scrollWidth,viewport:innerWidth,cards:els.length,cardBounds:els.map(e=>{let r=e.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]}),ctas:launch.map(e=>e.getBoundingClientRect().height),notices:[...document.querySelectorAll('.yk-start-notice:not([hidden])')].length,green:[...document.querySelectorAll('[data-yk-resume=true]')].length,access:!!document.querySelector('.exam-v728-access')?.getBoundingClientRect().width,toolbar:document.querySelector('.exam-feature-row-v7')?.getBoundingClientRect().width,metric:document.querySelector('.yk-start-metrics')?.innerText,progress:document.querySelector('.yk-start-resume-info:not([hidden])')?.innerText}
  }""")
  assert res['width']<=width+1,(typ,role,mode,width,theme,'overflow',res)
- assert res['cards']==(13 if typ=='center' else 1),(typ,'cards',res)
+ assert res['cards']==1,(typ,'cards',res)
  assert all(r[0]>=-1 and r[1]<=width+1 for r in res['cardBounds']),(typ,'bounds',res)
- assert all(h>=44 for h in res['ctas']),(typ,'CTA',res)
+ assert all(h>=59.25 for h in res['ctas']),(typ,'CTA',res)
  assert not posts,(typ,'unexpected POST',posts)
+ if width<=720:
+  assert res['cardBounds'][0][3]-res['cardBounds'][0][2]>=395 or page.viewport_size['height']<=660,(typ,'card too compressed',res)
+  launch=page.locator('#startSecond' if typ=='ordinary_second' else '[data-exam-v728='+typ+']')
+  launch.scroll_into_view_if_needed()
+  assert launch.evaluate('(el)=>{const r=el.getBoundingClientRect();let x=r.left+r.width/2,y=r.top+r.height/2;return x>=0&&y>=0&&y<innerHeight&&el.contains(document.elementFromPoint(x,y));}'),(typ,'CTA is occluded')
+  page.evaluate('window.scrollTo(0,0)')
  if typ not in ('ordinary_second','center'):
   assert res['access']==(role not in ('admin','student','paid')),(role,res)
   toggle=page.locator('#furiganaToggleV7'); before=toggle.get_attribute('aria-checked');toggle.click();page.wait_for_function('(old)=>document.querySelector("#furiganaToggleV7").getAttribute("aria-checked")!==old',arg=before)
@@ -88,7 +94,8 @@ with sync_playwright() as p:
  combinations=[(t,'admin','none',390,'dark') for t in routes]+[(t,'student','none',320,'light') for t in routes]+[(t,'paid','other',430,'dark') for t in routes if t!='center']+[(t,'admin','same',360,'light') for t in ('truck','ordinary_second','jlpt_n5','maintenance')]+[('truck',role,mode,w,theme) for role,mode,w,theme in [('guest','none',390,'dark'),('error','none',390,'dark'),('admin','expired',390,'light'),('admin','partial',390,'dark'),('admin','none',768,'light'),('admin','none',1280,'dark')]]+[(t,'admin','other',390,'dark') for t in ('ordinary_second','truck')]+[(t,'admin','conflict',390,'dark') for t in ('ordinary_second','truck')]
  results=[];fail=[]
  for typ,role,mode,width,theme in combinations:
-  context=browser.new_context(viewport={'width':width,'height':844},color_scheme=theme,service_workers='block')
+  height=({320:640,360:740,390:844,430:932}.get(width,900))
+  context=browser.new_context(viewport={'width':width,'height':height},color_scheme=theme,service_workers='block')
   page=context.new_page()
   try:
    res,err=outcome(page,typ,role,mode,width,theme)

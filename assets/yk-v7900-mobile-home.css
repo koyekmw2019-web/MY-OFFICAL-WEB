@@ -94,14 +94,3 @@
  @keyframes yk790-enter{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){.yk790-dashboard *{animation:none!important;transition:none!important}}
-
-/* Exam resume card only: match the start pages and keep small-phone actions tappable. */
-@media(max-width:720px){
- #yk790MobileHome #yk790Resume .yk790-feature-bottom{flex-wrap:wrap;gap:9px;margin-top:14px}
- #yk790MobileHome #yk790ResumeLink{min-height:48px;white-space:normal;flex:1;text-align:center;background:#08734d!important;color:#fff!important;box-shadow:none!important}
- #yk790MobileHome #yk790ResumeFill{background:#27a66c!important}
- #yk790MobileHome #yk790ResumeProgress[hidden]{display:none!important}
-}
-@media(max-width:360px){
- #yk790MobileHome #yk790ResumeLink{flex-basis:100%}
-}

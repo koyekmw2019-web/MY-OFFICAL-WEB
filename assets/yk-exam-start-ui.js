@@ -4,7 +4,7 @@
 'use strict';
 const $=(s,root=document)=>root.querySelector(s);
 const root=$('body.yk-exam-start-ui');
-if(!root)return;
+if(!root||(!root.classList.contains('yk872-single-exam')&&!$('#examIntro')))return;
 const names={truck:'Truck',taxi:'Taxi',bus:'Bus',maintenance:'自動車整備',car:'普通自動車',motorcycle:'二輪',moped:'原付',ordinary_second:'普通第二種免許',jlpt_n1:'JLPT N1',jlpt_n2:'JLPT N2',jlpt_n3:'JLPT N3',jlpt_n4:'JLPT N4',jlpt_n5:'JLPT N5'};
 const label=(my,en,ja)=>({my,en,ja}[document.documentElement.lang]||my);
 const minutes={truck:80,taxi:80,bus:80,maintenance:80,car:50,motorcycle:50,moped:30,ordinary_second:50,jlpt_n1:165,jlpt_n2:155,jlpt_n3:140,jlpt_n4:115,jlpt_n5:90};
@@ -36,7 +36,7 @@ function insertEntry(card,button,type){
  button.before(resume);
  const notice=node('div','yk-start-notice');notice.hidden=true;notice.setAttribute('role','status');
  if(card.id==='examIntro')$('.intro-frame',card).after(notice);
- else if(root.classList.contains('yk872-single-exam'))card.after(notice);else card.append(notice);
+ else card.after(notice);
  entries.push({type,card,button,metric,notice,resume});
 }
 for(const card of document.querySelectorAll('#online-mock-exam article.exam-category')){

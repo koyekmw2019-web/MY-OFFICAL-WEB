@@ -1,4 +1,4 @@
-/* Exam start UI: only the exam directory and dedicated start pages.
+/* Exam start UI: only dedicated exam start pages; the Exam Center is unchanged.
    Access, checkpoints, timer, scoring and existing actions remain authoritative. */
 body.yk-exam-start-ui {
  --yk-start-surface:#17181c;--yk-start-raised:#222329;--yk-start-line:#393a43;
@@ -15,10 +15,10 @@ html[data-yk-ui-theme="light"] body.yk-exam-start-ui{
 body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-v728-access:has(.yk-approved-access:is([data-yk-access-state="admin"],[data-yk-access-state="student"],[data-yk-access-state="paid"])) {display:none!important}
 body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 {
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;
- margin:0 0 14px!important;align-items:stretch;
+ margin:0 0 18px!important;align-items:stretch;
 }
 body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{
- display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:48px;
+ display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:54px;
  white-space:normal;overflow-wrap:anywhere;line-height:1.26!important;
  color:var(--yk-start-ink)!important;background:var(--yk-start-raised)!important;
  border:1px solid var(--yk-start-line)!important;border-radius:12px!important;
@@ -39,11 +39,11 @@ body.yk-exam-start-ui #examIntro :is(button,a):focus-visible{
  outline:3px solid #ea6173!important;outline-offset:3px!important;
 }
 body.yk-exam-start-ui #online-mock-exam .exam-category.yk-start-card{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;
  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
  border:1px solid var(--yk-start-line)!important;border-radius:18px!important;
  background:var(--yk-start-surface)!important;color:var(--yk-start-ink)!important;
- padding:clamp(14px,3.8vw,22px)!important;box-shadow:none!important;overflow:visible!important;
+ padding:clamp(17px,4.6vw,24px)!important;box-shadow:none!important;overflow:visible!important;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-top-v742{
  display:flex!important;gap:12px!important;align-items:center!important;justify-content:space-between;
@@ -58,17 +58,17 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742>.ico
  font-size:24px!important;margin:0!important;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card h3{
- color:var(--yk-start-ink)!important;font-size:clamp(19px,5vw,26px)!important;line-height:1.35!important;
+ color:var(--yk-start-ink)!important;font-size:clamp(22px,6vw,29px)!important;line-height:1.35!important;
  word-break:normal;overflow-wrap:anywhere;margin:0!important;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card :is(.exam-card-mm,.exam-card-desc-v744 p,.jlpt-card-brief-v779,.jlpt-card-mm-v779){
- color:var(--yk-start-muted)!important;font-size:clamp(12px,3.1vw,14px)!important;
- line-height:1.65!important;min-height:0!important;margin:0!important;overflow-wrap:anywhere;
+ color:var(--yk-start-muted)!important;font-size:clamp(13px,3.65vw,16px)!important;
+ line-height:1.75!important;min-height:0!important;margin:0!important;overflow-wrap:anywhere;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card h3 .exam-card-mm{display:block!important;margin-top:4px!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-float-v743{
  display:block!important;position:static!important;transform:none!important;
- flex:0 0 58px;width:58px!important;height:76px!important;margin:0!important;padding:0!important;overflow:hidden;
+ flex:0 0 72px;width:72px!important;height:100px!important;margin:0!important;padding:0!important;overflow:hidden;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-cover-v742{
  width:100%!important;height:100%!important;object-fit:contain!important;position:static!important;
@@ -81,15 +81,15 @@ body.yk-exam-start-ui .yk-start-metrics{
 body.yk-exam-start-ui .yk-start-metrics>div{
  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
  background:var(--yk-start-raised);border:1px solid var(--yk-start-line);border-radius:11px;
- min-width:0;min-height:66px;padding:9px 4px;gap:4px;
+ min-width:0;min-height:76px;padding:11px 4px;gap:6px;
 }
-body.yk-exam-start-ui .yk-start-metrics b{font-size:clamp(15px,4.4vw,21px);line-height:1.3;color:var(--yk-start-ink);overflow-wrap:anywhere}
-body.yk-exam-start-ui .yk-start-metrics span{font-size:11px;line-height:1.5;color:var(--yk-start-muted);overflow-wrap:anywhere}
+body.yk-exam-start-ui .yk-start-metrics b{font-size:clamp(16px,5vw,24px);line-height:1.3;color:var(--yk-start-ink);overflow-wrap:anywhere}
+body.yk-exam-start-ui .yk-start-metrics span{font-size:clamp(11px,3.25vw,13px);line-height:1.55;color:var(--yk-start-muted);overflow-wrap:anywhere}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card :is(.exam-rule-badge,.exam-rule-mm,.jlpt-card-metrics-v754,.jlpt-card-private-v754){display:none!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-scope{display:flex!important;gap:6px!important;flex-wrap:wrap!important;padding:0!important;margin:0!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-scope span{
- font-size:11px!important;color:var(--yk-start-muted)!important;background:var(--yk-start-raised)!important;
- border:1px solid var(--yk-start-line)!important;border-radius:8px!important;padding:5px 8px!important;
+ font-size:12px!important;color:var(--yk-start-muted)!important;background:var(--yk-start-raised)!important;
+ border:1px solid var(--yk-start-line)!important;border-radius:8px!important;padding:7px 9px!important;
 }
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-hero-v754{
  display:flex!important;justify-content:space-between;align-items:center;min-height:0!important;height:auto!important;
@@ -98,7 +98,7 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-hero-v754{
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-intro-v754{padding:0!important;min-width:0}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card :is(.jlpt-card-kicker-v754,.jlpt-card-tier-v754){color:var(--yk-start-muted)!important;font-size:10px!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-level-v754{display:none!important}
-body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-cover-v754{position:static!important;width:66px!important;height:86px!important;flex:0 0 66px;display:block!important;transform:none!important}
+body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-cover-v754{position:static!important;width:78px!important;height:104px!important;flex:0 0 78px;display:block!important;transform:none!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-cover-main-v754{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important;box-shadow:none!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-cover-reflect-v754{display:none!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-steps-v754{display:flex!important;flex-wrap:wrap!important;gap:4px!important;background:none!important;padding:0!important;line-height:1.4}
@@ -107,9 +107,9 @@ body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-footer-v754{di
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-launch-v728,
 body.yk-exam-start-ui #examIntro #startSecond{
  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;
- width:100%!important;min-height:52px!important;margin:0!important;padding:10px 12px!important;
+ width:100%!important;min-height:60px!important;margin:0!important;padding:13px 14px!important;
  color:#fff!important;background:var(--yk-start-red)!important;border:1px solid transparent!important;
- border-radius:12px!important;box-shadow:none!important;font-size:clamp(14px,3.8vw,17px)!important;
+ border-radius:12px!important;box-shadow:none!important;font-size:clamp(16px,4.3vw,19px)!important;
  line-height:1.45!important;font-weight:800!important;text-align:center;white-space:normal!important;
  touch-action:manipulation;text-decoration:none;overflow-wrap:anywhere;
 }
@@ -128,15 +128,15 @@ body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-hub{background:t
 body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-category.yk-start-card{margin:0!important}
 body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .yk-start-notice{margin-bottom:10px!important}
 body.yk-exam-start-ui #examIntro{width:100%;max-width:640px;margin:0 auto!important}
-body.yk-exam-start-ui #examIntro .intro-frame{margin:0!important;padding:clamp(15px,4vw,24px)!important;
+body.yk-exam-start-ui #examIntro .intro-frame{margin:0!important;padding:clamp(18px,4.8vw,24px)!important;
  border-radius:18px!important;border:1px solid var(--yk-start-line)!important;
  background:var(--yk-start-surface)!important;color:var(--yk-start-ink)!important;box-shadow:none!important;
 }
 body.yk-exam-start-ui #examIntro .intro-top{gap:12px!important;align-items:center!important;margin-bottom:14px}
 body.yk-exam-start-ui #examIntro .intro-top>div{min-width:0}
-body.yk-exam-start-ui #examIntro .intro-top h1{font-size:clamp(20px,5.1vw,28px)!important;color:var(--yk-start-ink)!important;overflow-wrap:anywhere}
-body.yk-exam-start-ui #examIntro :is(.intro-top p,.intro-top small,.intro-back,.intro-frame>p){color:var(--yk-start-muted)!important;line-height:1.65!important;font-size:13px!important}
-body.yk-exam-start-ui #examIntro .intro-cover{width:66px!important;height:90px!important;flex:0 0 66px;object-fit:contain!important}
+body.yk-exam-start-ui #examIntro .intro-top h1{font-size:clamp(22px,5.8vw,29px)!important;color:var(--yk-start-ink)!important;overflow-wrap:anywhere}
+body.yk-exam-start-ui #examIntro :is(.intro-top p,.intro-top small,.intro-back,.intro-frame>p){color:var(--yk-start-muted)!important;line-height:1.75!important;font-size:15px!important}
+body.yk-exam-start-ui #examIntro .intro-cover{width:78px!important;height:108px!important;flex:0 0 78px;object-fit:contain!important}
 body.yk-exam-start-ui #examIntro .intro-cta{display:block!important;margin:14px 0 0!important}
 body.yk-exam-start-ui #examIntro .intro-frame>p{margin:10px 0!important}
 body.yk-exam-start-ui #examIntro #studySecond{display:none!important}
@@ -148,8 +148,8 @@ body.yk-exam-start-ui:has(#examIntro:not([hidden])) main.site-main{display:block
  body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7{gap:6px!important}
  body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{padding:6px 4px!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742{gap:7px}
- body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742>.icon{flex-basis:32px;height:32px;font-size:20px!important}
- body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-float-v743{flex-basis:48px;width:48px!important;height:63px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742>.icon{flex-basis:38px;height:38px;font-size:23px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-float-v743{flex-basis:clamp(55px,18vw,78px);width:clamp(55px,18vw,78px)!important;height:clamp(77px,25vw,108px)!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-mm-v779{display:none!important}
  body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-brief-v779{display:block!important}
 }
@@ -158,3 +158,33 @@ body.yk-exam-start-ui:has(#examIntro:not([hidden])) main.site-main{display:block
 body.yk-exam-start-ui #online-mock-exam .yk-start-card::before,
 body.yk-exam-start-ui #online-mock-exam .yk-start-card::after{display:none!important}
 body.yk-exam-start-ui #online-mock-exam .yk-start-card .yk-start-notice{margin:0!important}
+
+/* Use the available vertical phone space rather than compressing the card.
+   On short screens let content flow naturally; never pin the CTA behind the dock. */
+@media (max-width:720px) {
+ body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-category.yk-start-card,
+ body.yk-exam-start-ui #examIntro .intro-frame {
+  min-height:clamp(408px, 54svh, 505px)!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:space-between!important;gap:16px!important;
+ }
+ body.yk-exam-start-ui #examIntro .intro-frame>p{margin:0!important}
+ body.yk-exam-start-ui #examIntro .intro-cta{margin:0!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-desc-v744 p + p{margin-top:6px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .jlpt-card-cover-v754{flex-basis:clamp(57px,19vw,80px);width:clamp(57px,19vw,80px)!important;height:clamp(77px,26vw,109px)!important}
+ body.yk-exam-start-ui #examIntro .intro-cover{flex-basis:clamp(60px,20vw,82px);width:clamp(60px,20vw,82px)!important;height:clamp(83px,27vw,112px)!important}
+ body.yk-exam-start-ui #online-mock-exam .exam-feature-row-v7 .exam-tool-v7{min-height:56px}
+ body.yk-exam-start-ui .yk-start-notice,body.yk-exam-start-ui #yk-second-api-status{padding:14px 15px!important;font-size:14px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-launch-v728,
+ body.yk-exam-start-ui #examIntro #startSecond{min-height:60px!important}
+}
+@media (max-width:360px) {
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-card-copy-v742>.icon{flex-basis:30px;height:30px;font-size:19px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card h3{font-size:21px!important}
+ body.yk-exam-start-ui #online-mock-exam .yk-start-card .exam-book-float-v743{flex-basis:54px;width:54px!important;height:76px!important}
+ body.yk-exam-start-ui #examIntro .intro-top h1{font-size:20px!important}
+}
+@media(max-width:720px) and (max-height:660px) {
+ body.yk-exam-start-ui.yk872-single-exam #online-mock-exam .exam-category.yk-start-card,
+ body.yk-exam-start-ui #examIntro .intro-frame{min-height:0!important;gap:14px!important;justify-content:flex-start!important}
+}

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 const root=resolve('dist');
-const files=['mock-exams.html','mock-second-license.html',...readdirSync(join(root,'exams')).filter(f=>f.endsWith('.html')).map(f=>'exams/'+f)];
-assert.equal(files.length,14,'All 13 exam types and center must be built');
+const files=['mock-second-license.html',...readdirSync(join(root,'exams')).filter(f=>f.endsWith('.html')).map(f=>'exams/'+f)];
+assert.equal(files.length,13,'All 13 dedicated exam start pages must be built');
+const untouched=['index.html','mock-exams.html','assets/yk-v7900-mobile-home.css','assets/yk-v7900-mobile-home.js'];
+const snapshot=untouched.map(path=>readFileSync(join(root,path)));
 const style='yk-exam-start-ui.css',script='yk-exam-start-ui.js';
 for(const name of [style,script])copyFileSync(resolve('assets',name),join(root,'assets',name));
 for(const file of files){
@@ -14,8 +16,8 @@ for(const file of files){
  assert(html.includes('id="examIntro"')||html.includes('id="examPanel"'));
  html=html.replace(/<body class="([^"]+)"/,'<body class="$1 yk-exam-start-ui"');
  assert(html.includes(' yk-exam-start-ui"'));
- html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=1"></head>');
- html=html.replace('</body>','<script defer src="/assets/'+script+'?v=1"></script></body>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=2"></head>');
+ html=html.replace('</body>','<script defer src="/assets/'+script+'?v=2"></script></body>');
  if(file!=='mock-second-license.html'){
    const anchor="if(r.res.status===409&&r.data?.reason==='resume_other'){";
    assert.equal(html.split(anchor).length,2,'Expected existing conflict handler');
@@ -25,4 +27,5 @@ for(const file of files){
  }
  writeFileSync(target,html);
 }
-console.log('PASS: Exam UI applied to 14 generated pages; no backend, engine or permission changes');
+untouched.forEach((path,i)=>assert(snapshot[i].equals(readFileSync(join(root,path))),path+' must remain byte-identical'));
+console.log('PASS: Exam UI applied to 13 dedicated exam pages (directory and Home untouched); no backend, engine or permission changes');

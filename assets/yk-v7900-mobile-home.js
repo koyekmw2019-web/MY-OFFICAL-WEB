@@ -115,9 +115,9 @@ function renderProgress(rows){
 }
 function resumePercent(snapshot){
  if(!snapshot||typeof snapshot!=='object')return null;
- if(Array.isArray(snapshot.answers)&&snapshot.answers.length){
-   const n=snapshot.answers.filter(v=>v!==null&&v!==undefined&&v!==''&&(!Array.isArray(v)||v.length>0&&v.every(x=>x!==null&&x!==undefined&&x!==''))).length;
-   return Math.max(0,Math.min(100,Math.round(n/snapshot.answers.length*100)));
+ if(snapshot.type==='ordinary_second'&&Array.isArray(snapshot.answers)){
+   const n=snapshot.answers.filter(v=>v!==null&&v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length)).length;
+   return Math.max(0,Math.min(100,Math.round(n/95*100)));
  }
  return null;
 }
@@ -145,7 +145,6 @@ async function findResume(attempts,seq){
        finishedPhases+'/'+totalPhases+' '+label('အပိုင်းပြီး','sections finished','セクション完了'):
        progress===null?'':progress+'%';
      text('yk790ResumePercent',progressLabel);
-     $('yk790ResumeProgress').hidden=progress===null;
      $('yk790ResumeFill').style.width=(progress===null?0:progress)+'%';
      $('yk790ResumeProgress').setAttribute('aria-valuenow',String(progress??0));
      $('yk790ResumeProgress').setAttribute('aria-label',totalPhases?'Completed sections':'Saved answer progress');
