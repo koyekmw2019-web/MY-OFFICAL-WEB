@@ -52,7 +52,7 @@ html=html.replace('QA · ဒီစက်ပေါ်တွင်သာ သိမ
 html=html.replaceAll('Auto Save · この端末のみ','Auto Save · Server');
 html=html.replace('</head>','<style>#studySecond{display:none!important}</style></head>');
 html=html.replace('</body>',
- '<script defer src="/assets/yk-ordinary-second-online.js?v=7890"></script></body>');
+ '<script defer src="/assets/yk-ordinary-second-online.js?v=7890tools2"></script></body>');
 assert(html.includes('id="startSecond"')&&html.includes('yk-ordinary-second-online.js'),
  'Server-backed client missing');
 assert(!html.includes('QA PREVIEW / NOT PRODUCTION'),'QA warning survived');
@@ -146,3 +146,4 @@ await import('./apply-v7912-copy-dictionary-fix11.mjs');
 await import('./apply-exam-start-ui.mjs');
 
 await import('../tests/exam-start-ui.release.mjs');
+

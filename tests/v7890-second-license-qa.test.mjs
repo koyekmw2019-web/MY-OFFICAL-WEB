@@ -109,3 +109,24 @@ for (const [word, reading] of Object.entries({
   assert.equal(runInNewContext('fmt(prompt)', context), '<ruby>'+word+'<rt>'+reading+'</rt></ruby>');
 }
 console.log('PASS ruby text round-trip and coverage for '+prompts.length+' Japanese fields');
+
+// Regression: the ordinary-second start switch must control the actual ruby
+// renderer and share the existing global preference, without changing answers.
+const remembered=new Map(), attrs=new Map();
+const button={textContent:'',classList:{toggle:(k,v)=>attrs.set(k,v)},setAttribute:(k,v)=>attrs.set(k,v)};
+context.localStorage={getItem:k=>remembered.get(k)??null,setItem:(k,v)=>remembered.set(k,v)};
+context.document.querySelector=s=>s==='#furiganaToggleV7'?button:null;
+context.prompt='歩行者';
+runInNewContext('setFurigana(false)',context);
+assert.equal(button.textContent,'ふりがな OFF');assert.equal(attrs.get('aria-checked'),'false');
+assert.equal(remembered.get('yk_furigana_v7'),'off');
+assert.equal(runInNewContext('fmt(prompt)',context),'歩行者');
+const reloaded={document:context.document,localStorage:context.localStorage,prompt:context.prompt};
+runInNewContext(definitions,reloaded);
+runInNewContext('syncFuriganaSwitch()',reloaded);
+assert.equal(button.textContent,'ふりがな OFF');assert.equal(runInNewContext('fmt(prompt)',reloaded),'歩行者');
+runInNewContext('setFurigana(true)',reloaded);
+assert.equal(button.textContent,'ふりがな ON');assert.equal(attrs.get('aria-checked'),'true');
+assert.equal(remembered.get('yk_furigana_v7'),'on');
+assert.equal(runInNewContext('fmt(prompt)',reloaded),'<ruby>歩行者<rt>ほこうしゃ</rt></ruby>');
+console.log('PASS ordinary-second start switch actual ruby ON/OFF and shared preference across reload');

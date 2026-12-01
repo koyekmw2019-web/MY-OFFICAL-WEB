@@ -77,6 +77,7 @@ start=async function(mode='exam'){
     deadline:Date.parse(manifest.endsAt),started:Date.now(),completed:false
   };
   if(!Number.isFinite(state.deadline))throw new Error('Invalid server timer');
+  secondPanel(null);
   $x('#examIntro').hidden=true;
   if(clock)clearInterval(clock);
   render();
@@ -93,6 +94,50 @@ start=async function(mode='exam'){
   if(btn){btn.disabled=false;btn.textContent='模擬試験を開始・再開';}
  }
 };
+// Account-owned, verified results only. Do not put scores or account data in localStorage.
+let historyRequest=0;
+function secondHistoryRows(data){
+ if(!Array.isArray(data?.attempts))throw Error('Invalid score history');
+ return data.attempts.filter(row=>row?.exam_type===EXAM&&row.status==='submitted'&&
+  row.score_verified===true&&row.score!==null&&row.score!==undefined&&String(row.score).trim()!==''&&
+  Number.isInteger(Number(row.score))&&Number(row.score)>=0&&Number(row.score)<=100&&
+  typeof row.passed==='boolean').slice(0,12);
+}
+async function openSecondHistory(){
+ const request=++historyRequest;
+ if(secondPanelMode==='history'){secondPanel(null);return;}
+ const panel=secondPanel('history');
+ secondPanelTitle(panel,'↺ Score History');
+ secondPanelMessage(panel,secondText('ရမှတ်မှတ်တမ်း ရယူနေပါသည်…','Loading score history…','成績履歴を取得中…'));
+ try{
+  const data=await api('exam-my-activity');
+  if(request!==historyRequest||secondPanelMode!=='history')return;
+  const rows=secondHistoryRows(data);
+  secondPanelTitle(panel,'↺ Score History');
+  if(!rows.length){secondPanelMessage(panel,secondText('အတည်ပြုထားသော ရမှတ်မှတ်တမ်း မရှိသေးပါ။','No verified score history yet.','確認済みの成績履歴はまだありません。'));return;}
+  for(const row of rows){
+   const item=document.createElement('article');item.className='yk-second-tool-item yk-second-score-item';
+   const result=document.createElement('b');result.textContent=Number(row.score)+'/100 · '+(row.passed?'PASS':'FAIL');
+   const date=document.createElement('small');const timestamp=Date.parse(row.submitted_at||row.started_at||'');
+   date.textContent=Number.isFinite(timestamp)?new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium',timeZone:'Asia/Tokyo'}).format(timestamp):'';
+   item.append(result,date);panel.append(item);
+  }
+ }catch(error){
+  if(request!==historyRequest||secondPanelMode!=='history')return;
+  secondPanelTitle(panel,'↺ Score History');
+  if(error.status===401){
+   secondPanelMessage(panel,secondText('ရမှတ်မှတ်တမ်းကြည့်ရန် အကောင့်ဝင်ပါ။','Log in to view your score history.','成績履歴を見るにはログインしてください。'));
+   const login=document.createElement('a');login.className='yk-second-panel-action';login.href='/login.html';login.textContent='Login / Register';panel.append(login);
+  }else{
+   secondPanelMessage(panel,secondText('ရမှတ်မှတ်တမ်း ယခု ရယူ၍မရပါ။ ပြန်စမ်းကြည့်ပါ။','Could not load score history. Please try again.','成績履歴を取得できませんでした。もう一度お試しください。'));
+  }
+ }
+}
+$x('#examHistoryBtnV7').onclick=openSecondHistory;
+// Clear personal history and pending responses when leaving the page or starting a live exam.
+function clearSecondHistory(){historyRequest++;if(secondPanelMode==='history')secondPanel(null);}
+window.addEventListener('pagehide',clearSecondHistory);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearSecondHistory();});
 function boolLabel(x){return x===null?'未回答':x===true?'〇':'✕'}
 function safe(x){return escapeHTML(String(x??''))}
 function resultPage(review){

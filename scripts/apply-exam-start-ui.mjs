@@ -16,8 +16,8 @@ for(const file of files){
  assert(html.includes('id="examIntro"')||html.includes('id="examPanel"'));
  html=html.replace(/<body class="([^"]+)"/,'<body class="$1 yk-exam-start-ui"');
  assert(html.includes(' yk-exam-start-ui"'));
- html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=3"></head>');
- html=html.replace('</body>','<script defer src="/assets/'+script+'?v=4"></script></body>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=5"></head>');
+ html=html.replace('</body>','<script defer src="/assets/'+script+'?v=5"></script></body>');
  if(file!=='mock-second-license.html'){
    const anchor="if(r.res.status===409&&r.data?.reason==='resume_other'){";
    assert.equal(html.split(anchor).length,2,'Expected existing conflict handler');
@@ -29,3 +29,4 @@ for(const file of files){
 }
 untouched.forEach((path,i)=>assert(snapshot[i].equals(readFileSync(join(root,path))),path+' must remain byte-identical'));
 console.log('PASS: Exam UI applied to 13 dedicated exam pages (directory and Home untouched); no backend, engine or permission changes');
+
