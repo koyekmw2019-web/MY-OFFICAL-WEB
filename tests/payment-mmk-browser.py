@@ -57,6 +57,8 @@ def check(width,lang,theme,plan,mode,b):
         p.locator(f'#examV728Overlay [data-plan="{plan}"]').click()
         p.locator('#payBank').wait_for()
         p.wait_for_function("document.querySelector('#yk-dual-payment-css')?.sheet")
+        surface=p.locator('#examV728Overlay .exam-v728-modal').evaluate("el=>getComputedStyle(el).backgroundColor")
+        assert (surface=='rgb(255, 255, 255)')==(theme=='light'),surface
         if mode!='jp-only':
             p.locator('#payMMK').click()
             if mode=='unavailable':
