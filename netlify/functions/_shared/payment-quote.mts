@@ -13,6 +13,9 @@ export const QUOTE_MS = 30 * 60_000;
 // is separate: a valid quote must always use the most recent fetched rate.
 export const MAX_RATE_AGE_MS = 120 * 60_000;
 const RATE_CACHE_MS = 5 * 60_000;
+// The official read-only selector took 5.65s during QA. Allow a bounded
+// 12s response window; stale/future rate checks remain unchanged.
+export const RATE_FETCH_TIMEOUT_MS = 12_000;
 export const RECEIPT_GRACE_MS = 24 * 60 * 60_000;
 export type Destination = {bank: "CB Pay"; key: typeof CB_PAY_KEY; currency: "MMK"; type: "Digital Account"; holder: string; phone: string; number: string};
 export type Rate = {source: "SBI Remit"; direction: "JPY/MMK"; method: "bank"; rate: string; updatedAt: string};
@@ -71,7 +74,7 @@ export async function fetchSbiRate(url: string, fetcher: typeof fetch = fetch, n
     try { return validateRate(cached.rate, now); } catch { cached = null; }
   }
   const publicPage=u.href===SBI_PUBLIC_EXCHANGE_URL;
-  const res = await fetcher(u, {redirect:"error", cache:"no-store", signal:AbortSignal.timeout(5_000), headers:{accept:"application/json",...(publicPage?{"content-type":"application/x-www-form-urlencoded"}:{})},...(publicPage?{method:"POST",body:"currency=MMK&base=JPY&mode=1week"}:{})});
+  const res = await fetcher(u, {redirect:"error", cache:"no-store", signal:AbortSignal.timeout(RATE_FETCH_TIMEOUT_MS), headers:{accept:"application/json",...(publicPage?{"content-type":"application/x-www-form-urlencoded"}:{})},...(publicPage?{method:"POST",body:"currency=MMK&base=JPY&mode=1week"}:{})});
   if (!res.ok) throw new Error("SBI rate unavailable");
   // The public form may respond as text despite returning JSON; strict JSON
   // parsing, exact endpoint and schema are required instead of HTML scraping.

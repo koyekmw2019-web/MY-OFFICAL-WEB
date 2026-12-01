@@ -78,9 +78,26 @@ export async function runQA(db:any,store:any,rateFetcher=fx.fetchSbiRate) {
 }
 export default async(req:Request,ctx:Context)=>{
  if(!guard(req,ctx))return new Response('Not found',{status:404,headers:HEADERS});
- if(req.method==='GET')return page('<form method="post"><button style="padding:14px">Run isolated QA once</button></form><p>Real hosted database and Blob, synthetic app roles, one read-only SBI sample. No real accounts, money or email.</p>');
+ if(req.method==='GET')return page('<form method="post"><button name="mode" value="rate" style="padding:14px">Read-only SBI rate diagnosis</button></form><p>Real hosted database and Blob, synthetic app roles, one read-only SBI sample. No real accounts, money or email.</p>');
  if(req.method!=='POST'||req.headers.get('origin')!=='https://'+HOST)return new Response('Forbidden',{status:403,headers:HEADERS});
  if(Netlify.env.get('EXAM_MMK_ENABLED')==='true'||Netlify.env.get('EXAM_SBI_PUBLIC_FEED_VERIFIED')==='true'||Netlify.env.get('RESEND_API_KEY')||Netlify.env.get('EXAM_CB_PAY_JSON'))return page('<p>Blocked: checkout or notification configuration is not isolated.</p>',409);
- try{const results=await runQA(getDatabase(),getStore({name:'payment-qa-isolated-receipts',consistency:'strong'}));return page('<pre style="white-space:pre-wrap">'+escape(results.join('\n'))+'</pre>',results.some(x=>x.startsWith('FAIL'))?500:200);}
- catch{return page('<p>FAIL: hosted DB/Blob runtime initialization.</p>',500);}
+ const form=await req.formData();
+ if(form.get('mode')==='rate'){
+  const start=Date.now();let status:number|undefined, stamp:string|undefined, format=false, observedRate:string|undefined;
+  try{
+   const rate=await fx.fetchSbiRate(fx.SBI_PUBLIC_EXCHANGE_URL,async(u,opts)=>{
+    const r=await fetch(u,opts);status=r.status;
+    try{const data=await r.clone().json();if(typeof data.last_update==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(data.last_update)){stamp=data.last_update;format=true;}if(typeof data.rate==='string'&&/^\d{1,3}(?:\.\d{1,6})?$/.test(data.rate))observedRate=data.rate;}catch{}
+    return r;
+   });
+   return page('<pre>PASS: live read-only SBI source validated. HTTP '+status+'; '+(Date.now()-start)+'ms; updated '+escape(rate.updatedAt)+'; '+escape(rate.rate)+' MMK/JPY. Checkout remains OFF.</pre>');
+  }catch(e:any){
+   let reason='transport or invalid source response';
+   if(e?.name==='TimeoutError'||e?.name==='AbortError')reason='request timeout';
+   else if(status!==undefined&&status!==200)reason='HTTP '+status;
+   else if(stamp&&Date.parse(stamp.replace(' ','T')+'+09:00')<start-fx.MAX_RATE_AGE_MS)reason='source timestamp exceeds 120-minute freshness limit';
+   return page('<pre style="white-space:pre-wrap">NOT VERIFIED: '+escape(reason)+'; HTTP '+(status??'no response')+'; '+(Date.now()-start)+'ms; timestamp '+escape(stamp??'not present')+'; format '+(format?'recognized':'unrecognized')+'; source rate '+escape(observedRate??'not present')+' (not a quote). Checkout remains OFF.</pre>');
+  }
+ }
+ return page('<p>Only read-only diagnosis is enabled for this deploy.</p>',405);
 };

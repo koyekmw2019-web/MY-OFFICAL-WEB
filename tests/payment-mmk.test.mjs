@@ -20,6 +20,7 @@ test('strict rate direction, bank method, source and timestamp validation',()=>{
 });
 test('hourly SBI rate policy allows a delayed publication but rejects after two hours',()=>{
  assert.equal(fx.MAX_RATE_AGE_MS,120*60000);
+ assert.equal(fx.RATE_FETCH_TIMEOUT_MS,12000);
  for(const minutes of [16,60,105,120])assert.equal(fx.validateRate({...rate,updatedAt:new Date(now-minutes*60000).toISOString()},now).rate,rate.rate);
  assert.throws(()=>fx.validateRate({...rate,updatedAt:new Date(now-120*60000-1).toISOString()},now));
 });
