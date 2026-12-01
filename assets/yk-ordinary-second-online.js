@@ -82,7 +82,10 @@ start=async function(mode='exam'){
   render();
   if(Date.now()>state.deadline)submit(true);
  }catch(e){
-  warn(authMessage(e));
+  if(e.status===409&&e.detail?.reason==='resume_other'){
+   const handled=!document.dispatchEvent(new CustomEvent('yk-exam-resume-other',{cancelable:true,detail:{requested:EXAM,type:e.detail.resumeType}}));
+   if(!handled)warn(authMessage(e));
+  }else warn(authMessage(e));
   if(e.status===401){
    const login=$x('#yk-second-login-link');if(login)login.hidden=false;
   }
@@ -143,7 +146,7 @@ submit=async function(auto=false){
 const note=document.createElement('p');
 note.id='yk-second-api-status';note.hidden=true;note.className='meta';
 note.style.cssText='padding:10px;border:1px solid #a33;border-radius:9px;color:#ffd4d4';
-const host=$x('#examIntro')||document.body;host.append(note);
+const host=$x('#examIntro')||document.body;const frame=$x('#examIntro .intro-frame');if(frame)frame.after(note);else host.append(note);
 const login=document.createElement('a');login.id='yk-second-login-link';
 login.href='/login.html';login.textContent='Login / Register';
 login.hidden=true;login.className='btn';host.append(login);
