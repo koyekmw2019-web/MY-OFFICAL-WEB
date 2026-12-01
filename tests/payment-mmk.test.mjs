@@ -15,8 +15,13 @@ test('four prices, exact fixed-point round up, invalid plan',()=>{
 });
 test('strict rate direction, bank method, source and timestamp validation',()=>{
  assert.equal(fx.validateRate(rate,now).rate,rate.rate);
- for(const bad of [{direction:'MMK/JPY'},{method:'cash'},{source:'Other'},{rate:28.7},{rate:'1000'},{updatedAt:new Date(now+1).toISOString()},{updatedAt:new Date(now-900001).toISOString()},{updatedAt:'2026-12-01 10:00'}])
+ for(const bad of [{direction:'MMK/JPY'},{method:'cash'},{source:'Other'},{rate:28.7},{rate:'1000'},{updatedAt:new Date(now+1).toISOString()},{updatedAt:new Date(now-fx.MAX_RATE_AGE_MS-1).toISOString()},{updatedAt:'2026-12-01 10:00'}])
   assert.throws(()=>fx.validateRate({...rate,...bad},now));
+});
+test('hourly SBI rate policy allows a delayed publication but rejects after two hours',()=>{
+ assert.equal(fx.MAX_RATE_AGE_MS,120*60000);
+ for(const minutes of [16,60,105,120])assert.equal(fx.validateRate({...rate,updatedAt:new Date(now-minutes*60000).toISOString()},now).rate,rate.rate);
+ assert.throws(()=>fx.validateRate({...rate,updatedAt:new Date(now-120*60000-1).toISOString()},now));
 });
 test('quote binds identity, amount, plan, recipient snapshot and original validity',()=>{
  const {quote,token}=fx.signQuote('test-user','month',rate,dest,secret,now);
@@ -37,7 +42,7 @@ test('approved feed candidate mocked, cache and stale failure, no unofficial rat
  const fetcher=async()=>{calls++;return Response.json(rate)};
  assert.equal((await fx.fetchSbiRate(url,fetcher,now)).rate,rate.rate);
  await fx.fetchSbiRate(url,fetcher,now+5000);assert.equal(calls,1);
- await assert.rejects(()=>fx.fetchSbiRate(url,fetcher,now+901000));
+ await assert.rejects(()=>fx.fetchSbiRate(url,fetcher,now+fx.MAX_RATE_AGE_MS+1000));
  await assert.rejects(()=>fx.fetchSbiRate('https://untrusted.test',fetcher,now));
  await assert.rejects(()=>fx.fetchSbiRate('http://ires.remit.co.jp/qa',fetcher,now));
  await assert.rejects(()=>fx.fetchSbiRate('https://ires.remit.co.jp/qa-bad',async()=>new Response('<html>no data</html>'),now));

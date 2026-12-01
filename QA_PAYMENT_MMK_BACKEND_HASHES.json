@@ -6,6 +6,6 @@
     "netlify/functions/exam-bank-details.mts": "036bbc259a55155d758250a2acf949b862c7061c89dcd510f477d2c53ce6887a",
     "netlify/functions/exam-payment-submit.mts": "30aeb089a1b736ea5a61260ce69a52a24feba531572bd82cc50b789b847c2c21",
     "netlify/functions/exam-admin-payments.mts": "171c50ecefb572ae67ffbce718c7fe998a68dada6728f999ee2056535e797157",
-    "netlify/functions/exam-my-activity.mts": "172c463ec08a93a064ca2caff2397e5df6c174ac6dad4ff8090e6bc2bcb12bc2"
+    "netlify/functions/exam-my-activity.mts": "22ed8994040e4bef4edb454b34b596e8f6fa188775520a0f8a383865e05aeb56"
   }
 }

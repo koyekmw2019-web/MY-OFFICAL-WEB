@@ -8,7 +8,11 @@ import { PLAN_PRICE } from "./security.mts";
 export const SBI_PUBLIC_EXCHANGE_URL = "https://www.remit.co.jp/en/kaigaisoukin/exchangeratecommission/exchange/";
 export const CB_PAY_KEY = "cb-pay-mmk";
 export const QUOTE_MS = 30 * 60_000;
-export const MAX_RATE_AGE_MS = 15 * 60_000;
+// SBI publishes reference rates hourly. Allow at most two publication
+// intervals (one delayed interval); beyond that, fail closed. Cache lifetime
+// is separate: a valid quote must always use the most recent fetched rate.
+export const MAX_RATE_AGE_MS = 120 * 60_000;
+const RATE_CACHE_MS = 5 * 60_000;
 export const RECEIPT_GRACE_MS = 24 * 60 * 60_000;
 export type Destination = {bank: "CB Pay"; key: typeof CB_PAY_KEY; currency: "MMK"; type: "Digital Account"; holder: string; phone: string; number: string};
 export type Rate = {source: "SBI Remit"; direction: "JPY/MMK"; method: "bank"; rate: string; updatedAt: string};
@@ -63,7 +67,7 @@ export function parsePublicSbiRate(raw:unknown,now=Date.now()):Rate {
 export async function fetchSbiRate(url: string, fetcher: typeof fetch = fetch, now=Date.now()): Promise<Rate> {
   const u = new URL(url);
   if (u.protocol !== "https:" || u.username || u.password || u.port || !(/(^|\.)remit\.co\.jp$/i.test(u.hostname))) throw new Error("Invalid SBI source URL");
-  if (cached?.url === u.href && now - cached.at < 15 * 60_000) {
+  if (cached?.url === u.href && now - cached.at < RATE_CACHE_MS) {
     try { return validateRate(cached.rate, now); } catch { cached = null; }
   }
   const publicPage=u.href===SBI_PUBLIC_EXCHANGE_URL;

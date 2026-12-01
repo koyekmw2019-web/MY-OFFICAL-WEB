@@ -12,7 +12,7 @@ Netlify production changes. Existing QA branch is reused; no new site.
 - CB Pay is local MMK transfer, not a remittance through SBI. Quote uses SBI
   bank-transfer JPY/MMK reference rate, integer kyat rounded up, no SBI fee.
 - Server signs user/plan/rate/amount/destination snapshots with a dedicated
-  secret. Quote validity: 30 minutes. Rate age <= 15 minutes. If already paid
+  secret. Quote validity: 30 minutes. Rate age <= 120 minutes (two hourly publication intervals; server cache 5 minutes). If already paid
   before expiry, original receipt can be submitted up to 24 hours after expiry,
   flagged for manual verification; never auto-reprice or auto-approve.
 - Submitted quote is saved with payment history; unique quote ID prevents
@@ -71,3 +71,39 @@ expect original menu IDs when dist exists). After build, verify:v7890 and
 payment-mmk-browser.py (Playwright + Chromium, optional CHROMIUM_EXECUTABLE).
 SQL rehearse using a temporary PGlite package and PGLITE_MODULE as documented
 in the test. Never connect these tests to a hosted DB.
+
+## 2026-12-01 follow-up — real PostgreSQL handler integration
+
+- Owner reported actual phone UI check passed (static QA, sample money only).
+- Local test `tests/payment-mmk-real-db.test.mjs` invokes the actual payment
+  handlers and shared auth/config with a disposable PGlite PostgreSQL database;
+  identity, provider and blob/notification transports are synthetic. 12 checks
+  cover migration readiness, JPY compatibility, four quotes, tamper and
+  stale/outage rejection, duplicate receipts, user history, admin approval,
+  duration and late receipts. Test surfaced a real JSONB null bug in mixed
+  legacy JPY/MMK payment history (PostgreSQL 22023); fixed with an object-type
+  guard and verified 12/12 PASS. No customer DB or email access.
+- Reuse existing private `yekun-ui-private-preview` site only. Its empty
+  isolated Netlify Database was provisioned; no migrations or real credentials
+  were applied there. Repository linking requires GitHub sign-in; hosted
+  payment functions, identity and live rate remain unverified. Keep the MMK
+  source and activation flags OFF until all gates pass.
+- To rerun the new test, use a disposable PGlite install as above and run
+  `node --experimental-strip-types tests/payment-mmk-real-db.test.mjs`.
+
+### SBI read-only source follow-up
+
+- At 15:46 JST (Dec 1), the official method-specific reference table was
+  observed to show Myanmar 1 JPY = 28.656300 MMK for bank transfer (口座宛),
+  versus 28.790025 for cash pickup. The chart selector displayed 28.6563 MMK
+  with `2026-12-01 14:05:52` as its last update. A separate read-only HTTP POST
+  returned HTTP 200 and matching JSON. This confirms the bank-rate mapping
+  in the observed sample, not a guarantee of future source availability.
+- Official page states hourly updates; previous 15-minute freshness rejected
+  otherwise valid published rates. Candidate now accepts at most 120 minutes
+  (one delayed publication interval, 5-minute cache), rejects future/stale
+  data and preserves the original signed 30-minute quote. New boundary test
+  covers 16/60/105/120 minutes and expiry. Source timestamp was consistent
+  with JST but timezone semantics and ongoing automated reuse still lack an
+  explicit stable feed contract. No live recurring requests were activated.
+- No real payment details, production database access or messages to SBI.
