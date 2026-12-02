@@ -66,9 +66,3 @@ let xml=read(sitemap);assert(!xml.includes(canonical));
 write(sitemap,one(xml,'</urlset>','<url><loc>'+canonical+'</loc></url></urlset>'));
 for(const level of [1,2,3,4,5])assert(existsSync(join(out,'exams','jlpt_n'+level+'.html')),'Missing JLPT exam route');
 console.log(JSON.stringify({jlptCenter:route,menuPagesUpdated:changed,homeHubRelocated:true,originalLessonsPreserved:true,backendChanged:false}));
-
-// Temporary viewport smoke check in the exact isolated QA site only.
-// Removed after QA. Never publish in production.
-if(process.env.SITE_ID==='d96085af-9caa-470e-a39c-fd02cd2b0183'){
- write(join(out,'jlpt-viewport-qa.htm'),`<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>JLPT viewport smoke check</title><style>body{margin:0;color:white;background:#141418;font:14px system-ui;padding:8px}main{display:flex;align-items:flex-start;gap:10px}section{flex:none}iframe{display:block;border:1px solid #888}p{margin:3px 0}</style></head><body><main><section><p>320 × 740</p><iframe title="320px viewport" width="320" height="740" src="/study/jlpt-center.html"></iframe></section><section><p>390 × 844</p><iframe title="390px viewport" width="390" height="844" src="/study/jlpt-center.html"></iframe></section><section><p>430 × 890</p><iframe title="430px viewport" width="430" height="890" src="/study/jlpt-center.html"></iframe></section></main></body></html>`);
-}

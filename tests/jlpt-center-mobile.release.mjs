@@ -56,3 +56,5 @@ for(const [i,level] of levels.entries()){
 for(const button of langButtons){button.click();assert.equal(root.lang,button.dataset.lang);assert.equal(storage.get('yk_lang'),button.dataset.lang);assert.equal(copy.textContent,copy.attrs['data-jc-'+button.dataset.lang]);}
 assert.deepEqual([...storage.keys()].sort(),['yk_jlpt_hub_level_v782','yk_lang']);
 console.log('JLPT center controller: 55 category destinations, 5 level states, 3 languages and preference-only storage PASS');
+assert.match(read('assets/yk-jlpt-center-mobile.css'),/html\[data-yk-ui-theme="light"\] \.yk-jc-levels button\[aria-pressed="true"\]\{color:#fff!important;background:#b9183c!important/);
+assert(!existsSync('dist/jlpt-viewport-qa.htm'),'Temporary viewport harness must not ship');
