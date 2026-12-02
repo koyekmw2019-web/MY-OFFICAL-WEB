@@ -52,7 +52,7 @@ check('Generated public dashboard pages and cache-busted UI assets',()=>{
 check('FIX03 header opener is unique, inside the existing dashboard header, and scoped to the four routes',()=>{
   const files=['dashboard.html','admin-dashboard.html','student-dashboard.html','member-dashboard.html'];
   for(const f of files){
-    const html=read('dist/'+f),header=html.match(/<header class="topbar">[\s\S]*?<\/header>/)?.[0];
+    const html=read('dist/'+f),header=html.match(/<header class="topbar"[^>]*>[\s\S]*?<\/header>/)?.[0];
     assert.equal((html.match(/id="ykDrawerOpen"/g)||[]).length,1,f);
     assert(header?.includes('id="ykDrawerOpen" aria-controls="siteMenu" aria-expanded="false" aria-label="Menu"'),f);
     assert(header.indexOf('id="ykDashboardLangPicker"')<header.indexOf('id="ykDrawerOpen"'),f);
@@ -70,7 +70,7 @@ check('FIX04 compact footer preserves logout ID, home logo and single account ac
     assert(!html.includes('<nav class="yk-dash-dock"'),f);
     assert.match(html,/<footer class="yk-dashboard-footer">[\s\S]*?id="dashLogout"[\s\S]*?<\/footer>/);
     assert.equal((html.match(/id="dashLogout"/g)||[]).length,1,f);
-    assert.match(html,/class="yk-brand-long-v778" href="\/#home"/);
+    assert.match(html,/class="yk-unified-brand yk-brand-long-v778" href="\/#home"/);
     assert(html.includes('yk-dashboard-footer-fix04.css?v=7912-fix04'),f);
     assert(html.includes('yk-dashboard-v758.js?v=7912-fix04'),f);
   }

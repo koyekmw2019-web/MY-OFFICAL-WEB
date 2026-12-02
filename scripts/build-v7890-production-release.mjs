@@ -155,3 +155,7 @@ await import('../tests/exam-start-ui.release.mjs');
 // Dedicated JLPT landing page and compact home entry (presentation only).
 await import("./apply-jlpt-center-mobile.mjs");
 await import("../tests/jlpt-center-mobile.release.mjs");
+
+// Shared YKOC header, last presentation-only pass on every public route.
+await import("./apply-unified-header.mjs");
+await import("../tests/unified-header.release.mjs");
