@@ -147,3 +147,7 @@ await import('./apply-exam-start-ui.mjs');
 
 await import('../tests/exam-start-ui.release.mjs');
 
+
+// Dedicated JLPT landing page and compact home entry (presentation only).
+await import("./apply-jlpt-center-mobile.mjs");
+await import("../tests/jlpt-center-mobile.release.mjs");
