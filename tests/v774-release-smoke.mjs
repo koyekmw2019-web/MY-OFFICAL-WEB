@@ -89,7 +89,7 @@ check('backend functions/migrations exactly match v7.70 source',()=>{
  assert.deepEqual(Object.keys(payment.files).sort(),[
   'netlify/functions/_shared/notify.mts','netlify/functions/exam-bank-details.mts',
   'netlify/functions/exam-payment-submit.mts','netlify/functions/exam-admin-payments.mts',
-  'netlify/functions/exam-my-activity.mts'].sort(),'Only payment paths may change');
+  'netlify/functions/exam-my-activity.mts','netlify/functions/_shared/auth.mts'].sort(),'Only payment paths and the strict admin authorization guard may change');
 
  assert.equal(v7890.release,'v7.89.0');
  assert.equal(Object.keys(v7890.files).length,5,'Only five audited existing backend files may change');

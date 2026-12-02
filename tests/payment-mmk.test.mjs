@@ -63,6 +63,16 @@ test('no external FX adapter or rate activation dependencies remain; valid recip
  assert.doesNotMatch(source('exam-payment-quote.mts'),/fetchSbiRate|EXAM_SBI|await fetch/);
  assert.doesNotMatch(source('_shared/payment-quote.mts'),/fetchSbiRate|SBI_PUBLIC_EXCHANGE_URL|await fetch/);
 });
+test('actual shared admin guard fails closed for missing and malformed Identity roles', async()=>{
+ const code=stripTypeScriptTypes(source('_shared/auth.mts'),{mode:'strip'}).replace(/^import .*;$/gm,'').replace(/export /g,'');
+ let identity=null; const ctx={Response,console,getUser:async()=>identity};vm.createContext(ctx);vm.runInContext(code+'\nglobalThis.guard=requireAdmin;',ctx);
+ const deny=async(expected)=>assert.rejects(ctx.guard(),e=>e instanceof Response&&e.status===expected);
+ await deny(401);
+ for(const roles of [undefined,null,[],['member'],['Admin'], 'admin', {0:'admin'}, ['admin',7], [null,'admin']]){
+  identity={id:'qa-member',email:'qa@example.invalid',roles};await deny(403);
+ }
+ identity={id:'qa-admin',email:'qa@example.invalid',roles:['member','admin']};assert.equal(await ctx.guard(),identity);
+});
 function handler(p,ctx){
  const code=stripTypeScriptTypes(source(p),{mode:'strip'}).replace(/^import .*;$/gm,'').replace('export default async','globalThis.handler=async');
  const sandbox={Response,Request,Date,File,FormData,URL,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,...fx,...ctx};

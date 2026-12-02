@@ -8,7 +8,11 @@ export async function requireUser() {
 
 export async function requireAdmin() {
   const user = await requireUser();
-  if (!user.roles.includes("admin")) throw new Response("Forbidden", { status: 403 });
+  // Identity omits roles for ordinary members. Only a well-formed role array
+  // explicitly containing admin may authorize privileged endpoints.
+  const roles: unknown = user.roles;
+  if (!Array.isArray(roles) || !roles.every(role => typeof role === "string") ||
+      !roles.includes("admin")) throw new Response("Forbidden", { status: 403 });
   return user;
 }
 
