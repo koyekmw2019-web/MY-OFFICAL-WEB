@@ -291,8 +291,8 @@ test('v7.90.0 QA mobile Home is add-on only and keeps existing site routes',asyn
  const exam=readFileSync(join(dist,'mock-exams.html'),'utf8');
  const dashboard=readFileSync(join(dist,'assets/yk-v7900-mobile-home.js'),'utf8');
  const css=readFileSync(join(dist,'assets/yk-v7900-mobile-home.css'),'utf8');
- const originalLogo='<img src="/yk-192.png" alt="YK Logo"';
- assert(home.includes(originalLogo),'Official YK logo changed');
+ const originalLogo='<img src="/yk-192.png" alt=""';
+ assert(home.includes(originalLogo)&&home.includes('aria-label="STUDYING WITH YE KUN (YKOC) Home"'),'Official YK logo or accessible brand changed');
  assert(home.includes('id="yk790MobileHome"'));
  assert(home.includes('id="study-hub"')&&home.includes('id="driving-dictionary"')&&home.includes('id="portal"'));
  assert(home.includes('id="siteMenu"')&&home.includes('id="yk-mobile-nav"'));
