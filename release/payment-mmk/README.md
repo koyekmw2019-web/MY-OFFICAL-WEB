@@ -185,3 +185,40 @@ in the test. Never connect these tests to a hosted DB.
   Not actual mobile-device or actual Identity checkout QA.
 - Remove all temporary fixture files/build hook; final QA deploy must
   have 25 functions only. Keep activation disabled and main unchanged.
+
+## 2026-12-02 — actual hosted QA and Main integration checkpoint
+
+- Current Main baseline: 1e30f2791bb06002f365d96ef656a6189e89fc4b.
+  Isolated QA head: 0cd5e0707b0a10ac2420ca6afbae4679f4e0205f,
+  published private QA deploy 6b0faabaa7a356c7bd6cd50e (25 functions).
+  This supersedes the earlier Identity-502 blocker above. Actual QA member
+  checkout and signed quotes for all four plans passed; QA synthetic payment
+  request #4 (60,000 MMK/month) was submitted, viewed as Admin, rejected for
+  mismatched amount then approved at the exact amount. Server verified 30 days
+  (2026-12-02 to 2027-01-01 JST). No actual transfer. Temporary QA admin role
+  was removed and browser logged out. Member paid UI after re-login not checked.
+  Hosted endpoint counts after auth fix: 19 HTTP 200, expected 401 and 403,
+  zero 5xx for exam-admin-payments, exam-admin-receipt, exam-status.
+- Integration candidate is based on the current Main tree and includes the
+  26 payment/auth/test/build/documentation paths of the QA diff only.
+  The already published JLPT and global logo/header releases are retained.
+  Hide the MMK offer copy and prices until authenticated bank-details confirms
+  MMK is available, including the feature-off/pre-migration state.
+- Local source test suite, full public build, verify:v7890, JLPT and unified
+  header release contracts, fixed-price unit (10/10), disposable PostgreSQL
+  handler integration (13/13) and migration rehearsal all passed. Offline
+  Chromium checkout (8/8): all four MMK prices, 3 JPY-only language/viewport
+  cases (no MMK offer, price or button and no new quote calls), unavailable
+  quote recovery, MMK/JPY switching, receipt submit fixture, overflow.
+  Production baseline and candidate public build comparison: 352 -> 355
+  files, 3 new payment assets, 20 affected route/asset files, 0 removed.
+  Identity bundle differs only in local dependency directory comments.
+  All question-bank/answer-key data and existing migration paths unchanged.
+- This is a local integration candidate, not a production release. The
+  additional disabled-state UI guard has not yet been deployed to hosted QA.
+  No real bank account or secret is committed. Keep EXAM_MMK_ENABLED off for
+  any initial Main/Production release, leave the additive SQL staged, and
+  separately authorize exact hosted QA commit/deploy, Main integration,
+  production publication, live migration/recipient verification/config and
+  CB Pay activation. The actual production email transport has not been
+  exercised by this test.

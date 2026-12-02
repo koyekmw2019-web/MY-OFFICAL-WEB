@@ -17,5 +17,5 @@
 @media(max-width:470px){.exam-v728-modal button.exam-plan-card-v728{min-height:116px;padding:14px}.exam-v728-modal .exam-plans-v728{gap:9px}}
 @media(max-width:350px){.exam-v728-modal .exam-plans-v728{grid-template-columns:1fr}}
 
-.exam-v728-modal [data-mmk-plan-price][hidden]{display:none!important}
+.exam-v728-modal .yk88-plan-mmk[hidden],.exam-v728-modal [data-mmk-plan-price][hidden]{display:none!important}
 .exam-v728-modal [data-mmk-plan-price]{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

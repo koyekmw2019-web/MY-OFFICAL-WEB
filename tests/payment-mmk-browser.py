@@ -25,7 +25,7 @@ def stamp(dt): return dt.isoformat().replace('+00:00','Z')
 def check(width,lang,theme,plan,mode,b):
     ctx=b.new_context(viewport={'width':width,'height':844},service_workers='block')
     ctx.add_init_script(f"localStorage.setItem('yk_lang',{json.dumps(lang)});localStorage.setItem('yk_ui_theme',{json.dumps(theme)})")
-    state={'available':mode!='jp-only','fail':mode=='unavailable','quote_calls':0,'submit':[]}
+    state={'available':mode!='jp-only','fail':mode=='unavailable','quote_calls':0,'bank_calls':0,'submit':[]}
     errors=[]
     def route(r):
         p=urlparse(r.request.url).path
@@ -35,7 +35,9 @@ def check(width,lang,theme,plan,mode,b):
         if p.startswith('/.netlify/functions/'):
             ep=p.split('/')[-1]
             if ep=='exam-status':return r.fulfill(json={'authenticated':True,'email':'qa@example.invalid','roles':[],'student':None,'paid':None,'pendingPayment':None,'freeUsedTypes':['truck']})
-            if ep=='exam-bank-details':return r.fulfill(json={'banks':[{'bank':'QA Japan Bank','holder':'QA TEST','number':'0000000','type':'Ordinary'}],'mmkAvailable':state['available'],'mmkPrices':amounts if state['available'] else None})
+            if ep=='exam-bank-details':
+                state['bank_calls']+=1
+                return r.fulfill(json={'banks':[{'bank':'QA Japan Bank','holder':'QA TEST','number':'0000000','type':'Ordinary'}],'mmkAvailable':state['available'],'mmkPrices':amounts if state['available'] else None})
             if ep=='exam-payment-quote':
                 state['quote_calls']+=1
                 assert r.request.method=='POST'
@@ -56,8 +58,13 @@ def check(width,lang,theme,plan,mode,b):
         p.evaluate('window.YKExamAccess.planModal()')
         if mode!='jp-only':
             p.wait_for_function("Array.from(document.querySelectorAll('[data-mmk-plan-price]')).filter(e=>!e.hidden).length===4")
+            assert p.locator('.yk88-plan-mmk').is_visible()
             for key,amount in amounts.items():
                 assert f'{amount:,} MMK' in p.locator(f'[data-plan="{key}"] [data-mmk-plan-price]').inner_text()
+        else:
+            p.wait_for_function("document.querySelectorAll('[data-mmk-plan-price]').length===4")
+            assert p.locator('.yk88-plan-mmk').is_hidden()
+            assert p.locator('[data-mmk-plan-price]:visible').count()==0
         p.locator(f'#examV728Overlay [data-plan="{plan}"]').click()
         p.locator('#payBank').wait_for()
         p.wait_for_function("document.querySelector('#yk-dual-payment-css')?.sheet")
@@ -86,6 +93,7 @@ def check(width,lang,theme,plan,mode,b):
         else:
             assert not p.locator('#payMMK').count()
             assert 'QA Japan Bank' in p.locator('#payBankDetails').inner_text()
+            assert state['quote_calls']==0
         assert p.evaluate("document.querySelector('#examV728Overlay .exam-v728-modal').scrollWidth <= document.querySelector('#examV728Overlay .exam-v728-modal').clientWidth+2")
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
         folder=os.environ.get('YK_PAYMENT_SCREENSHOTS')
@@ -107,7 +115,7 @@ def check(width,lang,theme,plan,mode,b):
     finally:ctx.close()
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox'])
-    for a in [(320,'my','dark','week','mmk'),(390,'my','dark','month','mmk'),(390,'ja','light','3months','mmk'),(768,'en','light','year','mmk'),(1280,'en','dark','month','jp-only'),(390,'en','dark','month','unavailable')]:
+    for a in [(320,'my','dark','week','mmk'),(390,'my','dark','month','mmk'),(390,'ja','light','3months','mmk'),(768,'en','light','year','mmk'),(320,'my','dark','week','jp-only'),(390,'ja','light','3months','jp-only'),(1280,'en','dark','month','jp-only'),(390,'en','dark','month','unavailable')]:
         check(*a,b)
     b.close()
 server.shutdown()

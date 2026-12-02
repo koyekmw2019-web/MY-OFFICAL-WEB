@@ -32,13 +32,15 @@ const guestGuide = 'STUDYING WITH YE KUN students can use the exams free after S
 const miniPattern = /<div class="exam-plan-mini" id="examPlanMiniV739">[\s\S]*?<\/div>/g;
 const modalBlock = `function planModal(){
   const cards=Object.entries(PLANS).map(([k,p])=>\`<button type="button" class="exam-plan-card-v728" data-plan="\${k}" aria-label="\${p.name} ¥\${p.price.toLocaleString()}"><small>\${p.name}</small><b>¥\${p.price.toLocaleString()}</b><span data-mmk-plan-price hidden style="color:#159c75;font-weight:700"></span><span>Select to purchase this plan</span></button>\`).join('');
-  const o=overlay(\`<div class="exam-v728-modal-head"><h3>💳 Exam Plans</h3><button class="exam-v728-close">✕</button></div><p class="yk88-plan-instruction">To buy a plan, select the plan you want below. Then follow the bank transfer steps.</p><p class="yk88-plan-instruction yk88-plan-mmk">If you wish to pay in Myanmar kyat, select CB Pay (MMK) when available. The fixed price for your plan will be displayed.</p><div class="exam-plans-v728">\${cards}</div><div class="exam-backend-note-v728">Access begins only after an Admin approves the payment receipt.</div>\`);
+  const o=overlay(\`<div class="exam-v728-modal-head"><h3>💳 Exam Plans</h3><button class="exam-v728-close">✕</button></div><p class="yk88-plan-instruction">To buy a plan, select the plan you want below. Then follow the bank transfer steps.</p><p class="yk88-plan-instruction yk88-plan-mmk" hidden>If you wish to pay in Myanmar kyat, select CB Pay (MMK) when available. The fixed price for your plan will be displayed.</p><div class="exam-plans-v728">\${cards}</div><div class="exam-backend-note-v728">Access begins only after an Admin approves the payment receipt.</div>\`);
   $$('[data-plan]',o).forEach(c=>c.onclick=()=>checkout(c.dataset.plan));
   const cardsRoot=o.querySelector('.exam-plans-v728');
   currentUser().then(async user=>{
     if(!user||!cardsRoot?.isConnected)return;
     const {res,data}=await api('exam-bank-details');
     if(!res.ok||!data?.mmkAvailable||!data?.mmkPrices||!cardsRoot.isConnected||!o.classList.contains('open'))return;
+    const mmkNote=o.querySelector('.yk88-plan-mmk');
+    if(mmkNote)mmkNote.hidden=false;
     cardsRoot.querySelectorAll('[data-plan]').forEach(card=>{
       const amount=data.mmkPrices[card.dataset.plan];
       if(!Number.isSafeInteger(amount)||amount<=0)return;
