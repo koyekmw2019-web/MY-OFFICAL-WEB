@@ -1,6 +1,7 @@
 import { getDatabase } from "@netlify/database";
 import { verifyRequestOrigin } from "@netlify/identity";
 import { requireAdmin, asResponse } from "./_shared/auth.mts";
+import { CB_PAY_KEY, validStoredQuote } from './_shared/payment-quote.mts';
 import { PLAN_DAYS } from "./_shared/security.mts";
 
 /** Uses the existing exam_payment_requests table. A delete hides the request
@@ -10,7 +11,7 @@ export default async (req: Request) => {
     const admin = await requireAdmin();
     const db = getDatabase();
     if (req.method === "GET") {
-      const rows = await db.sql<any>`SELECT id,user_email,payer_name,plan_code,amount_yen,bank_key,transfer_date,status,submitted_at,approved_at,rejected_at,admin_note FROM exam_payment_requests WHERE deleted_at IS NULL ORDER BY submitted_at DESC LIMIT 200`;
+      const rows = await db.sql<any>`SELECT id,user_email,payer_name,plan_code,amount_yen,bank_key,transfer_date,status,submitted_at,approved_at,rejected_at,admin_note,to_jsonb(exam_payment_requests)->'payment_quote' AS payment_quote FROM exam_payment_requests WHERE deleted_at IS NULL ORDER BY submitted_at DESC LIMIT 200`;
       return Response.json({ payments: rows }, { headers: { "Cache-Control": "private, no-store" } });
     }
     if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
@@ -40,6 +41,13 @@ export default async (req: Request) => {
         await client.query("UPDATE exam_payment_requests SET status='rejected',rejected_at=NOW(),reviewed_by=$1,admin_note=$2 WHERE id=$3", [admin.email ?? admin.id, note, paymentId]);
         await client.query("COMMIT");
         return Response.json({ ok: true, status: "rejected" });
+      }
+      if (p.bank_key === CB_PAY_KEY) {
+        const q=p.payment_quote;
+        if (!validStoredQuote(q,p.plan_code,p.amount_yen) || body.confirmedMMK !== q.amountMMK) {
+          await client.query("ROLLBACK");
+          return Response.json({error:"Confirm the exact CB Pay amount against the receipt before approving."},{status:400});
+        }
       }
       const days = PLAN_DAYS[p.plan_code];
       if (!days) throw new Error("Invalid plan code on payment request");

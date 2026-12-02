@@ -84,6 +84,13 @@ check('PWA entry pages request the same-origin manifest with credentials', () =>
 check('backend functions/migrations exactly match v7.70 source',()=>{
  const manifest=JSON.parse(read('QA_v7_71_BACKEND_HASHES.json'));
  const v7890=JSON.parse(read('QA_v7890_APPROVED_BACKEND_HASHES.json'));
+ const payment=JSON.parse(read('QA_PAYMENT_MMK_BACKEND_HASHES.json'));
+ assert.equal(payment.release,'payment-mmk-qa');
+ assert.deepEqual(Object.keys(payment.files).sort(),[
+  'netlify/functions/_shared/notify.mts','netlify/functions/exam-bank-details.mts',
+  'netlify/functions/exam-payment-submit.mts','netlify/functions/exam-admin-payments.mts',
+  'netlify/functions/exam-my-activity.mts','netlify/functions/_shared/auth.mts'].sort(),'Only payment paths and the strict admin authorization guard may change');
+
  assert.equal(v7890.release,'v7.89.0');
  assert.equal(Object.keys(v7890.files).length,5,'Only five audited existing backend files may change');
  assert(Object.keys(manifest.files).length>=30);
@@ -99,7 +106,7 @@ check('backend functions/migrations exactly match v7.70 source',()=>{
    source=source.replace(/  \/\/ v7\.86\.5: persist section-level evidence[\s\S]*?\n  \/\/ Existing optional review data:/,'  // Existing optional review data:');
    bytes=Buffer.from(source);
   }
-  const expected=Object.hasOwn(v7890.files,p)?v7890.files[p]:h;
+  const expected=Object.hasOwn(payment.files,p)?payment.files[p]:Object.hasOwn(v7890.files,p)?v7890.files[p]:h;
   assert.equal(createHash('sha256').update(bytes).digest('hex'),expected,`Source backend changed: ${p}`);
  }
 });
