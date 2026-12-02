@@ -57,3 +57,6 @@ html[data-yk-ui-theme="light"] :is(.yk-jc-main,.yk-jc-teaser){--jc-card:#fff;--j
 @media(max-width:380px){.yk-jc-main{padding-inline:12px}.yk-jc-hero{grid-template-columns:minmax(0,1fr) 72px}.yk-jc-header .brand span{display:none}.yk-jc-tile{padding:11px}.yk-jc-grid{gap:8px}.yk-jc-levels{gap:5px}}
 .yk-jc-lesson-back{display:inline-flex;align-items:center;min-height:40px;margin:0 0 8px;color:inherit;font-size:13px;font-weight:750;text-decoration:none}
 .yk-jc-lesson-back:focus-visible{outline:2px solid #d94767;outline-offset:3px}
+/* The global light palette also targets pressed buttons. Keep red selection
+   text legible in both themes without changing unrelated controls. */
+html[data-yk-ui-theme="light"] .yk-jc-levels button[aria-pressed="true"]{color:#fff!important;background:#b9183c!important;border-color:#b9183c!important}
