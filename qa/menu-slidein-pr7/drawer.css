@@ -113,13 +113,24 @@ body.menu-open #menuBackdrop.menu-backdrop{opacity:1;visibility:visible;pointer-
 @media(max-width:720px){
  #siteMenu.ykoc-drawer{bottom:calc(73px + env(safe-area-inset-bottom,0px))!important;height:calc(100dvh - 73px - env(safe-area-inset-bottom,0px))!important;max-height:none!important;width:100%!important;border-left:none!important}
  #siteMenu.ykoc-drawer #ykoc-more .more-content{padding:11px 17px 30px}
- #yk-mobile-nav{position:fixed!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;bottom:0!important;left:0!important;right:0!important;max-width:none!important;gap:0!important;margin:0!important;padding:9px 5px calc(7px + env(safe-area-inset-bottom,0px))!important;min-height:calc(73px + env(safe-area-inset-bottom,0px))!important;border-radius:0!important;border:0!important;border-top:1px solid #222!important;background:rgba(10,10,11,.98)!important;box-shadow:0 -4px 20px #0007!important;z-index:1120!important}
- #yk-mobile-nav > :is(a,button){position:relative;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;min-height:55px;padding:4px 0;border:0;border-radius:9px;background:transparent!important;color:#a3a3a5;font:650 11px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
- #yk-mobile-nav > :is(a,button) svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ /* YKOC Signature Dock: keep the original five routes and behavior. */
+ #yk-mobile-nav{position:fixed!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;left:max(12px,env(safe-area-inset-left,0px))!important;right:max(12px,env(safe-area-inset-right,0px))!important;max-width:520px!important;gap:2px!important;margin:0 auto!important;padding:6px!important;min-height:68px!important;box-sizing:border-box;border-radius:26px!important;border:1px solid #39393e!important;background:#19191c!important;box-shadow:0 6px 24px #0007!important;z-index:1120!important}
+ @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){
+  #yk-mobile-nav{background:rgba(25,25,28,.92)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ }
+ #yk-mobile-nav > :is(a,button){position:relative;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;min-height:54px;padding:2px 0;border:0;border-radius:18px;background:transparent!important;color:#a1a1aa;font:650 11px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+ #yk-mobile-nav > :is(a,button) svg{width:44px;height:36px;max-width:100%;box-sizing:border-box;padding:6px 10px;border-radius:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  #yk-mobile-nav > :is(a,button) > span{white-space:nowrap;font-size:11px;letter-spacing:0;font-weight:650}
- #yk-mobile-nav > :is(a,button)[aria-current="page"],#yk-mobile-nav > button[aria-expanded="true"]{color:#fff!important;background:transparent!important}
+ #yk-mobile-nav > :is(a,button)[aria-current="page"],#yk-mobile-nav > button[aria-expanded="true"]{color:#ff5966!important;background:transparent!important}
  #yk-mobile-nav > button[aria-expanded="true"]:before{content:"";position:absolute;top:-9px;left:33%;right:33%;height:3px;background:#c51f30;border-radius:10px}
- #yk-mobile-nav > :is(a,button)[aria-current="page"] svg{color:#f1f1f1!important;transform:none!important}
+ #yk-mobile-nav > :is(a,button)[aria-current="page"] svg{color:#ff5966!important;background:#521820;transform:none!important}
+ html[data-yk-ui-theme="light"] #yk-mobile-nav{background:#fff!important;border-color:#dedee3!important;box-shadow:0 6px 24px #25253724!important}
+ @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){
+  html[data-yk-ui-theme="light"] #yk-mobile-nav{background:rgba(255,255,255,.93)!important}
+ }
+ html[data-yk-ui-theme="light"] #yk-mobile-nav > :is(a,button){color:#616570!important;background:transparent!important}
+ html[data-yk-ui-theme="light"] #yk-mobile-nav > :is(a,button)[aria-current="page"],html[data-yk-ui-theme="light"] #yk-mobile-nav > button[aria-expanded="true"]{color:#9d1e36!important;background:transparent!important}
+ html[data-yk-ui-theme="light"] #yk-mobile-nav > :is(a,button)[aria-current="page"] svg{color:#9d1e36!important;background:#f6d9e1}
  #yk-mobile-nav[hidden]{display:none!important}
  body.menu-open #yk-mobile-nav:not([hidden]){display:grid!important}
 }
