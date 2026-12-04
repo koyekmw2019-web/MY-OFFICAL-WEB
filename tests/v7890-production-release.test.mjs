@@ -253,7 +253,10 @@ test('v7.89.7 mobile access cards fully scroll clear of fixed bottom dock',()=>{
  assert(css.includes('scroll-margin-bottom:calc(108px + env(safe-area-inset-bottom,0px))'));
  assert(css.includes('@media(max-width:720px) and (max-height:770px)'));
  assert(!css.includes('display:none!important'));
- assert(nav.includes('min-height:calc(73px + env(safe-area-inset-bottom,0px))'));
+ // Floating dock: reserve covers the 68px dock, bottom gap and safe area.
+ for(const rule of ['min-height:68px!important','bottom:calc(8px + env(safe-area-inset-bottom,0px))!important','min-height:54px','border-radius:26px!important','grid-template-columns:repeat(5,minmax(0,1fr))!important'])
+   assert(nav.includes(rule), 'Expected dock rule: '+rule);
+ assert(exam.includes('/assets/ykoc-pr7-menu-drawer.css?v=20261204-floating-nav1'));
  for(const tab of ['home','study','exam','video','account'])
    assert(exam.includes('data-tab="'+tab+'"'));
 });
