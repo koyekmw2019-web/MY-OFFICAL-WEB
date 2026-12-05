@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {catalog,totals,accessStates,isAvailable} from '../public/listening-ui/catalog.js';
+import {catalog,totals,accessStates,isAvailable,categorySummary} from '../public/listening-ui/catalog.js';
 import {patchDrawer,route} from '../integration/apply-listening-ui.mjs';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const ui=read('../public/listening-ui/listening.js');
@@ -55,4 +55,17 @@ test('Responsive safe-area, exact Main UX styles loaded',()=>{
  const drawer=read('../public/listening-ui/main-drawer.css');
  assert(drawer.includes('grid-template-columns:repeat(5,minmax(0,1fr))!important'));
  assert(drawer.includes('border-radius:26px!important'));
+});
+
+for (const [category, label, videos, questions, duration] of [
+ ['ALL','TRUCK · TAXI · BUS',35,70,'42:23'],['TRUCK','TRUCK',15,30,'17:47'],['TAXI','TAXI',10,20,'12:21'],['BUS','BUS',10,20,'12:14']
+]) test('Selected '+category+' summary reflects the current catalog',()=>{
+ assert.deepEqual(categorySummary(category),{label,videos,questions,duration});
+});
+test('Center hero follows the active filter on each render, not account permissions',()=>{
+ assert(ui.includes('const summary=categorySummary(filter);'));
+ for(const expression of ['${summary.label}','${summary.videos}','${summary.questions}','${summary.duration}'])assert(ui.includes(expression));
+ assert(ui.includes('filter=t.dataset.filter;render({scroll:false})'));
+ assert(ui.includes('class="lc-count">${allowed.size}/35'));
+ assert.throws(()=>categorySummary('INVALID'),RangeError);
 });
