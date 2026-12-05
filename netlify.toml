@@ -1,4 +1,6 @@
 [build]
+  # Review-only candidate: block all automatic hosted builds until explicit QA migration approval.
+  ignore = "exit 0"
   command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"

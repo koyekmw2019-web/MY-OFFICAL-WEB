@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHandler} from './fixtures/stream-smoke.mjs';
+const now=1_800_000_000_000;
+const origin='https://yekun-listening-private-qa.netlify.app';
+const env={CLOUDFLARE_STREAM_API_TOKEN:'test-secret-never-return',CLOUDFLARE_ACCOUNT_ID:'a'.repeat(32),CLOUDFLARE_STREAM_SAMPLE_VIDEO_UID:'b'.repeat(32),CLOUDFLARE_STREAM_CUSTOMER_HOST:'customer-test.cloudflarestream.com'};
+const context={site:{name:'yekun-listening-private-qa'},user:{id:'qa-user',expiresAt:new Date(now+600000)}};
+const request=(method='POST',source=origin)=>new Request(origin+'/.netlify/functions/stream-smoke',{method,headers:{origin:source}});
+const make=(fetchImpl,overrides={})=>createHandler({getEnv:key=>env[key],fetchImpl,now:()=>now,...overrides});
+const noFetch=async()=>{throw Error('unexpected outbound call');};
+const mock=(unsignedStatus=401,tokenStatus=200,manifestStatus=200,tokenValid=true)=>{
+  const calls=[];
+  const fetchImpl=async(url,opts)=>{calls.push({url,opts});if(calls.length===1)return new Response('',{status:unsignedStatus});if(calls.length===2)return Response.json({success:tokenValid,result:{token:'header.payload.signature'}},{status:tokenStatus});return new Response('#EXTM3U\n',{status:manifestStatus});};
+  return {calls,fetchImpl};
+};
+test('rejects another site',async()=>assert.equal((await make(noFetch)(request(),{...context,site:{name:'production'}})).status,403));
+test('rejects unauthenticated requests',async()=>assert.equal((await make(noFetch)(request(),{site:context.site})).status,401));
+test('rejects expired team login',async()=>assert.equal((await make(noFetch)(request(),{...context,user:{id:'qa',expiresAt:new Date(now-1)}})).status,401));
+test('rejects cross-origin calls',async()=>assert.equal((await make(noFetch)(request('POST','https://evil.example'),context)).status,403));
+test('rejects GET requests',async()=>assert.equal((await make(noFetch)(request('GET'),context)).status,405));
+test('fails closed if credentials missing',async()=>assert.equal((await make(noFetch,{getEnv:()=>undefined})(request(),context)).status,503));
+test('stops when unsigned playback is allowed',async()=>{const m=mock(200);const r=await make(m.fetchImpl)(request(),context);assert.equal(r.status,412);assert.equal(m.calls.length,1)});
+test('handles rejected token upstream',async()=>{const m=mock(401,401);assert.equal((await make(m.fetchImpl)(request(),context)).status,502);assert.equal(m.calls.length,2)});
+test('rejects malformed upstream token response',async()=>{const m=mock(401,200,200,false);assert.equal((await make(m.fetchImpl)(request(),context)).status,502);assert.equal(m.calls.length,2)});
+test('fails on signed manifest rejection',async()=>{const m=mock(401,200,403);assert.equal((await make(m.fetchImpl)(request(),context)).status,502)});
+test('passes signed verification and never returns API secret',async()=>{const m=mock();const r=await make(m.fetchImpl)(request(),context);assert.equal(r.status,200);assert.match(r.headers.get('cache-control'),/no-store/);const raw=await r.text();assert.equal(raw.includes(env.CLOUDFLARE_STREAM_API_TOKEN),false);const data=JSON.parse(raw);assert.equal(data.ok,true);assert.equal(data.unsignedStatus,401);assert.equal(data.signedStatus,200);assert.equal(data.expiresAt,now+120000);assert.match(data.iframeUrl,/\/header\.payload\.signature\/iframe$/);assert.equal(m.calls[1].opts.headers.authorization,'Bearer '+env.CLOUDFLARE_STREAM_API_TOKEN);assert.deepEqual(JSON.parse(m.calls[1].opts.body),{exp:now/1000+120,downloadable:false});assert.equal(m.calls[0].opts.headers,undefined);assert.equal(m.calls[2].opts.headers,undefined)});
+test('caps playback expiry to QA session expiry',async()=>{const m=mock();const r=await make(m.fetchImpl)(request(),{...context,user:{id:'qa',expiresAt:new Date(now+30000)}});assert.equal((await r.json()).expiresAt,now+30000)});
