@@ -2,7 +2,7 @@
  * Not invoked by the Main build. Real access endpoint is separately fail-closed until isolated Identity/DB are configured.
  * Run only after the exact published Main build in a disposable QA checkout. */
 import assert from 'node:assert/strict';
-import {assertDisposableBuild} from './guard-ci-build.mjs';
+import {assertListeningBuild} from './guard-ci-build.mjs';
 import {readFileSync,writeFileSync,readdirSync,existsSync,cpSync,mkdirSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,7 +46,7 @@ export function buildListeningQA(dist,opts={}){
  return {qaOnly:true,drawerPages:edits.length,route,videoRoutePreserved:true,requiresStreamSecrets:true};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- assertDisposableBuild();
+ assertListeningBuild();
  assert(process.argv[2]==='--qa-only'&&process.argv[3],'Usage: node apply-listening-ui.mjs --qa-only path/to/generated-QA-dist');
  console.log(JSON.stringify(buildListeningQA(process.argv[3],{qaOnly:true})));
 }
