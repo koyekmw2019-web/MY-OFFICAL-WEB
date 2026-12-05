@@ -38,6 +38,8 @@ jobs:
         run: npm run build
       - name: v7.89.0 production-specific regression tests
         run: npm run verify:v7890
+      - name: Add only Listening Center to the fully verified Main build
+        run: node qa/listening-real-integration/integration/apply-listening-ui.mjs --qa-only dist
       - name: Compile Netlify Functions without production access
         run: |
           npx esbuild netlify/functions/listening-access.mts netlify/functions/ordinary-second-start.mts netlify/functions/ordinary-second-review.mts netlify/functions/exam-checkpoint.mts netlify/functions/exam-attempt-submit.mts --bundle --platform=node --format=esm --packages=external --outdir=/tmp/ykoc-v7890-function-check
