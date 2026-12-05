@@ -120,7 +120,7 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(!access.keys.includes(key))return error(access.mode==='guest'?'login_required':'access_required',access.mode==='guest'?401:403);
    const config=getConfig(),map=await catalog(config),uid=map.get(key);
    // Verify selected video is still protected immediately before issuing a token.
-   const v=await cf(config,'/'+uid);
+   let v;try{v=await cf(config,'/'+uid)}catch{return error('stream_metadata_unavailable',502)}
    if(v?.uid!==uid||v.requireSignedURLs!==true||v.readyToStream!==true||v.meta?.name!==files[category][video-1])return error('video_not_protected',412);
    // Re-check membership after upstream lookup. Expiry cannot be extended by
    // a stale page or a user-supplied value.
@@ -128,12 +128,14 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(!fresh.keys.includes(key))return error('access_required',403);
    const t=now(),exp=Math.floor(Math.min(t+MAX_LEASE_SECONDS*1000,fresh.until??Infinity,session.expiresAt??Infinity)/1000);
    if(!Number.isFinite(exp)||exp<=Math.floor(t/1000)+3)return error('access_expiring',403);
-   const result=await cf(config,'/'+uid+'/token',{exp,downloadable:false});
+   let result;try{result=await cf(config,'/'+uid+'/token',{exp,downloadable:false})}catch{return error('stream_token_unavailable',502)}
    const token=result?.token;
    if(typeof token!=='string'||!/^[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+$/.test(token))return error('invalid_token_response',502);
    let claims;try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'))}catch{return error('invalid_token_response',502)}
-   if(claims.sub!==uid||!Number.isInteger(claims.exp)||claims.exp>exp||claims.exp*1000<=now()||claims.downloadable===true)return error('invalid_token_claims',502);
-   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:claims.exp*1000,mode:fresh.mode,qaFixture});
+   if(claims.sub!==uid)return error('invalid_token_subject',502);
+   if(!Number.isInteger(claims.exp)||claims.exp>exp||claims.exp*1000<=now())return error('invalid_token_expiry',502);
+   if(claims.downloadable===true)return error('downloadable_token_rejected',502);
+   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:claims.exp*1000,leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,claims.exp*1000-now())),mode:fresh.mode,qaFixture});
   }catch{return error('access_service_unavailable',503)}
  };
 }

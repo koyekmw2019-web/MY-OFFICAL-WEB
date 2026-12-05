@@ -168,13 +168,13 @@ async function playVideo(){
   const data=await requestAccess('play',{category:c,video:i+1});
   if(n!==playEpoch||!selected||selected[0]!==c||selected[1]!==i||!availableFor(c,i))return;
   const url=new URL(data.iframeUrl);
-  if(url.protocol!=='https:'||!/^customer-[a-z0-9]+\.cloudflarestream\.com$/i.test(url.host)||url.username||url.password||!/^\/[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\/iframe$/.test(url.pathname)||url.search||url.hash||!Number.isFinite(data.expiresAt)||data.expiresAt<=Date.now()||data.expiresAt>Date.now()+181000)throw Error('invalid_playback');
+  if(url.protocol!=='https:'||!/^customer-[a-z0-9]+\.cloudflarestream\.com$/i.test(url.host)||url.username||url.password||!/^\/[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\/iframe$/.test(url.pathname)||url.search||url.hash||!Number.isFinite(data.expiresAt)||!Number.isFinite(data.leaseMs)||data.leaseMs<=0||data.leaseMs>180000)throw Error('invalid_playback');
   const player=root.querySelector('.lc-player');if(!player)throw Error('missing_player');
   const frame=document.createElement('iframe');frame.title=c+' Listening Video '+(i+1);frame.src=url.href;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';player.replaceChildren(frame);playerFrame=frame;playing=true;
   root.querySelector('.lc-primary').textContent='🎧 ကြည့်ရှုနေပါသည်';
   toast('ကြည့်ခွင့် အတည်ပြုပြီးပါပြီ။');
-  expiryTimer=setTimeout(()=>{if(n===playEpoch){stopPlayback();render({scroll:false});refreshAccess();toast('ကြည့်ရှုချိန်ကုန်ဆုံးပါပြီ။ ပြန်စမ်းနိုင်ပါသည်။')}},Math.max(0,data.expiresAt-Date.now()));
- }catch(e){if(n===playEpoch){toast(e.message==='access_required'?'ကြည့်ခွင့် သက်တမ်းကုန်ဆုံးပါပြီ။':'Video ဖွင့်မရသေးပါ။ ထပ်မံစမ်းပါ။');if(['access_required','login_required','access_expiring'].includes(e.message))refreshAccess()}}
+  expiryTimer=setTimeout(()=>{if(n===playEpoch){stopPlayback();render({scroll:false});refreshAccess();toast('ကြည့်ရှုချိန်ကုန်ဆုံးပါပြီ။ ပြန်စမ်းနိုင်ပါသည်။')}},Math.max(0,data.leaseMs-1000));
+ }catch(e){if(n===playEpoch){toast(e.message==='access_required'?'ကြည့်ခွင့် သက်တမ်းကုန်ဆုံးပါပြီ။':'Video ဖွင့်မရသေးပါ။ ထပ်မံစမ်းပါ။'+(!realIntegration&&/^[a-z_]{1,60}$/.test(e.message)?' · '+e.message:''));if(['access_required','login_required','access_expiring'].includes(e.message))refreshAccess()}}
  finally{if(n===playEpoch){playLoading=false;if(!playing)buttons.forEach(b=>b.disabled=false)}}
 }
 async function auditCatalog(){
