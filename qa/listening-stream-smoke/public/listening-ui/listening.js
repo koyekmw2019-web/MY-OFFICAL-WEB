@@ -174,7 +174,7 @@ async function playVideo(){
   root.querySelector('.lc-primary').textContent='🎧 ကြည့်ရှုနေပါသည်';
   toast('ကြည့်ခွင့် အတည်ပြုပြီးပါပြီ။');
   expiryTimer=setTimeout(()=>{if(n===playEpoch){stopPlayback();render({scroll:false});refreshAccess();toast('ကြည့်ရှုချိန်ကုန်ဆုံးပါပြီ။ ပြန်စမ်းနိုင်ပါသည်။')}},Math.max(0,data.leaseMs-1000));
- }catch(e){if(n===playEpoch){toast(e.message==='access_required'?'ကြည့်ခွင့် သက်တမ်းကုန်ဆုံးပါပြီ။':'Video ဖွင့်မရသေးပါ။ ထပ်မံစမ်းပါ။'+(!realIntegration&&/^[a-z_]{1,60}$/.test(e.message)?' · '+e.message:''));if(['access_required','login_required','access_expiring'].includes(e.message))refreshAccess()}}
+ }catch(e){if(n===playEpoch){toast(e.message==='access_required'?'ကြည့်ခွင့် သက်တမ်းကုန်ဆုံးပါပြီ။':'Video ဖွင့်မရသေးပါ။ ထပ်မံစမ်းပါ။'+(!realIntegration&&/^[a-z_0-9]{1,60}$/.test(e.message)?' · '+e.message:''));if(['access_required','login_required','access_expiring'].includes(e.message))refreshAccess()}}
  finally{if(n===playEpoch){playLoading=false;if(!playing)buttons.forEach(b=>b.disabled=false)}}
 }
 async function auditCatalog(){

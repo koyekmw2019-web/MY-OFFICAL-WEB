@@ -133,9 +133,13 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(typeof token!=='string'||!/^[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+$/.test(token))return error('invalid_token_response',502);
    let claims;try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'))}catch{return error('invalid_token_response',502)}
    if(claims.sub!==uid)return error('invalid_token_subject',502);
-   if(!Number.isInteger(claims.exp)||claims.exp>exp||claims.exp*1000<=now())return error('invalid_token_expiry',502);
+   const rawExpiry=claims.exp;
+   const tokenExpiry=typeof rawExpiry==='number'?rawExpiry:typeof rawExpiry==='string'&&/^\d{10}(?:\.\d+)?$/.test(rawExpiry)?Number(rawExpiry):NaN;
+   if(!Number.isFinite(tokenExpiry))return error('invalid_token_expiry_type',502);
+   if(tokenExpiry>exp)return error(qaFixture?'invalid_token_expiry_over_'+Math.min(999999,Math.ceil(tokenExpiry-exp)):'invalid_token_expiry',502);
+   if(tokenExpiry*1000<=now())return error('invalid_token_expiry_past',502);
    if(claims.downloadable===true)return error('downloadable_token_rejected',502);
-   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:claims.exp*1000,leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,claims.exp*1000-now())),mode:fresh.mode,qaFixture});
+   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:Math.floor(tokenExpiry*1000),leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,Math.floor(tokenExpiry*1000)-now())),mode:fresh.mode,qaFixture});
   }catch{return error('access_service_unavailable',503)}
  };
 }
