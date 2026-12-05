@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalog,totals,accessStates,isAvailable,categorySummary} from '../public/listening-ui/catalog.js';
-import {patchDrawer,route} from '../integration/apply-listening-ui.mjs';
+import {patchDrawer,route,qaRecoveryDestination,patchQARecoveryHome,patchQARecoveryLogin} from '../integration/apply-listening-ui.mjs';
+import {runInNewContext} from 'node:vm';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const ui=read('../public/listening-ui/listening.js');
 const css=read('../public/listening-ui/listening.css');
@@ -68,4 +69,30 @@ test('Center hero follows the active filter on each render, not account permissi
  assert(ui.includes('filter=t.dataset.filter;render({scroll:false})'));
  assert(ui.includes('class="lc-count">${allowed.size}/35'));
  assert.throws(()=>categorySummary('INVALID'),RangeError);
+});
+
+const qaOrigin='https://yekun-ordinary-second-qa.netlify.app';
+test('QA recovery routes only same-origin homepage tokens to dedicated login',()=>{
+ const syntheticHash='#recovery_token=synthetic-fixture-only';
+ for(const pathname of ['/','/index.html'])assert.equal(qaRecoveryDestination({origin:qaOrigin,pathname,hash:syntheticHash}),'/login.html'+syntheticHash);
+ for(const origin of ['https://yekun-mryethemenstyle.netlify.app','https://yekun-ordinary-second-qa.netlify.app.evil.invalid'])assert.equal(qaRecoveryDestination({origin,pathname:'/',hash:syntheticHash}),null);
+ for(const hash of ['#home','#study-hub','#invite_token=fake','#confirmation_token=fake','#recovery_token=','#not_recovery_token=fake'])assert.equal(qaRecoveryDestination({origin:qaOrigin,pathname:'/',hash}),null);
+ assert.equal(qaRecoveryDestination({origin:qaOrigin,pathname:'/login.html',hash:syntheticHash}),null);
+});
+test('early QA shim removes the home fragment and redirects only on the same QA origin',()=>{
+ const source='<html><head><script type="module" src="/assets/identity.bundle.js"></script></head><body></body></html>';
+ const patched=patchQARecoveryHome(source);
+ assert(patched.indexOf('data-qa-recovery-route')<patched.indexOf('identity.bundle.js'));
+ const code=patched.match(/<script data-qa-recovery-route>([\s\S]*?)<\/script>/)[1],calls=[];
+ runInNewContext(code,{URLSearchParams,location:{origin:qaOrigin,pathname:'/',search:'',hash:'#recovery_token=fixture',replace:v=>calls.push(['replace',v])},history:{replaceState:(_s,_t,v)=>calls.push(['clear',v])}});
+ assert.deepEqual(calls,[['clear','/'],['replace','/login.html#recovery_token=fixture']]);
+ assert.throws(()=>patchQARecoveryHome(patched));
+});
+test('existing dedicated recovery form retained, distinct QA banner only',()=>{
+ const html='<html><head><title>Login</title></head><body><form id="newPasswordForm"></form></body></html>';
+ const patched=patchQARecoveryLogin(html);
+ assert(patched.includes('<title>PRIVATE QA · Login</title>'));
+ assert(patched.includes('data-qa-auth-banner'));
+ assert(patched.includes('<form id="newPasswordForm"></form>'));
+ assert.throws(()=>patchQARecoveryLogin(patched));
 });
