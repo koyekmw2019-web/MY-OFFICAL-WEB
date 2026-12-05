@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {catalog,totals,accessStates,isAvailable} from '../public/listening-ui/catalog.js';
+import {patchDrawer,route} from '../integration/apply-listening-ui.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const ui=read('../public/listening-ui/listening.js');
+const css=read('../public/listening-ui/listening.css');
+const html=read('../public/study/listening-center.html');
+test('35 titles, 70 questions, accurate category totals and duration metadata',()=>{
+ assert.deepEqual(Object.fromEntries(Object.entries(catalog).map(([k,a])=>[k,a.length])),{TRUCK:15,TAXI:10,BUS:10});
+ assert.equal(Object.values(catalog).flat().length*2,70);
+ assert.equal(totals.ALL,'42:23');
+ for(const [title,duration] of Object.values(catalog).flat()){
+  assert(/（[ぁ-ゖー]+）/.test(title),title);
+  assert(/^\d:\d\d$/.test(duration),duration);
+ }
+});
+for(const [mode,n] of Object.entries(accessStates))test('QA access '+mode+' = '+n+'/35',()=>{
+ const available=Object.entries(catalog).flatMap(([c,a])=>a.map((_,i)=>isAvailable(mode,c,i))).filter(Boolean);
+ assert.equal(available.length,n);
+});
+test('separate listening route and menu tile, original routes and five tabs preserved',()=>{
+ assert.equal(route,'/study/listening-center.html');
+ assert(ui.includes("['video','Video','/video-class.html']"));
+ assert(ui.includes("['study','Study','/#study-hub']"));
+ assert(ui.includes("['account','Account','/dashboard.html']"));
+ assert(ui.includes("['headphones','နားထောင်ရန်','Listening Practice','35 Videos · 70 Questions',route]"));
+ assert(ui.includes("entry?'home':'study'"));
+ assert(!ui.includes("['headphones','Listening',route]"));
+});
+test('generated QA overlay replaces only the exact Portal shortcut, preserves Portal elsewhere',()=>{
+ const before='<nav id="yk-mobile-nav"><a href="/video-class.html">Video</a></nav><aside id="siteMenu"><a class="shortcut" data-menu-search="Portal YE KUN ポータル" href="/#portal"><span>Portal</span></a><a href="/#portal">YE KUN Portal</a></aside>';
+ const after=patchDrawer(before);
+ assert(after.includes('href="/study/listening-center.html"'));
+ assert(after.includes('href="/video-class.html">Video'));
+ assert(after.includes('<a href="/#portal">YE KUN Portal'));
+ assert.throws(()=>patchDrawer(after));
+});
+test('UI only, no secrets, video src, network requests, or downloadable links',()=>{
+ assert(!/(?:\bfetch\s*\(|XMLHttpRequest|\.netlify\/functions|cloudflarestream\.com|<video\b|<iframe\b|\bdownload=)/i.test(ui+html));
+ assert(html.includes('noindex,nofollow,noarchive'));
+ assert(ui.includes('LIVE VIDEO မပါဝင်ပါ'));
+ assert(ui.includes('QA TEST · Student Access နမူနာ'));
+ assert(css.includes('aspect-ratio:16/9'));
+});
+test('Responsive safe-area, exact Main UX styles loaded',()=>{
+ assert(html.includes('main-header.css')&&html.includes('main-drawer.css'));
+ assert(css.includes('@media(max-width:720px)')&&css.includes('safe-area-inset-bottom'));
+ const drawer=read('../public/listening-ui/main-drawer.css');
+ assert(drawer.includes('grid-template-columns:repeat(5,minmax(0,1fr))!important'));
+ assert(drawer.includes('border-radius:26px!important'));
+});
