@@ -1,5 +1,5 @@
 /** Add the approved Listening UI to a generated, isolated QA dist folder.
- * Not invoked by the Main build. No API, Database, Identity, payment, or Stream access.
+ * Not invoked by the Main build. Real access endpoint is separately fail-closed until isolated Identity/DB are configured.
  * Run only after the exact published Main build in a disposable QA checkout. */
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,readdirSync,existsSync,cpSync,mkdirSync} from 'node:fs';
@@ -32,7 +32,7 @@ export function buildListeningQA(dist,opts={}){
   }
  }
  assert(edits.length>=40,'Unexpected published page count; fail closed');
- const html=readFileSync(join(publicDir,'study/listening-center.html'),'utf8').replace('data-listening-view="center"','data-listening-view="center" data-integrated="true"');
+ const html=readFileSync(join(publicDir,'study/listening-center.html'),'utf8').replace('data-listening-view="center"','data-listening-view="center" data-integrated="true"').replace('</head>','<script type="module" src="/assets/identity.bundle.js"></script></head>');
  // Source shell keeps the route links on the QA origin instead of opening Main.
  mkdirSync(join(out,'listening-ui'),{recursive:true});
  for(const f of ['main-header.css','main-drawer.css','yk-logo.svg','listening.css','catalog.js','listening.js'])cpSync(join(publicDir,'listening-ui',f),join(out,'listening-ui',f));

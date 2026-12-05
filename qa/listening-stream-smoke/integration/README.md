@@ -1,9 +1,18 @@
-# Listening Practice UI · isolated QA only
-Published Main checked: 08854f5d6b5d65d0caead03ec6a142d894e8186e, Netlify deploy 6b1245bd19804a7ee59674f9 (locked).
-Separate route: /study/listening-center.html, following the JLPT /study/jlpt-center pattern.
-The real Video tab stays at /video-class.html; no new bottom tab. Study active on Listening.
-The sixth Hamburger shortcut replaces only the Portal tile. The original Portal section at /#portal is untouched.
-Standalone QA preview uses the exact Main unified header and floating dock styles with the actual logo. Existing non-Listening links open the unchanged Main site. The QA integration overlay uses same-origin links instead.
-All 35 verified titles and dashboard second-floor durations, 70 questions, and user-measured total 42:23. Free TRUCK 1/2, simulated roles, and completion are demo only.
-No video src, download URL, Cloudflare ID, secret, API request, DB, Identity, or Payment change in the preview.
-A future isolated full-app QA build can run the explicit --qa-only overlay after the existing Main build. It is intentionally not registered in the Main build, and this overlay is not a verified full-app release.
+# Listening Center — isolated QA server access
+
+Base: existing private `yekun-listening-private-qa`, branch `qa-listening-stream-smoke-20261205`. Main remains untouched. The separate route `/study/listening-center.html`, Video tab, Portal section and the approved header/drawer/dock are retained.
+
+## Private QA running mode
+The private QA site has Netlify team SSO, **not YKOC Identity or a verified isolated YKOC database**. Its `listening-qa` endpoint requires the exact QA site ID, same-origin JSON POST and a valid server-provided team session. The explicit QA selector exercises four synthetic entitlement scenarios on the server: guest 0; free 2 (TRUCK 1 and 2); paid 35; expired 2. This is not a real student account or payment. No payment, student data, identity account, DB migration or new site is created. No production credentials or data are used.
+
+The Stream API finds the 35 exact observed filenames, requires unique ready and signed-only assets, verifies selected video again, and requests a short-lived token with `downloadable:false`. Playback URL expiry is capped at 180 seconds and any applicable entitlement/team session expiry. No asset UID or credentials are included in the public catalog. The QA audit reports aggregate counts only. The player removes the iframe when navigating, changing accounts/scenarios, or when the token expires. Issued bearer URLs remain usable until their expiration; this is not DRM or screen recording prevention. The QA API token is the existing QA-only token, scheduled to expire 2026-12-12; it must be renewed separately before that date for continued testing.
+
+## Actual YKOC student integration (prepared, not activated)
+`student-entitlement.mjs` uses parameterized read-only queries against the same `exam_students` and `exam_paid_access` tables and date rules as existing YKOC `exam-status.mts` / `exam-access.mts`. Active linked classes and active paid plans grant all 35; expired or inactive users only 2; guest 0. Active validity is capped at midnight after the inclusive class expire_date or exact paid expires_at. No role/expiry/video UID from the client is trusted. Admin does not bypass entitlement in this draft. The adapter deliberately refuses the production site and standalone QA site.
+
+To run this adapter in a CONFIRMED isolated full-app QA checkout only:
+- Retain the existing app's `@netlify/identity` + `@netlify/database`, verified QA Identity and existing QA schema. Confirm normalized QA database endpoint is different from Production before any connection. No new migration is needed.
+- Copy this directory's `listening-access.mts` to root `netlify/functions/listening-access.mts`, `student-entitlement.mjs` to root `netlify/functions/_shared/student-entitlement.mjs`, and `../netlify/functions/_shared/listening-access.mjs` to root `netlify/functions/_shared/listening-access.mjs`.
+- Set `LISTENING_ISOLATED_QA_SITE_ID`, `LISTENING_ISOLATED_QA_ORIGIN`, `LISTENING_QA_DB_ENDPOINT`, `LISTENING_PRODUCTION_DB_ENDPOINT` (normalized host/database identifiers, never connection strings), and `LISTENING_REAL_QA_ENABLED=true` in that site's Functions env only; scope the Cloudflare credentials to the same isolated QA environment. Do not copy production DB credentials or attach a production database. No QA fixture route in the full-app deploy.
+- After existing Main build on separate QA branch, run `node qa/listening-stream-smoke/integration/apply-listening-ui.mjs --qa-only dist`. The UI receives only authenticated server access, no synthetic role selector, and uses the existing Identity bundle. Keep the same approved nav and Portal tile change only. Scope CSP frame-src to the Stream customer host where supported.
+- Hosted QA must test actual YKOC Identity login/logout, valid and expired student/class and payment, account switching, all 35 protected assets, and denied direct requests. Do not treat private synthetic QA as real-account E2E or as approval to publish Main.

@@ -37,11 +37,16 @@ test('generated QA overlay replaces only the exact Portal shortcut, preserves Po
  assert(after.includes('<a href="/#portal">YE KUN Portal'));
  assert.throws(()=>patchDrawer(after));
 });
-test('UI only, no secrets, video src, network requests, or downloadable links',()=>{
- assert(!/(?:\bfetch\s*\(|XMLHttpRequest|\.netlify\/functions|cloudflarestream\.com|<video\b|<iframe\b|\bdownload=)/i.test(ui+html));
+test('Server-backed QA player, no static Stream IDs, no downloads, and real mode separate',()=>{
  assert(html.includes('noindex,nofollow,noarchive'));
- assert(ui.includes('LIVE VIDEO မပါဝင်ပါ'));
  assert(ui.includes('QA TEST · Student Access နမူနာ'));
+ assert(ui.includes('SYNTHETIC ACCESS · LIVE STREAM'));
+ assert(ui.includes('/.netlify/functions/listening-qa'));
+ assert(ui.includes('/.netlify/functions/listening-access'));
+ assert(ui.includes("if(realIntegration)return '';"));
+ assert(ui.includes("frame.referrerPolicy='no-referrer'"));
+ assert(ui.includes('stopPlayback()'));
+ assert(!/\bdownload=|CLOUDFLARE_STREAM_API_TOKEN|[a-f0-9]{32}\//.test(ui+html));
  assert(css.includes('aspect-ratio:16/9'));
 });
 test('Responsive safe-area, exact Main UX styles loaded',()=>{

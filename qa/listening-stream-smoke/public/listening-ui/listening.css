@@ -44,3 +44,5 @@
 @media(max-width:720px){.listening-main{padding:11px 15px calc(107px + env(safe-area-inset-bottom,0px))}#yk-mobile-nav:not([hidden]){display:grid!important}.lc-thumb{width:82px}.lc-title{font-size:30px}.lc-hero{margin-top:18px;padding:17px}.lc-hero h2{font-size:23px}.lc-qa-drawer{margin-bottom:0}.lc-detailtitle{font-size:23px}.lc-rowtitle{font-size:12.5px}}
 @media(max-width:360px){.listening-main{padding-inline:12px}.lc-thumb{width:73px}.lc-row{gap:8px}.lc-filter{font-size:11px;padding:5px}.lc-stats strong{font-size:23px}.lc-title{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.lc-player iframe{width:100%;height:100%;position:absolute;inset:0;border:0;background:#050505}.lc-primary:disabled{opacity:.68}.lc-player-center:disabled{opacity:.65}
