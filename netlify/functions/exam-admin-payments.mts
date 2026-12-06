@@ -2,11 +2,13 @@ import { getDatabase } from "@netlify/database";
 import { verifyRequestOrigin } from "@netlify/identity";
 import { requireAdmin, asResponse } from "./_shared/auth.mts";
 import { CB_PAY_KEY, validStoredQuote } from './_shared/payment-quote.mts';
+import type { Context } from "@netlify/functions";
+import { afterPaymentCommit } from "./_shared/customer-email.mts";
 import { PLAN_DAYS } from "./_shared/security.mts";
 
 /** Uses the existing exam_payment_requests table. A delete hides the request
  * without erasing financial history or revoking granted paid access. */
-export default async (req: Request) => {
+export default async (req: Request, context?: Context) => {
   try {
     const admin = await requireAdmin();
     const db = getDatabase();
@@ -40,6 +42,7 @@ export default async (req: Request) => {
       if (action === "reject") {
         await client.query("UPDATE exam_payment_requests SET status='rejected',rejected_at=NOW(),reviewed_by=$1,admin_note=$2 WHERE id=$3", [admin.email ?? admin.id, note, paymentId]);
         await client.query("COMMIT");
+        afterPaymentCommit(db, context, paymentId, "rejected");
         return Response.json({ ok: true, status: "rejected" });
       }
       if (p.bank_key === CB_PAY_KEY) {
@@ -56,6 +59,7 @@ export default async (req: Request) => {
       const expires = new Date(new Date(starts).getTime() + days * 86400000).toISOString();
       await client.query("INSERT INTO exam_paid_access(user_id,payment_request_id,starts_at,expires_at) VALUES($1,$2,$3,$4)", [p.user_id, p.id, starts, expires]);
       await client.query("COMMIT");
+      afterPaymentCommit(db, context, paymentId, "approved");
       return Response.json({ ok: true, status: "approved", startsAt: starts, expiresAt: expires });
     } catch (e) {
       try { await client.query("ROLLBACK"); } catch {}
