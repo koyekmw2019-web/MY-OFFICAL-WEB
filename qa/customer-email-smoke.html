@@ -15,6 +15,14 @@ body{font:16px system-ui,sans-serif;max-width:650px;margin:40px auto;padding:20p
 <p>Requires the exact private QA host, an authenticated QA administrator, and the deliberately fictitious bank configured on that site.</p>
 <button id="prepare" disabled>Create one synthetic payment request</button>
 <output id="status" role="status">Checking QA session…</output>
+<div id="fixture" hidden>
+<h2>Expiry QA — request #1 only</h2>
+<p>These buttons change ONLY the already approved fictitious QA entitlement. No actual customer data. Run the scheduled function after each stage.</p>
+<button id="reminder">Prepare synthetic expiry reminder</button>
+<button id="expired">Prepare synthetic expired grant</button>
+<button id="events">Check synthetic notification ledger</button>
+<output id="fixtureStatus" role="status">Ready for QA fixture operations.</output>
+</div>
 <p><a href="/admin-dashboard.html">Open QA Admin Dashboard</a></p>
 <script type="module">
 const host="yekun-customer-email-pro-private-qa.netlify.app", bank="QA TEST BANK - DO NOT TRANSFER";
@@ -23,13 +31,26 @@ const key="ykoc-customer-email-qa-fixture-v1";
 const fail=(msg)=>{status.textContent=msg;btn.disabled=true};
 async function boot(){
  if(location.hostname!==host||location.protocol!=="https:"){fail("Wrong site. No request allowed.");return}
- if(sessionStorage.getItem(key)){fail("A request has already been attempted in this tab; verify QA database before any repeat.");return}
  const user=await window.YKIdentity?.getUser();
  if(!user||!Array.isArray(user.roles)||!user.roles.includes("admin")){fail("Authenticated QA administrator required.");return}
  const response=await fetch("/.netlify/functions/exam-bank-details",{credentials:"same-origin",cache:"no-store"});
  if(!response.ok){fail("QA bank details unavailable (HTTP "+response.status+").");return}
  const details=await response.json();
  if(details.mmkAvailable||details.banks?.length!==1||details.banks[0]?.bank!==bank||details.banks[0]?.number!=="NOT A REAL ACCOUNT"){fail("Synthetic bank configuration not verified. No request allowed.");return}
+ document.querySelector("#fixture").hidden=false;
+ const fo=document.querySelector("#fixtureStatus");
+ for(const action of ["reminder","expired","events"]){
+   const b=document.querySelector("#"+action);
+   b.addEventListener("click",async()=>{
+     b.disabled=true;fo.textContent="Checking synthetic fixture…";
+     try{
+       const r=await fetch("/.netlify/functions/exam-customer-email-qa-fixture",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:action==="events"?"status":action})});
+       const result=await r.json();fo.textContent="HTTP "+r.status+"\n"+JSON.stringify(result,null,2);
+     }catch{fo.textContent="Outcome unknown; inspect before retry."}
+     finally{if(action==="events")b.disabled=false}
+   });
+ }
+ if(sessionStorage.getItem(key)){fail("A request has already been attempted in this tab; verify QA database before any repeat.");return}
  status.textContent="QA administrator and synthetic bank verified. Ready for one fictitious request.";
  btn.disabled=false;
  btn.addEventListener("click",async()=>{
