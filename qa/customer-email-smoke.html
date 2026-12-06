@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>YKOC private synthetic payment QA</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:650px;margin:40px auto;padding:20px;background:#131318;color:#eee}h1{font-size:1.5rem}button{padding:14px 18px;border:0;border-radius:10px;font-weight:700;background:#d23b48;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}output{display:block;white-space:pre-wrap;margin:20px 0;padding:12px;background:#24242a;border-radius:8px}a{color:#ffb0bb}
+</style>
+<script type="module" src="/assets/identity.bundle.js"></script>
+</head>
+<body>
+<h1>YKOC · Private synthetic payment QA</h1>
+<p><strong>QA ONLY — DO NOT TRANSFER MONEY.</strong> This creates one fictitious monthly plan request through the unchanged payment-submit function. No financial transaction or real receipt.</p>
+<p>Requires the exact private QA host, an authenticated QA administrator, and the deliberately fictitious bank configured on that site.</p>
+<button id="prepare" disabled>Create one synthetic payment request</button>
+<output id="status" role="status">Checking QA session…</output>
+<p><a href="/admin-dashboard.html">Open QA Admin Dashboard</a></p>
+<script type="module">
+const host="yekun-customer-email-pro-private-qa.netlify.app", bank="QA TEST BANK - DO NOT TRANSFER";
+const btn=document.querySelector("#prepare"), status=document.querySelector("#status");
+const key="ykoc-customer-email-qa-fixture-v1";
+const fail=(msg)=>{status.textContent=msg;btn.disabled=true};
+async function boot(){
+ if(location.hostname!==host||location.protocol!=="https:"){fail("Wrong site. No request allowed.");return}
+ if(sessionStorage.getItem(key)){fail("A request has already been attempted in this tab; verify QA database before any repeat.");return}
+ const user=await window.YKIdentity?.getUser();
+ if(!user||!Array.isArray(user.roles)||!user.roles.includes("admin")){fail("Authenticated QA administrator required.");return}
+ const response=await fetch("/.netlify/functions/exam-bank-details",{credentials:"same-origin",cache:"no-store"});
+ if(!response.ok){fail("QA bank details unavailable (HTTP "+response.status+").");return}
+ const details=await response.json();
+ if(details.mmkAvailable||details.banks?.length!==1||details.banks[0]?.bank!==bank||details.banks[0]?.number!=="NOT A REAL ACCOUNT"){fail("Synthetic bank configuration not verified. No request allowed.");return}
+ status.textContent="QA administrator and synthetic bank verified. Ready for one fictitious request.";
+ btn.disabled=false;
+ btn.addEventListener("click",async()=>{
+   btn.disabled=true;
+   if(sessionStorage.getItem(key))return;
+   sessionStorage.setItem(key,"attempted");
+   status.textContent="Submitting synthetic QA receipt…";
+   try{
+     const canvas=document.createElement("canvas");canvas.width=800;canvas.height=400;
+     const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,800,400);
+     ctx.fillStyle="#b91c38";ctx.font="bold 54px sans-serif";ctx.fillText("QA TEST ONLY",45,100);
+     ctx.fillStyle="#111";ctx.font="30px sans-serif";ctx.fillText("NO PAYMENT WAS MADE",45,170);
+     ctx.fillText("YKOC synthetic fixture",45,230);
+     const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+     if(!blob)throw Error("Synthetic PNG could not be created");
+     const data=new FormData();data.append("plan","month");data.append("name","YKOC QA TEST ONLY — NO PAYMENT");data.append("bank",bank);
+     data.append("transferDate",new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));
+     data.append("receipt",new File([blob],"QA_TEST_ONLY_NO_PAYMENT.png",{type:"image/png"}));
+     const r=await fetch("/.netlify/functions/exam-payment-submit",{method:"POST",credentials:"same-origin",body:data});
+     let body=null;try{body=await r.json()}catch{}
+     if(!r.ok||!body?.ok||body.status!=="pending"){fail("Synthetic request not confirmed. HTTP "+r.status+". Inspect QA database before repeating.");return}
+     sessionStorage.setItem(key,"payment-"+String(body.paymentId));
+     status.textContent="SYNTHETIC PAYMENT REQUEST CREATED\nRequest #"+String(body.paymentId)+"\nStatus: pending\nAdmin notification sent: "+String(body.adminEmailNotification?.sent===true)+"\nNo real payment or receipt.";
+   }catch(e){fail("Outcome unknown. Inspect QA database before any repeat.")}
+ },{once:true});
+}
+boot().catch(()=>fail("QA checks failed. No request allowed."));
+</script>
+</body></html>
