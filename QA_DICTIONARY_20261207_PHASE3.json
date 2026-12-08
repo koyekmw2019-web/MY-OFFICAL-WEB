@@ -1,0 +1,77 @@
+{
+  "batch": "dictionary-review-20261207-phase3",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 1029,
+  "phase3_candidates_inspected": 600,
+  "phase3_processed": 593,
+  "phase3_actual_runtime_meaning_changes": 575,
+  "phase3_runtime_meanings_retained": 18,
+  "phase3_legacy_meanings_retained": 3,
+  "cumulative_processed": 1622,
+  "machine_review_queue_remaining": 4154,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 2982
+    },
+    "N2": {
+      "remaining": 1172
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "deferred_source_review": [
+    {
+      "index": 3588,
+      "jp": "佚",
+      "reading": "いつ",
+      "reason": "Rare headword and multiple historical senses; authoritative source review pending."
+    },
+    {
+      "index": 3746,
+      "jp": "反る",
+      "reading": "かえる",
+      "reason": "Reading かえる with 反る is uncommon; confirm against original reference rather than guessing."
+    },
+    {
+      "index": 3881,
+      "jp": "きい",
+      "reading": "きい",
+      "reason": "Kana-only entry きい has an unclear headword and inconsistent English source."
+    },
+    {
+      "index": 3905,
+      "jp": "既然",
+      "reading": "きぜん",
+      "reason": "Rare 既然; verify exact Japanese source and intended sense."
+    },
+    {
+      "index": 3952,
+      "jp": "教信",
+      "reading": "きょうしん",
+      "reason": "Unclear uncommon 教信 headword; verify source and reading."
+    },
+    {
+      "index": 3958,
+      "jp": "許可",
+      "reading": "きょか",
+      "reason": "Duplicate historical 許可（きょか） key at indices 3958 and 5992; preserve both until separate source reconciliation."
+    },
+    {
+      "index": 4056,
+      "jp": "鹸素",
+      "reading": "けんそ",
+      "reason": "鹸素 and English ketone appear inconsistent; source headword/sense verification required."
+    }
+  ]
+}

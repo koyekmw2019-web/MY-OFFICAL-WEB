@@ -1,0 +1,153 @@
+{
+  "batch": "dictionary-review-20261207-phase6",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 2784,
+  "phase6_candidates_inspected": 600,
+  "phase6_processed": 596,
+  "phase6_actual_runtime_meaning_changes": 569,
+  "phase6_runtime_meanings_retained": 27,
+  "phase6_legacy_meanings_retained": 2,
+  "cumulative_processed": 3380,
+  "machine_review_queue_remaining": 2396,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 2386
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 177,
+      "jp": "位地",
+      "reading": "いち",
+      "reference_url": "https://kotobank.jp/word/%E4%BD%8D%E7%BD%AE-433174",
+      "note": "Dictionary lists 位地 as variant of 位置."
+    },
+    {
+      "index": 184,
+      "jp": "一定",
+      "reading": "いちじょう",
+      "reference_url": "https://kotobank.jp/word/%E4%B8%80%E5%AE%9A-433412",
+      "note": "Rare いちじょう reading means certainty, certainly."
+    },
+    {
+      "index": 289,
+      "jp": "甘い",
+      "reading": "うまい",
+      "reference_url": "https://kotobank.jp/word/%E6%97%A8%E3%81%84-441301",
+      "note": "甘い spelling for うまい is documented, distinct from あまい."
+    },
+    {
+      "index": 296,
+      "jp": "末",
+      "reading": "うら",
+      "reference_url": "https://kotobank.jp/word/%E6%9C%AB-136437",
+      "note": "Rare うら reading means plant tip."
+    },
+    {
+      "index": 319,
+      "jp": "会",
+      "reading": "え",
+      "reference_url": "https://kotobank.jp/word/%E4%BC%9A-442790",
+      "note": "え reading means gathering; source English was mismatched."
+    },
+    {
+      "index": 351,
+      "jp": "於",
+      "reading": "お",
+      "reference_url": "https://kanjibunka.com/kanji-faq/jitai/q0064/",
+      "note": "Kanji on-reading オ and kun-reading おいて confirmed; gloss explicitly marked as kanji usage."
+    },
+    {
+      "index": 380,
+      "jp": "お菜",
+      "reading": "おかず",
+      "reference_url": "https://kotobank.jp/word/%E3%81%8A%E6%95%B0-218883",
+      "note": "Dictionary lists 御菜 as variant of おかず."
+    },
+    {
+      "index": 580,
+      "jp": "難い",
+      "reading": "かたい",
+      "reference_url": "https://kotobank.jp/word/%E9%9B%A3%E3%81%84-463256",
+      "note": "かたい reading means difficult, distinct from hard/solid."
+    },
+    {
+      "index": 610,
+      "jp": "金庫",
+      "reading": "かねぐら",
+      "reference_url": "https://www.kanjipedia.jp/kotoba/0005137900",
+      "note": "金庫 spelling for かねぐら is documented."
+    },
+    {
+      "index": 611,
+      "jp": "予言",
+      "reading": "かねごと",
+      "reference_url": "https://kotobank.jp/word/%E5%85%BC%E3%81%AD%E8%A8%80-232624",
+      "note": "Classical かねごと means words said in advance / promise."
+    },
+    {
+      "index": 612,
+      "jp": "兼ねて",
+      "reading": "かねて",
+      "reference_url": "https://kotobank.jp/word/%E4%BA%88%E3%81%A6-465412",
+      "note": "Prior-time adverb and historical simultaneous meaning distinguished."
+    },
+    {
+      "index": 613,
+      "jp": "下番",
+      "reading": "かばん",
+      "reference_url": "https://kotobank.jp/word/%E4%B8%8B%E7%95%AA-465634",
+      "note": "Historical and duty-related sense checked."
+    },
+    {
+      "index": 771,
+      "jp": "寄贈",
+      "reading": "きそう",
+      "reference_url": "https://kotobank.jp/word/%E5%AF%84%E8%B4%88-474148",
+      "note": "Dictionary confirms きそう variant reading."
+    }
+  ],
+  "prior_deferred_carried_forward": 10,
+  "deferred_source_review": [
+    {
+      "index": 119,
+      "jp": "伊井",
+      "reading": "いい",
+      "reason": "Headword 伊井 looks like a proper name, while supplied English indicates that one / Italy. Source identity unconfirmed."
+    },
+    {
+      "index": 460,
+      "jp": "重なる",
+      "reading": "おもなる",
+      "reason": "重なる is ordinarily かさなる; supplied reading おもなる and sense main/principal indicate likely headword mismatch."
+    },
+    {
+      "index": 483,
+      "jp": "音色",
+      "reading": "おんいろ",
+      "reason": "音色 standard readings ねいろ and おんしょく confirmed by dictionaries; supplied おんいろ unconfirmed. Key migration needs separate review."
+    },
+    {
+      "index": 601,
+      "jp": "日付",
+      "reading": "かづけ",
+      "reason": "日付 supplied かづけ unconfirmed; modern reading ひづけ. Key migration needs separate review."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "batch": "dictionary-review-20261207-phase10",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 5176,
+  "phase10_candidates_inspected": 582,
+  "phase10_processed": 581,
+  "phase10_actual_runtime_meaning_changes": 579,
+  "phase10_runtime_meanings_retained": 2,
+  "phase10_legacy_meanings_retained": 2,
+  "cumulative_processed": 5757,
+  "machine_review_queue_remaining": 19,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 9
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 2885,
+      "jp": "不便",
+      "reading": "ふびん",
+      "reference_url": "https://kotobank.jp/word/%E4%B8%8D%E4%BE%BF-620123",
+      "note": "Historical reading ふびん = pity/compassion, not inconvenience."
+    },
+    {
+      "index": 3001,
+      "jp": "乾",
+      "reading": "ほし",
+      "reference_url": "https://bunpro.jp/ja/vocabs/%E5%B9%B2%E3%81%97?deck_id=28",
+      "note": "乾 documented as a rarer variant of 干し and 乾し."
+    },
+    {
+      "index": 3011,
+      "jp": "発足",
+      "reading": "ほっそく",
+      "reference_url": "https://kotobank.jp/word/%E7%99%BA%E8%B6%B3-602743",
+      "note": "ほっそく reading established."
+    },
+    {
+      "index": 3038,
+      "jp": "卯",
+      "reading": "ぼう",
+      "reference_url": "https://kotobank.jp/word/%E5%8D%AF-438131",
+      "note": "ぼう is the on-reading for the fourth zodiac branch."
+    },
+    {
+      "index": 3260,
+      "jp": "物体ない",
+      "reading": "もったいない",
+      "reference_url": "https://crd.ndl.go.jp/reference/entry/manual/show?asc=desc&dtltbs=1&fi=7_1+2_8&id=2000026561&ldtl=1&mcmd=25&ndc1=8&nk=1&page=man_view&st=update&type=manual",
+      "note": "物体ない recognized variant of 勿体無い."
+    },
+    {
+      "index": 3288,
+      "jp": "夜行",
+      "reading": "やぎょう",
+      "reference_url": "https://kotobank.jp/word/%E5%A4%9C%E8%A1%8C-647749",
+      "note": "やぎょう senses historical night walking and folklore procession."
+    },
+    {
+      "index": 3294,
+      "jp": "優",
+      "reading": "やさ",
+      "reference_url": "https://kotobank.jp/word/%E5%84%AA-648167",
+      "note": "やさ bound form and historical gentle sense confirmed."
+    },
+    {
+      "index": 3305,
+      "jp": "夜中",
+      "reading": "やちゅう",
+      "reference_url": "https://kotobank.jp/jeword/%E5%A4%9C%E4%B8%AD",
+      "note": "やちゅう reading attested."
+    }
+  ],
+  "prior_deferred_carried_forward": 18,
+  "deferred_source_review": [
+    {
+      "index": 3134,
+      "jp": "三日月",
+      "reading": "みかずき",
+      "reason": "三日月 standard written kana is みかづき; existing みかずき unconfirmed as standard. Confirm source identity and migrate key separately. https://kotobank.jp/word/%E4%B8%89%E6%97%A5%E6%9C%88-138302"
+    }
+  ]
+}
