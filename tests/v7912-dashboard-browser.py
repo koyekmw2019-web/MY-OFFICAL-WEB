@@ -340,6 +340,44 @@ with sync_playwright() as pw:
         p.locator('[data-switch="login"]:visible').first.click()
         check(f"Auth login retained {width}",p.locator("#loginSubmit").is_visible() and not writes and not errs)
         c.close()
+
+    # Real end-of-page geometry on Study and Video (previously only visibility
+    # was checked on Study). Test the bottom action, footer, and dock together.
+    for route,footer_sel,card_sel,actions_sel,links_sel,link_count in [
+        ("/index.html#study-hub","body > .wrap > footer","#direct-contact .contact-v711-form","#directContactForm button[type=submit]","nav.seo-links-v781",6),
+        ("/video-class.html",".vc-footer",".vc-contact",".vc-contact-actions a",".vc-footer-inner > span:has(> a)",3)
+    ]:
+        for width,height in [(320,640),(360,720),(390,720),(390,844),(430,932),(720,800),(721,844),(1280,900)]:
+            c,p,calls,writes,errs=setup(b,"guest",width)
+            p.set_viewport_size({"width":width,"height":height})
+            p.emulate_media(reduced_motion="reduce")
+            p.goto(BASE+route)
+            footer=p.locator(footer_sel)
+            footer.wait_for(state="visible")
+            p.locator(actions_sel).first.wait_for(state="visible")
+            for theme in ["dark","light"]:
+                if p.locator("html").get_attribute("data-yk-ui-theme")!=theme:
+                    p.locator(".yk-ui-theme-toggle").first.click()
+                p.wait_for_function("(t)=>document.documentElement.dataset.ykUiTheme===t",arg=theme)
+                links=footer.locator(links_sel)
+                assert links.locator("a").count()==link_count and links.is_visible()==(width>720)
+                assert "© 2026 YE KUN" in footer.inner_text() and no_overflow(p)
+                if width<=720:
+                    m=p.evaluate("""async(args)=>{
+                       await document.fonts.ready;window.scrollTo({top:999999,behavior:'instant'});
+                       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                       const r=e=>e.getBoundingClientRect(),f=document.querySelector(args[0]),card=document.querySelector(args[1]),dock=document.getElementById('yk-mobile-nav'),sc=document.scrollingElement,sp=document.querySelector('.yk-mobile-nav-space');
+                       const actions=[...document.querySelectorAll(args[2])].map(e=>({bottom:r(e).bottom,height:r(e).height}));
+                       return {gap:r(dock).top-r(f).bottom,cardGap:r(f).top-r(card).bottom,max:sc.scrollHeight-sc.clientHeight,y:scrollY,dock:r(dock).height,dockTop:r(dock).top,footerHeight:r(f).height,bodyPad:getComputedStyle(document.body).paddingBottom,spacer:r(sp).height,wrapPad:getComputedStyle(document.querySelector('body > .wrap')).paddingBottom,actions};
+                    }""",arg=[footer_sel,card_sel,actions_sel])
+                    print("Study Video footer geometry",route,width,height,theme,json.dumps(m),flush=True)
+                    assert m["max"]>0 and abs(m["max"]-m["y"])<=2 and 0<=m["gap"]<=32 and m["dock"]>=50, m
+                    assert 0<=m["cardGap"]<=65 and all(a["height"]>=36 and a["bottom"]<=m["dockTop"] for a in m["actions"]),m
+                    if width==390 and height==720:
+                        folder=os.environ.get("YK7912_SCREENSHOT_DIR")
+                        if folder:p.screenshot(path=str(Path(folder)/("study-video-"+("study" if "#study" in route else "video")+"-"+theme+".png")),animations="disabled")
+                check(f"Study Video footer {route} {width}x{height} {theme}",not writes)
+            c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")
