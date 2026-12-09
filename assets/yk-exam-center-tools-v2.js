@@ -45,6 +45,11 @@ function attach(id,kind){
 }
 function mount(){if(document.body.dataset.dashboardView!=='personal')return;attach('yk7912Results','history');attach('yk7912Review','bookmarks')}
 new MutationObserver(mount).observe(root,{childList:true,subtree:true});
-new MutationObserver(()=>root.querySelectorAll('[data-yk-device-exam]').forEach(translate)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+// The existing translator writes lang on every DOM paint, even unchanged.
+let lastLang=document.documentElement.lang;
+new MutationObserver(()=>{
+ const next=document.documentElement.lang;if(next===lastLang)return;lastLang=next;
+ root.querySelectorAll('[data-yk-device-exam]').forEach(translate);
+}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 mount();
 })();

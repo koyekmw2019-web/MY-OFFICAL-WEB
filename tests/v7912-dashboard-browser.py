@@ -64,7 +64,7 @@ def setup(browser, role, width=390, error=False):
 window.dispatchEvent(new Event('yk-identity-ready'));""")
         if path.startswith("/.netlify/functions/"):
             endpoint=path.split("/")[-1];calls[endpoint]+=1
-            if r.request.method!="GET":writes.append(endpoint);return r.fulfill(status=405,content_type="application/json",body='{"error":"blocked by test"}')
+            if r.request.method!="GET":writes.append(endpoint);print("BLOCKED API WRITE",role,width,endpoint,flush=True);return r.fulfill(status=405,content_type="application/json",body='{"error":"blocked by test"}')
             if endpoint=="exam-status":
                 return r.fulfill(status=503 if error else 200,json={"error":"Synthetic unavailable"} if error else status)
             fixtures={
@@ -80,7 +80,7 @@ window.dispatchEvent(new Event('yk-identity-ready'));""")
         return r.continue_()
     c.route("**/*",route)
     p=c.new_page()
-    p.on("pageerror",lambda e:errs.append(str(e)))
+    p.on("pageerror",lambda e:(errs.append(str(e)),print("PAGE ERROR",role,width,str(e),flush=True)))
     return c,p,calls,writes,errs
 def settled(p):
     p.locator("#dashboardBody .yk7912-tiles").wait_for()

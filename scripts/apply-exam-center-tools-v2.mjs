@@ -16,7 +16,7 @@ for(const token of ['class="exam-feature-row-v7"','id="examHistoryPanelV7"']){
 }
 assert.equal((after.match(/data-exam-v728=/g)||[]).length,12);
 writeFileSync('dist/'+center,after);
-const url='/assets/yk-exam-center-tools-v2.js?v=20261209a';
+const url='/assets/yk-exam-center-tools-v2.js?v=20261209b';
 assert(existsSync('dist/assets/yk-exam-center-tools-v2.js'));
 const dashboards=['dashboard.html','admin-dashboard.html','student-dashboard.html','member-dashboard.html'];
 for(const p of dashboards){
