@@ -172,3 +172,6 @@ await import("./apply-dashboard-v2.mjs");
 
 // Exam Center directory-only tool cleanup and read-only personal dashboard records.
 await import("./apply-exam-center-tools-v2.mjs");
+
+// Compact the exam directory footer without altering its scrollport.
+await import("./apply-exam-directory-footer-v2.mjs");

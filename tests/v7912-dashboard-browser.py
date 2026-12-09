@@ -251,6 +251,44 @@ with sync_playwright() as pw:
         p.locator("#furiganaToggleV7").wait_for()
         check(role+" dedicated Furigana unchanged",p.locator("#furiganaToggleV7").is_visible() and p.locator("#examHistoryBtnV7").is_visible() and p.locator("#examBookmarkListBtnV7").is_visible())
         c.close()
+
+    # Test the actual end of the exam directory, not just the hidden tools row.
+    for width,height in [(320,640),(360,720),(390,720),(390,844),(430,932),(720,800)]:
+        for role in ["admin","student","paid","free","guest"]:
+            c,p,calls,writes,errs=setup(b,role,width)
+            p.set_viewport_size({"width":width,"height":height})
+            p.emulate_media(reduced_motion="reduce")
+            p.goto(BASE+"/mock-exams.html")
+            p.locator("#ykPrepMountV750 button").first.wait_for(state="visible")
+            p.wait_for_function("document.body.classList.contains('yk-v7898-safe-scroll')")
+            for theme in ["dark","light"]:
+                if p.locator("html").get_attribute("data-yk-ui-theme")!=theme:
+                    p.locator(".yk-ui-theme-toggle").first.click()
+                p.wait_for_function("(t)=>document.documentElement.dataset.ykUiTheme===t",arg=theme)
+                metrics=p.evaluate("""async()=>{
+                  await document.fonts.ready;
+                  const w=document.querySelector('body > .wrap'),nav=document.getElementById('yk-mobile-nav'),footer=w.querySelector(':scope > footer'),section=w.querySelector('#online-mock-exam'),hub=section.querySelector('.exam-hub'),links=footer.querySelector('.seo-links-v781');
+                  w.scrollTo({top:w.scrollHeight,behavior:'instant'});
+                  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                  const r=e=>e.getBoundingClientRect(),dock=r(nav),f=r(footer),last=r(links),h=r(hub),sc=document.scrollingElement;
+                  const start=[...document.querySelectorAll('#ykPrepMountV750 button')].find(e=>r(e).height>0&&e.textContent.includes('始める'));
+                  return {endGap:dock.top-last.bottom,cardGap:f.top-h.bottom,footerGap:f.top-r(section).bottom,wrapGap:dock.top-r(w).bottom,scrollMax:w.scrollHeight-w.clientHeight,scrollTop:w.scrollTop,rootScroll:sc.scrollHeight-sc.clientHeight,overflow:sc.scrollWidth-innerWidth,wrapOverflow:w.scrollWidth-w.clientWidth,padding:getComputedStyle(w).paddingBottom,footerPad:getComputedStyle(footer).paddingBottom,spacer:r(document.querySelector('.yk-mobile-nav-space')).height,dockHeight:dock.height,dockTop:dock.top,links:links.querySelectorAll('a').length,startBottom:start?r(start).bottom:null};
+                }""")
+                assert metrics["scrollMax"]>0 and abs(metrics["scrollTop"]-metrics["scrollMax"])<=2,metrics
+                assert metrics["padding"]=="12px" and metrics["footerPad"]=="0px" and metrics["spacer"]==0,metrics
+                assert 0<=metrics["endGap"]<=26 and 0<=metrics["cardGap"]<=20 and -1<=metrics["footerGap"]<=2,metrics
+                assert -1<=metrics["wrapGap"]<=5 and metrics["dockHeight"]>=50,metrics
+                assert metrics["overflow"]<=1 and metrics["wrapOverflow"]<=1 and metrics["rootScroll"]<=2,metrics
+                assert metrics["links"]==6 and metrics["startBottom"] is not None and metrics["startBottom"]<=metrics["dockTop"]-1,metrics
+                assert not writes, writes
+                check(f"Exam directory footer {role} {width}x{height} {theme}",True)
+                print("Directory footer geometry",json.dumps(metrics),flush=True)
+                if role=="admin" and width==390 and height==720: 
+                    folder=os.environ.get("YK7912_SCREENSHOT_DIR")
+                    if folder:
+                        Path(folder).mkdir(parents=True,exist_ok=True)
+                        p.screenshot(path=str(Path(folder)/("exam-directory-footer-"+theme+".png")),animations="disabled")
+            c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")
