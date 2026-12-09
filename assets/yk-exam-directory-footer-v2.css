@@ -7,7 +7,21 @@
  body.yk-exam-directory-footer-v2 > .wrap > footer{
    margin:0!important;padding:12px 0 0!important;
  }
- body.yk-exam-directory-footer-v2 > .wrap > footer .seo-links-v781{margin-top:8px}
+ body.yk-exam-directory-footer-v2 > .wrap > footer{
+   display:block!important;min-height:0!important;height:auto!important;max-height:none!important;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer .seo-links-v781{
+   display:flex!important;position:static!important;inset:auto!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   min-height:0!important;height:auto!important;
+   padding:0!important;margin:8px 0 0!important;gap:7px 12px!important;
+   flex-wrap:wrap!important;justify-content:center!important;box-sizing:border-box;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer .seo-links-v781 a{
+   min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer::after{content:none!important}
+
  body.yk-exam-directory-footer-v2.yk-v7898-safe-scroll:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open)){
    padding-bottom:0!important;
  }

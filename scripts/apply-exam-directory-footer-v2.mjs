@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,copyFileSync,readdirSync} from 'node:fs';
 const path='dist/mock-exams.html',before=readFileSync(path,'utf8');
-const href='/assets/yk-exam-directory-footer-v2.css?v=20261209a';
+const href='/assets/yk-exam-directory-footer-v2.css?v=20261209b';
 const body=before.match(/<body\b[^>]*>/gi);
 assert.equal(body?.length,1,'one body element');
 const cls=body[0].match(/\bclass="([^"]*)"/);
