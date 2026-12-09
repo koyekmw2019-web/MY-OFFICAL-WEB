@@ -11,11 +11,16 @@ on:
       - 'assets/yk88-jlpt-ux.css'
       - 'study/jlpt-grammar-detail.html'
       - 'tests/jlpt-grammar-footer.browser.cjs'
+      - 'scripts/apply-jlpt-ux-v2.mjs'
+      - 'assets/yk-jlpt-ux-v2.css'
+      - 'assets/yk-jlpt-ux-v2-entry.js'
+      - 'tests/jlpt-ux-v2.browser.cjs'
+      - 'tests/jlpt-ux-v2.release.mjs'
 permissions:
   contents: read
 jobs:
   active-exams:
-    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209' || github.head_ref == 'qa/jlpt-grammar-footer-spacing-20261209') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209' || github.head_ref == 'qa/jlpt-grammar-footer-spacing-20261209' || github.head_ref == 'qa/jlpt-ux-v2-20261209') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -29,6 +34,7 @@ jobs:
       - name: Build
         run: |
           npm install --no-package-lock
+          node scripts/audit-jlpt-ux-v2.mjs
           npm run build
       - name: Browser
         run: |
@@ -42,3 +48,4 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
