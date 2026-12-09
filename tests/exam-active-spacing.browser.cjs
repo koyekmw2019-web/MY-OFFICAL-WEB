@@ -79,6 +79,37 @@ const types=['truck','taxi','bus','maintenance','car','motorcycle','moped','jlpt
     const after=await measure();
     assert(after.tail<=45,'tail at bottom '+JSON.stringify(after));
     console.log('PASS',type,width,height,JSON.stringify(before));
+    if(type==='truck'){
+     // Force every original visual through the real resume/question and
+     // wrong-answer review renderers; no real attempts, accounts, or writes.
+     const expected=await page.evaluate(endsAt=>{
+      const bank=window.YeKunExam.bank.truck;
+      const visual=bank.practical.map((q,i)=>({q,i})).filter(x=>x.q.visual);
+      const regular=bank.practical.map((q,i)=>({q,i})).filter(x=>!x.q.visual).slice(0,7);
+      const refs=Array.from({length:30},(_,i)=>['t',i]).concat(regular.map(x=>['p',x.i]),visual.map(x=>['p',x.i]));
+      window.YKExamAccess.markAttemptFinished=()=>{};
+      window.YeKunExam._originalStart('truck',{endsAt,snapshot:{engine:'driving',type:'truck',refs,index:37,answers:Array(50).fill(null)}});
+      return visual.map(x=>x.q.img);
+     },endsAt);
+     assert.equal(new Set(expected).size,13,'original visual count');
+     const inspect=async (loc,expectedPath)=>{
+      await loc.waitFor({state:'visible'});
+      await loc.evaluate(async img=>{await img.decode()});
+      const actual=await loc.evaluate(img=>({url:img.currentSrc,w:img.naturalWidth,h:img.naturalHeight}));
+      assert.equal(actual.url,origin+expectedPath,'image URL');
+      assert(actual.w>0&&actual.h>0,'decoded image '+expectedPath);
+     };
+     for(let i=0;i<expected.length;i++){
+      await inspect(page.locator('#examPanel .exam-question .exam-q-media img'),expected[i]);
+      if(i<expected.length-1)await page.locator('#examNext').click();
+     }
+     await page.locator('#examSubmit').click();
+     await page.locator('#examWrong').click();
+     const review=page.locator('#reviewList .exam-q-media img');
+     assert.equal(await review.count(),13);
+     for(let i=0;i<expected.length;i++)await inspect(review.nth(i),expected[i]);
+     console.log('PASS truck all 13 visual questions and 13 wrong-answer review images',width);
+    }
    }catch(e){failures.push(type+' '+width+': '+e.message);console.error('FAIL',type,width,e.stack);}
    finally{await ctx.close()}
   }

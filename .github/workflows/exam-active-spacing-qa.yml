@@ -6,11 +6,13 @@ on:
       - '.github/workflows/exam-active-spacing-qa.yml'
       - 'assets/yk-exam-start-ui.css'
       - 'tests/exam-active-spacing.browser.cjs'
+      - 'scripts/build-v7872-mobile-exams.mjs'
+      - 'tests/v7872-release.mjs'
 permissions:
   contents: read
 jobs:
   active-exams:
-    if: github.head_ref == 'qa/exam-active-spacing-20261209' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
