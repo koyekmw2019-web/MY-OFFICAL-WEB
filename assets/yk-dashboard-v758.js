@@ -23,7 +23,24 @@ function currentRole(){if(me.roles?.includes('admin'))return 'admin';if(me.linke
 function go(to){window.location.replace(to)}
 const wantsPersonal=new URLSearchParams(location.search).get('view')==='personal';
 const section=(key,title,body,open=false)=>`<details class="yk7912-section" id="${key}"${open?' open':' hidden'}><summary><span>${title}</span><span aria-hidden="true">⌄</span></summary><div class="yk7912-section-body">${body}</div></details>`;
-const tiles=items=>`<nav class="yk7912-tiles" aria-label="Dashboard sections">${items.map(([key,icon,label])=>`<a href="#${key}"><span aria-hidden="true">${icon}</span><b>${label}</b><span aria-hidden="true">›</span></a>`).join('')}</nav>`;
+// Dashboard V2: original link destinations, labels and role checks are unchanged.
+const tileIcons={
+ yk7912Students:['blue','<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v6c3 3 9 3 12 0v-6M22 9v6"/>'],
+ yk7912Payments:['gold','<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3 10h18M6 15h4"/>'],
+ yk7912AdminAnalytics:['green','<path d="M4 4v16h16M7 15l5-5 4 3 5-7M17 6h4v4"/>'],
+ yk7912Sync:['purple','<path d="M20 7v5h-5M4 17v-5h5M5.5 8a7 7 0 0 1 12-2L20 9M4 15l2.5 3a7 7 0 0 0 12-2"/>'],
+ yk7912Dictionary:['cyan','<path d="M12 6C9 3 5 3 3 5v14c3-2 6-1 9 1 3-2 6-3 9-1V5c-2-2-6-2-9 1Zm0 0v14M6 8h3M15 8h3"/>'],
+ yk7912AdminAnnouncements:['rose','<path d="m3 10 5-1 11-5v16L8 15l-5-1v-4ZM8 15l2 6h3l-2-5M22 9v6"/>'],
+ yk7912AdminAccount:['slate','<circle cx="12" cy="12" r="3"/><path d="m10 3-.7 2.4-2 .9L5 5.2 2.8 9l2 1.8v2.4L2.8 15 5 18.8l2.3-1.1 2 .9L10 21h4l.7-2.4 2-.9 2.3 1.1 2.2-3.8-2-1.8v-2.4l2-1.8L19 5.2l-2.3 1.1-2-.9L14 3Z"/>'],
+ yk7912Results:['blue','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 10 2 2 5-5M8 16h8"/>'],
+ yk7912Learning:['green','<path d="M4 20V4M4 20h16M8 16l4-5 4 2 4-7"/>'],
+ yk7912Review:['gold','<path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1 0-4h14M6 3a2 2 0 0 0-2 2v14M9 7h7M9 11h5"/>'],
+ yk7912JLPT:['cyan','<path d="M4 4h16v16H4zM7 8h10M7 12h10M7 16h10"/>'],
+ yk7912Announcements:['rose','<path d="m3 10 5-1 11-5v16L8 15l-5-1v-4ZM8 15l2 6h3l-2-5M22 9v6"/>'],
+ yk7912Account:['slate','<circle cx="12" cy="12" r="3"/><path d="m10 3-.7 2.4-2 .9L5 5.2 2.8 9l2 1.8v2.4L2.8 15 5 18.8l2.3-1.1 2 .9L10 21h4l.7-2.4 2-.9 2.3 1.1 2.2-3.8-2-1.8v-2.4l2-1.8L19 5.2l-2.3 1.1-2-.9L14 3Z"/>']
+};
+const dashboardTileIcon=key=>{const [color,shape]=tileIcons[key]||['slate','<circle cx="12" cy="12" r="8"/>'];return '<span class="ykdv2-icon ykdv2-'+color+'" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+shape+'</svg></span>'};
+const tiles=items=>'<nav class="yk7912-tiles" aria-label="Dashboard sections">'+items.map(([key,icon,label])=>'<a href="#'+key+'"><b>'+label+'</b>'+dashboardTileIcon(key)+'</a>').join('')+'</nav>';
 function openSection(hash){if(!hash||hash.length>120)return;const target=$(hash.slice(1));if(!target||!root.contains(target))return;
  const selected=target.closest('.yk7912-section');if(!selected)return;
  root.querySelectorAll('.yk7912-section').forEach(el=>{const active=el===selected;el.hidden=!active;el.open=active;});

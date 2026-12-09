@@ -170,6 +170,47 @@ with sync_playwright() as pw:
         check(f"Personal layout {width}px",no_overflow(p))
         if width==1440: capture(p,"student-desktop")
         c.close()
+
+    # V2: actual role-resolved pages, multilingual tiles, theme, footer geometry.
+    # Uses the exact same isolated fixtures and blocked-write policy above.
+    for role,route in [("admin","admin"),("student","student"),("paid","member"),("free","member")]:
+        for width in [320,360,390,412,430,720,768,1280]:
+            for theme in ["dark","light"]:
+                c,p,calls,writes,errs=setup(b,role,width)
+                p.emulate_media(reduced_motion="reduce")
+                p.goto(BASE+"/"+route+"-dashboard.html");settled(p)
+                if role=="admin":
+                    p.locator("#yk84AdminBody .yk84-kpis").wait_for()
+                if p.locator("html").get_attribute("data-yk-ui-theme")!=theme:
+                    p.locator(".yk-ui-theme-toggle").first.click()
+                    p.wait_for_function("(t)=>document.documentElement.dataset.ykUiTheme===t",arg=theme)
+                for language in ["en","my","ja"]:
+                    p.locator("#ykLanguageToggle").click()
+                    p.locator('[data-yk-lang="'+language+'"]').click()
+                    p.wait_for_function("(l)=>document.documentElement.lang===l || localStorage.getItem('yk_lang')===l",arg=language)
+                    p.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.scrollTo({top:999999,behavior:'instant'})}")
+                    m=p.evaluate("""()=>{
+                      const grid=document.querySelector('.yk7912-tiles'),tiles=[...grid.querySelectorAll('a')],dock=document.querySelector('#yk-mobile-nav'),footer=document.querySelector('.yk-dashboard-footer'),sc=document.scrollingElement;
+                      const boxes=tiles.map(a=>{const r=a.getBoundingClientRect(),t=a.querySelector('b').getBoundingClientRect(),i=a.querySelector('.ykdv2-icon').getBoundingClientRect();return {w:r.width,h:r.height,ordered:t.bottom<=i.top+1,inside:i.bottom<=r.bottom+1&&t.left>=r.left-1&&t.right<=r.right+1,svg:a.querySelectorAll('svg').length,children:a.children.length}});
+                      const dr=dock.getBoundingClientRect(),fr=footer.getBoundingClientRect();
+                      return {boxes,cols:getComputedStyle(grid).gridTemplateColumns.split(' ').length,overflow:sc.scrollWidth-innerWidth,scrollMax:sc.scrollHeight-sc.clientHeight,scrollY:window.scrollY,dock:dr.height,gap:dr.top-fr.bottom,footerVisible:fr.bottom<=innerHeight+1,background:getComputedStyle(tiles[0]).backgroundColor,logout:document.querySelectorAll('#dashLogout').length};
+                    }""")
+                    assert len(m["boxes"])==7,m
+                    assert all(x["svg"]==1 and x["children"]==2 and x["ordered"] and x["inside"] and x["h"]>=120 for x in m["boxes"]),m
+                    assert max(x["h"] for x in m["boxes"])-min(x["h"] for x in m["boxes"])<=1,m
+                    assert max(x["w"] for x in m["boxes"])-min(x["w"] for x in m["boxes"])<=1,m
+                    assert m["cols"]==(2 if width<=720 else 3) and m["overflow"]<=1 and m["logout"]==1,m
+                    if width<=720:
+                        assert m["dock"]>=50 and m["gap"]>=-1,m
+                        if m["scrollMax"]>1: assert m["gap"]<=40 and abs(m["scrollY"]-m["scrollMax"])<=2,m
+                    else: assert m["dock"]==0 and m["footerVisible"],m
+                    assert m["background"]==("rgb(244, 244, 246)" if theme=="light" else "rgb(43, 43, 45)"),m
+                    assert not writes and not errs,(writes,errs)
+                    check("Dashboard V2 geometry "+role+" "+str(width)+" "+theme+" "+language,True)
+                    print("DASHBOARD_V2_METRIC",json.dumps({"role":role,"width":width,"theme":theme,"lang":language,"gap":m["gap"],"overflow":m["overflow"],"scrollMax":m["scrollMax"],"height":m["boxes"][0]["h"]}),flush=True)
+                if width==390 and theme=="dark": capture(p,"dashboard-v2-"+role+"-ja")
+                c.close()
+
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")

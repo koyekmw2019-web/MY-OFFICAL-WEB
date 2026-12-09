@@ -166,3 +166,4 @@ await import("./apply-jlpt-focus-v2.mjs");
 // Shared YKOC header, last presentation-only pass on every public route.
 await import("./apply-unified-header.mjs");
 await import("../tests/unified-header.release.mjs");
+await import("./apply-dashboard-v2.mjs");
