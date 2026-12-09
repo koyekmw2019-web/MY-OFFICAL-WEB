@@ -296,6 +296,11 @@ body.yk-exam-start-ui #examIntro .intro-top{margin:0!important}
      Desktop sticky behavior and the timer itself are unchanged. */
   position:relative!important;top:auto!important;
  }
+ /* The ordinary-second engine uses examView, not examPanel. Override
+    the generated dock's important display rule only during this exam. */
+ body.yk-exam-start-ui:has(#examView.open) #yk-mobile-nav{
+  display:none!important;
+ }
  body.yk-exam-start-ui:has(#examView.open) main.site-main{
   padding-bottom:12px!important;
  }
