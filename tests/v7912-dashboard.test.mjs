@@ -82,10 +82,11 @@ check('FIX04 compact footer preserves logout ID, home logo and single account ac
   assert.equal(read('dist/assets/yk-dashboard-footer-fix04.css'),read('qa/menu-slidein-pr7/yk-dashboard-footer-fix04.css'));
 });
 check('FIX05 all detached menu templates have exactly one in-header opener, with no fallback row',()=>{
-  const kinds={auth:1,video:1,reports:1,study:17,jlpt:2,n2:1};
+  const kinds={auth:1,video:1,reports:1,study:17,jlpt:3,n2:1};
   const counts={};
   const htmlFiles=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
-  assert.equal(htmlFiles.length,42);
+  assert.equal(htmlFiles.length,43);
+  assert(htmlFiles.includes('study/jlpt-explore.html'),'New Explore route must be covered');
   for(const f of htmlFiles){
     const html=read('dist/'+f);
     assert.equal((html.match(/id="(?:menuToggle|ykDrawerOpen)"/g)||[]).length,1,f);
@@ -112,7 +113,7 @@ check('FIX06 only Video header hides the redundant account CTA; drawer and origi
   assert(html.includes('id="moreLogout"'));
   assert(html.includes('data-tab="account" href="/dashboard.html"'));
 });
-check('FIX07 motion only in 28 safe browsing routes, real pending UI in 7 routes; sensitive exam/auth navigation unchanged',()=>{
+check('FIX07 motion only in 29 safe browsing routes, real pending UI in 7 routes; sensitive exam/auth navigation unchanged',()=>{
   const motion='yk-v7912-fix07-page-motion.css?v=7912-fix07',loading='yk-v7912-fix07-loading.css?v=7912-fix07';
   const pages=readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>p.replaceAll('\\','/'));
   const dashboards=['dashboard.html','admin-dashboard.html','student-dashboard.html','member-dashboard.html'];
@@ -126,7 +127,7 @@ check('FIX07 motion only in 28 safe browsing routes, real pending UI in 7 routes
     if(html.includes(loading))l++;
     if(dashboards.includes(p))assert.match(html,/<section id="dashboardBody" aria-label="Dashboard content"><div class="yk07-skeleton" aria-hidden="true">/,p);
   }
-  assert.equal(m,28);assert.equal(l,7);assert.equal(pages.length,42);
+  assert.equal(m,29);assert.equal(l,7);assert.equal(pages.length,43);
   const css=read('dist/assets/yk-v7912-fix07-page-motion.css'), sk=read('dist/assets/yk-v7912-fix07-loading.css');
   assert.match(css,/@media\(prefers-reduced-motion:no-preference\)/);
   assert.match(css,/@view-transition\{navigation:auto;\}/);
