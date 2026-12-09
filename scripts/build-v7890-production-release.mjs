@@ -156,6 +156,10 @@ await import('../tests/exam-start-ui.release.mjs');
 await import("./apply-jlpt-center-mobile.mjs");
 await import("../tests/jlpt-center-mobile.release.mjs");
 
+// JLPT V2: split landing and Explore, keep original lesson controllers.
+await import("./apply-jlpt-ux-v2.mjs");
+await import("../tests/jlpt-ux-v2.release.mjs");
+
 // Shared YKOC header, last presentation-only pass on every public route.
 await import("./apply-unified-header.mjs");
 await import("../tests/unified-header.release.mjs");
