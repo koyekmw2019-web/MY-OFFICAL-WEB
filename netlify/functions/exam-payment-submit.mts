@@ -7,9 +7,11 @@ import { verifyRequestOrigin } from "@netlify/identity";
 import { env } from "./_shared/env.mts";
 import { japanBanks, quoteSchemaReady } from "./_shared/payment-config.mts";
 import { CB_PAY_KEY, verifyQuote, type Quote } from "./_shared/payment-quote.mts";
+import type { Context } from "@netlify/functions";
+import { afterPaymentCommit } from "./_shared/customer-email.mts";
 import { sendAdminPaymentEmail } from "./_shared/notify.mts";
 
-export default async (req: Request) => {
+export default async (req: Request, context?: Context) => {
   try {
     if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
     const user = await requireUser();
@@ -65,6 +67,7 @@ export default async (req: Request) => {
       // receipt for audit rather than deleting a possibly referenced blob.
       throw e;
     }
+    afterPaymentCommit(db, context, row.id, "received");
     // A mail outage must not cause a successful request to be resubmitted.
     let email;
     try { email = await sendAdminPaymentEmail({id:row.id,name,email:user.email ?? "",plan,amount:PLAN_PRICE[plan],transferDate,amountMMK:quote?.amountMMK,pricingSource:quote?.source,rate:quote?.rate,lateSubmission}); }
