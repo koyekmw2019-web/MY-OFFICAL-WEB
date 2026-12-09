@@ -24,6 +24,10 @@ on:
       - 'assets/yk-jlpt-vocabulary-v2.css'
       - 'qa/jlpt-ux-v2/vocabulary.fragment.js'
       - 'tests/jlpt-vocabulary-v2.browser.cjs'
+      - 'scripts/apply-jlpt-focus-v2.mjs'
+      - 'assets/yk-jlpt-focus-v2.css'
+      - 'qa/jlpt-ux-v2/focus.fragment.js'
+      - 'tests/jlpt-focus-v2.browser.cjs'
 permissions:
   contents: read
 jobs:
@@ -59,3 +63,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-v2.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-vocabulary-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-focus-v2.browser.cjs
