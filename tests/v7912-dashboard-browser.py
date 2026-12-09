@@ -170,6 +170,56 @@ with sync_playwright() as pw:
         check(f"Personal layout {width}px",no_overflow(p))
         if width==1440: capture(p,"student-desktop")
         c.close()
+
+    # V2: visual geometry, language and theme on the original role-verified routes.
+    for role, route_name in [("admin","admin"),("student","student"),("paid","member"),("free","member")]:
+        for width in [320,360,390,412,430,720,768,1280]:
+            c,p,calls,writes,errs=setup(b,role,width)
+            p.emulate_media(reduced_motion="reduce")
+            p.goto(BASE+"/dashboard.html");p.wait_for_url("**/"+route_name+"-dashboard.html");settled(p)
+            if role=="admin":
+                p.locator("#yk84AdminBody .yk84-kpis").wait_for()
+                assert p.locator("#yk84AdminBody .yk84-metric").count()==4
+                assert p.locator("#yk84AdminPeriod").input_value()=="30"
+            for theme in ["dark","light"]:
+                if p.locator("html").get_attribute("data-yk-ui-theme")!=theme:
+                    p.locator(".yk-ui-theme-toggle").first.click()
+                p.wait_for_function("(t)=>document.documentElement.dataset.ykUiTheme===t",arg=theme)
+                for lang in ["en","my","ja"]:
+                    p.locator("#ykLanguageToggle").click()
+                    p.locator('[data-yk-lang="'+lang+'"]').click()
+                    p.wait_for_function("(l)=>localStorage.getItem('yk_lang')===l",arg=lang)
+                    p.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.scrollTo({top:999999,behavior:'instant'})}")
+                    metrics=p.evaluate("""()=>{
+                      const tiles=[...document.querySelectorAll('#dashboardBody .yk7912-tiles>a')];
+                      const rect=e=>e.getBoundingClientRect();
+                      const nav=document.querySelector('#yk-mobile-nav'),footer=document.querySelector('.yk-dashboard-footer-inner'),sc=document.scrollingElement;
+                      const heights=tiles.map(e=>rect(e).height),widths=tiles.map(e=>rect(e).width);
+                      return {count:tiles.length,deltaH:Math.max(...heights)-Math.min(...heights),deltaW:Math.max(...widths)-Math.min(...widths),minH:Math.min(...heights),
+                       correct:tiles.every(e=>{const title=e.querySelector('b'),icon=e.firstElementChild,arrow=e.lastElementChild;return rect(title).bottom<=rect(icon).top+1&&getComputedStyle(icon).backgroundImage.includes('data:image/svg+xml')&&getComputedStyle(arrow).display==='none'&&title.scrollWidth<=title.clientWidth+1&&e.scrollHeight<=e.clientHeight+1}),
+                       gap:rect(nav).top-rect(footer).bottom,dock:rect(nav).height,scrollMax:sc.scrollHeight-sc.clientHeight,scrollY,overflow:sc.scrollWidth-innerWidth,padding:getComputedStyle(document.querySelector('.shell')).paddingBottom};
+                    }""")
+                    assert metrics["count"]==7 and metrics["deltaH"]<=1 and metrics["deltaW"]<=1 and metrics["minH"]>=128 and metrics["correct"],metrics
+                    assert metrics["overflow"]<=1,metrics
+                    if width<=720:
+                        assert metrics["padding"]=="0px" and metrics["dock"]>=50,metrics
+                        assert metrics["gap"]>=-1,metrics
+                        if metrics["scrollMax"]>1:
+                            assert metrics["gap"]<=40 and abs(metrics["scrollY"]-metrics["scrollMax"])<=2,metrics
+                    else: assert metrics["dock"]==0,metrics
+                    if role=="admin":
+                        assert p.locator("#yk84AdminBody .yk84-metric").count()==4
+                        assert p.locator("#yk84AdminRefresh").is_visible()
+                    else: assert p.locator("#yk84Admin").count()==0
+                    check("Dashboard V2 "+role+" "+str(width)+" "+theme+" "+lang,True)
+                    print("V2 geometry",json.dumps(metrics),flush=True)
+                    if width==390 and lang=="my": capture(p,"dashboard-v2-"+role+"-"+theme)
+            # Existing section links still function, with a visible active marker.
+            target="yk7912Students" if role=="admin" else "yk7912Account"
+            open_section(p,target)
+            check("V2 original section "+role+" "+str(width),p.locator(".yk7912-section:visible").count()==1 and p.locator('nav.yk7912-tiles a[href="#'+target+'"]').get_attribute("aria-current")=="true")
+            check("V2 no writes/errors "+role+" "+str(width),not writes and not errs)
+            c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")
