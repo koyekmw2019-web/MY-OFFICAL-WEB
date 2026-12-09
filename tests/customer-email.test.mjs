@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {settings,renderMail,dispatch,afterPaymentCommit,KINDS,gmailRaw,deliverGmail} from '../netlify/functions/_shared/customer-email.mts';
+import {CB_PAY_KEY,readDestination,signQuote,FIXED_MMK_PRICES,calculateLegacyMMK} from '../netlify/functions/_shared/payment-quote.mts';
+import {PLAN_PRICE} from '../netlify/functions/_shared/security.mts';
 
 const prod="357cec84-2ad8-49b4-924b-2f5cb4325c15", qa="synthetic-qa-site";
 const ctx=(site=qa)=>({site:{id:site},deploy:{context:"production",published:true}});
@@ -15,7 +17,7 @@ const base={
 };
 const cfg=(over={},context=ctx())=>settings(context,k=>({...base,...over})[k]);
 const s=cfg();
-const event={payment_id:"10",kind:"approved",user_email:"tester@example.invalid",plan_code:"month",amount_yen:2000,
+const event={payment_id:"10",kind:"approved",user_email:"tester@example.invalid",plan_code:"month",amount_yen:2000,bank_key:null,payment_quote:null,
  starts_at:"2026-12-06T01:00:00Z",expires_at:"2027-01-05T01:00:00Z"};
 
 test("disabled or incomplete configuration fails closed",()=>{
@@ -72,6 +74,7 @@ const {PGlite}=await import(testModule);
 const db=new PGlite();
 await db.exec(readFileSync('netlify/database/migrations/20261021131500_exam_backend.sql','utf8'));
 await db.exec(readFileSync('netlify/database/migrations/20261031090000_payment_soft_delete.sql','utf8'));
+await db.exec(readFileSync('netlify/database/migrations/20261201090000_payment_mmk_quotes.sql','utf8'));
 const migration=readFileSync('netlify/database/migrations/20261206120000_customer_email_events.sql','utf8');
 await db.exec(migration);await db.exec(migration); // idempotent
 const put=async(id,status,email="tester@example.invalid",ago=1,expiry=null,user="u"+id)=>{
@@ -189,5 +192,101 @@ test("unknown send stays in durable review and cannot be retried",async()=>{
 test("customer email ledger never modifies existing payment or access rows",async()=>{
  const {rows}=await db.query("SELECT status,COUNT(*)::int n FROM exam_payment_requests GROUP BY status");
  assert.equal(rows.reduce((a,x)=>a+x.n,0),20);assert.ok(rows.some(x=>x.status==="approved"));
+});
+
+// CB Pay / Customer Email compatibility. All SQL is disposable and the only
+// transport is the in-process Gmail mock above. No production credentials.
+const destination=readDestination(JSON.stringify({holder:'PRIVATE_SYNTHETIC_DESTINATION',phone:'09000000000',number:'0000-0000-0000-0000'}));
+const quoteFor=(id,plan)=>signQuote('u'+id,plan,destination,'synthetic-only-test-secret-0000000000000000').quote;
+const currencyRow=async(id,plan,bank,quote,status='pending',expiry=null)=>{
+ await put(id,status,undefined,1,expiry);
+ await db.query('UPDATE exam_payment_requests SET plan_code=$2,amount_yen=$3,bank_key=$4,payment_quote=$5::jsonb WHERE id=$1',
+ [id,plan,PLAN_PRICE[plan],bank,quote===null?null:JSON.stringify(quote)]);
+};
+const mimePart=(raw,kind)=>{
+ const re=new RegExp('Content-Type: text/'+kind+'; charset=UTF-8\\r\\nContent-Transfer-Encoding: base64\\r\\n\\r\\n([A-Za-z0-9+/=\\r\\n]+)\\r\\n--ykoc_');
+ return Buffer.from(raw.match(re)[1],'base64').toString('utf8');
+};
+const sample=(kind)=>kind==='received'?['pending',null]:kind==='rejected'?['rejected',null]:['approved',kind==='expired'?-1:kind==='expiry_reminder'?2:10];
+const assertAmount=(raw,currency,amount,plan,kind)=>{
+ const plain=mimePart(raw,'plain'),html=mimePart(raw,'html');
+ const formatted=currency==='MMK'?amount.toLocaleString('en-US')+' MMK':'¥'+amount.toLocaleString('en-US');
+ assert.ok(plain.includes('Plan price ('+currency+'): '+formatted));
+ assert.ok(html.includes('Plan price ('+currency+')'));assert.ok(html.includes(formatted));
+ assert.ok(plain.includes('Membership: '+({week:'1 Week',month:'1 Month','3months':'3 Months',year:'1 Year'})[plan]+' Plan'));
+ assert.doesNotMatch(plain+html,currency==='MMK'?/Plan price \(JPY\)|¥/:/Plan price \(MMK\)| MMK/);
+ assert.doesNotMatch(plain+html,/PRIVATE_SYNTHETIC_DESTINATION|09000000000|0000-0000-0000-0000|fixture-receipt|mock-receipt/);
+ if(['approved','expiry_reminder','expired'].includes(kind)){
+  assert.match(plain,/Starts \(JST\): .* JST/);assert.match(plain,/Expires \(JST\): .* JST/);
+ }else assert.doesNotMatch(plain,/Starts \(JST\)|Expires \(JST\)/);
+};
+let fixtureId=100;
+for(const currency of ['JPY','MMK'])for(const plan of Object.keys(PLAN_PRICE))for(const kind of KINDS){
+ const id=fixtureId++;
+ test('currency matrix '+currency+' '+plan+' '+kind,async()=>{
+  const [status,expiry]=sample(kind),q=currency==='MMK'?quoteFor(id,plan):null;
+  await currencyRow(id,plan,currency==='MMK'?CB_PAY_KEY:'Japan fixture',q,status,expiry);
+  const snapshot=async()=>JSON.stringify({p:(await db.query('SELECT * FROM exam_payment_requests WHERE id=$1',[id])).rows,a:(await db.query('SELECT * FROM exam_paid_access WHERE payment_request_id=$1',[id])).rows});
+  const before=await snapshot(),n=delivered.length;
+  assert.equal((await run(id,kind)).accepted,1);assert.equal(delivered.length,n+1);
+  assertAmount(delivered.at(-1),currency,currency==='MMK'?FIXED_MMK_PRICES[plan]:PLAN_PRICE[plan],plan,kind);
+  const access=JSON.parse(before).a[0];
+  if(access){
+   const fmt=v=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(v))+' JST';
+   const plain=mimePart(delivered.at(-1),'plain');
+   assert.ok(plain.includes('Starts (JST): '+fmt(access.starts_at)));assert.ok(plain.includes('Expires (JST): '+fmt(access.expires_at)));
+  }
+  assert.equal(await snapshot(),before);assert.equal((await get(id,kind)).state,'accepted');
+  await run(id,kind);assert.equal(delivered.length,n+1);
+ });
+}
+test('historical fixed quote and legacy SBI quote use stored amount, never new fixed price or online exchange rate',async()=>{
+ const fixed={...quoteFor(200,'month'),priceVersion:'2026-11-30-fixed-v1',amountMMK:57200};
+ const {priceVersion,...baseQuote}=quoteFor(201,'month');
+ const legacy={...baseQuote,source:'SBI Remit',rate:'28.6',rateUpdatedAt:'2026-11-30T00:00:00Z',amountMMK:calculateLegacyMMK('month','28.6')};
+ for(const [id,q] of [[200,fixed],[201,legacy]]){
+  await currencyRow(id,'month',CB_PAY_KEY,q);assert.equal((await run(id,'received')).accepted,1);
+  assertAmount(delivered.at(-1),'MMK',57200,'month','received');
+ }
+});
+test('missing, malformed and mismatched CB Pay quote or quote on a different bank never sends; review recorded',async()=>{
+ assert.equal(renderMail(s,{...event,bank_key:undefined}),null);
+ assert.equal(renderMail(s,{...event,payment_quote:undefined}),null);
+ const cases=[null,{amountMMK:60000},{...quoteFor(212,'month'),currency:'JPY'},{...quoteFor(213,'month'),amountMMK:0},{...quoteFor(214,'month'),amountMMK:'60000'},quoteFor(215,'year'),{...quoteFor(216,'month'),amountYen:3000},{...quoteFor(217,'month'),source:'unknown'}];
+ const n=delivered.length;
+ for(const [i,q] of cases.entries()){
+  await currencyRow(210+i,'month',CB_PAY_KEY,q);
+  await run(210+i,'received',()=>{throw Error('must not contact any provider')});
+  assert.equal((await get(210+i,'received')).last_result,'invalid_event_payload');
+ }
+ await currencyRow(218,'month','Japan fixture',quoteFor(218,'month'));
+ await run(218,'received');assert.equal((await get(218,'received')).state,'review');assert.equal(delivered.length,n);
+});
+test('safe MMK OAuth retry preserves exact quote, and pre-fix queued JPY payload for CB Pay goes to review',async()=>{
+ await currencyRow(220,'month',CB_PAY_KEY,quoteFor(220,'month'));
+ assert.equal((await run(220,'received',async()=>{throw Error('synthetic pre-send timeout')})).retry,1);
+ const payload=(await get(220,'received')).payload;assert.match(payload.text,/60,000 MMK/);
+ await db.query("UPDATE exam_customer_email_events SET next_attempt_at=NOW()-INTERVAL '1 minute' WHERE payment_id=220");
+ assert.equal((await run(220,'received')).accepted,1);assertAmount(delivered.at(-1),'MMK',60000,'month','received');
+ await currencyRow(221,'month',CB_PAY_KEY,quoteFor(221,'month'));
+ const old=renderMail(s,{...event,payment_id:'221',kind:'received',starts_at:null,expires_at:null});
+ await db.query("INSERT INTO exam_customer_email_events(payment_id,kind,state,payload,attempts,next_attempt_at) VALUES(221,'received','retry',$1::jsonb,1,NOW()-INTERVAL '1 minute')",[JSON.stringify(old)]);
+ const n=delivered.length;assert.equal((await run(221,'received')).review,1);assert.equal(delivered.length,n);
+ const row=await get(221,'received');assert.equal(row.last_result,'event_content_changed');assert.deepEqual(row.payload,{});
+});
+test('CB Pay quote becomes invalid during retry: immediate review and no transmission',async()=>{
+ await currencyRow(222,'month',CB_PAY_KEY,quoteFor(222,'month'));
+ assert.equal((await run(222,'received',async()=>{throw Error('synthetic timeout')})).retry,1);
+ await db.query('UPDATE exam_payment_requests SET payment_quote=NULL WHERE id=222');
+ await db.query("UPDATE exam_customer_email_events SET next_attempt_at=NOW()-INTERVAL '1 minute' WHERE payment_id=222");
+ const n=delivered.length;await run(222,'received');assert.equal(delivered.length,n);
+ const row=await get(222,'received');assert.equal(row.state,'review');assert.equal(row.last_result,'invalid_event_payload');assert.deepEqual(row.payload,{});
+});
+test('committed plan validity changes after claim: stale approval never leaves the mock transport',async()=>{
+ await currencyRow(223,'month',CB_PAY_KEY,quoteFor(223,'month'),'approved',10);
+ let changed=false;
+ const race={query:async(q,p)=>{const result=await db.query(q,p);if(!changed&&q.includes("RETURNING payload,attempts")){changed=true;await db.query("UPDATE exam_paid_access SET expires_at=expires_at+INTERVAL '1 day' WHERE payment_request_id=223")}return result}};
+ const n=delivered.length;const res=await dispatch(race,s,{paymentId:'223',kind:'approved',send:mock});
+ assert.ok(changed);assert.equal(res.review,1);assert.equal(delivered.length,n);assert.equal((await get(223,'approved')).last_result,'event_content_changed');
 });
 test.after(async()=>{await db.close()});

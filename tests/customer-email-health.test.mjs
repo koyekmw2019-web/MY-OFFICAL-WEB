@@ -9,7 +9,7 @@ const modulePath=process.env.YKOC_PGLITE_MODULE;
 if(!modulePath)throw Error('Use disposable PGlite only; never a hosted database.');
 const {PGlite}=await import(modulePath),db=new PGlite();
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const p of ['20261021131500_exam_backend.sql','20261031090000_payment_soft_delete.sql','20261206120000_customer_email_events.sql'])await db.exec(read('netlify/database/migrations/'+p));
+for(const p of ['20261021131500_exam_backend.sql','20261031090000_payment_soft_delete.sql','20261201090000_payment_mmk_quotes.sql','20261206120000_customer_email_events.sql'])await db.exec(read('netlify/database/migrations/'+p));
 const QA='synthetic-private-qa',MAIN='357cec84-2ad8-49b4-924b-2f5cb4325c15',recipient='qa@example.invalid';
 const context=(id=QA,published=true)=>({site:{id},deploy:{context:'production',published}});
 const cfg={EXAM_CUSTOMER_EMAIL_ENABLED:'true',EXAM_CUSTOMER_EMAIL_SITE_ID:QA,EXAM_CUSTOMER_EMAIL_MODE:'qa',EXAM_CUSTOMER_EMAIL_QA_TO:recipient,EXAM_CUSTOMER_EMAIL_PROVIDER:'gmail',EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_ID:'test.apps.googleusercontent.com',EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_SECRET:'synthetic-only',EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN:'synthetic-only',EXAM_CUSTOMER_EMAIL_FROM:'STUDYING WITH YE KUN <studyingwithyekun@gmail.com>',EXAM_CUSTOMER_EMAIL_REPLY_TO:'studyingwithyekun@gmail.com',EXAM_CUSTOMER_EMAIL_START_AT:new Date(Date.now()-86400000).toISOString()};

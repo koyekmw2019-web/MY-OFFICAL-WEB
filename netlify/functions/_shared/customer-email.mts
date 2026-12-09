@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
 import { env } from "./env.mts";
+import { CB_PAY_KEY, validStoredQuote } from "./payment-quote.mts";
 
 export const KINDS = ["received","approved","rejected","expiry_reminder","expired"] as const;
 export type Kind = typeof KINDS[number];
 type Db = { query(sql:string, params?:any[]): Promise<{ rows:any[] }> };
 type SiteContext = {site?:{id?:string;url?:string};deploy?:{context?:string;published?:boolean};waitUntil?:(promise:Promise<unknown>)=>void};
 type Settings = {siteId:string; mode:"qa"|"live"; oauth:{clientId:string;clientSecret:string;refreshToken:string}; from:string; replyTo:string; qaTo:string; startAt:string; appUrl:string};
-type EventRow = {payment_id:string;kind:Kind;user_email:string;plan_code:string;amount_yen:number;starts_at:string|null;expires_at:string|null};
+type EventRow = {payment_id:string;kind:Kind;user_email:string;plan_code:string;amount_yen:number;bank_key:string|null;payment_quote:unknown;starts_at:string|null;expires_at:string|null};
 type Mail = {from:string;to:string[];reply_to:string;subject:string;html:string;text:string};
 const GMAIL_SENDER="studyingwithyekun@gmail.com";
 const FROM="STUDYING WITH YE KUN <"+GMAIL_SENDER+">";
@@ -61,9 +62,17 @@ export function renderMail(s:Settings, r:EventRow):Mail|null {
   if((r.kind==="approved"||r.kind==="expiry_reminder"||r.kind==="expired")&&
     (!r.starts_at||!r.expires_at||!Number.isFinite(Date.parse(r.starts_at))||!Number.isFinite(Date.parse(r.expires_at))||Date.parse(r.starts_at)>=Date.parse(r.expires_at)))return null;
   if(!Number.isSafeInteger(r.amount_yen)||r.amount_yen<=0)return null;
+  // Use the committed, server-validated quote, never today's rate or a
+  // client-supplied amount. A missing/mismatched CB Pay quote must not fall
+  // back to JPY. A legacy Japan bank row has no payment_quote.
+  let price=["Plan price (JPY)","¥"+r.amount_yen.toLocaleString("en-US")];
+  if(r.bank_key===CB_PAY_KEY){
+    if(!validStoredQuote(r.payment_quote,r.plan_code,r.amount_yen))return null;
+    price=["Plan price (MMK)",(r.payment_quote as {amountMMK:number}).amountMMK.toLocaleString("en-US")+" MMK"];
+  }else if(r.payment_quote!==null||(r.bank_key!==null&&typeof r.bank_key!=="string"))return null;
   const heading=headings[r.kind], msg=messages[r.kind], plan=PLAN[r.plan_code];
   const dates=r.starts_at&&r.expires_at ? [["Starts (JST)",date(r.starts_at)],["Expires (JST)",date(r.expires_at)]] : [];
-  const details=[["Request ID","#"+r.payment_id],["Membership",plan+" Plan"],["Plan price (JPY)","¥"+r.amount_yen.toLocaleString("en-US")],...dates];
+  const details=[["Request ID","#"+r.payment_id],["Membership",plan+" Plan"],price,...dates];
   const subject=(s.mode==="qa"?"[QA] ":"")+"YKOC · "+heading+" #"+r.payment_id;
   const text=["STUDYING WITH YE KUN / YKOC",heading,msg,...details.map(([k,v])=>k+": "+v),
     ...(s.mode==="qa"?["QA test — not a live membership notice."]:["YKOC: "+s.appUrl]),
@@ -139,24 +148,24 @@ export async function deliverGmail(s:Settings,mail:Mail,paymentId:string,kind:Ki
 // reconciliation also covers an interrupted function or an email outage.
 const CANDIDATES = `
 WITH eligible AS (
- SELECT p.id::text AS payment_id, 'received' AS kind, p.user_email,p.plan_code,p.amount_yen,
+ SELECT p.id::text AS payment_id, 'received' AS kind, p.user_email,p.plan_code,p.amount_yen,p.bank_key,p.payment_quote,
         NULL::timestamptz starts_at,NULL::timestamptz expires_at,p.submitted_at event_time, 2 priority
  FROM exam_payment_requests p
  WHERE p.status='pending' AND p.deleted_at IS NULL AND p.submitted_at >= $1::timestamptz
    AND p.submitted_at >= NOW()-INTERVAL '2 days'
  UNION ALL
- SELECT p.id::text,'approved',p.user_email,p.plan_code,p.amount_yen,a.starts_at,a.expires_at,p.approved_at,1
+ SELECT p.id::text,'approved',p.user_email,p.plan_code,p.amount_yen,p.bank_key,p.payment_quote,a.starts_at,a.expires_at,p.approved_at,1
  FROM exam_payment_requests p JOIN exam_paid_access a ON a.payment_request_id=p.id AND a.user_id=p.user_id
  WHERE p.status='approved' AND p.deleted_at IS NULL AND p.approved_at >= $1::timestamptz
    AND p.approved_at >= NOW()-INTERVAL '2 days'
  UNION ALL
- SELECT p.id::text,'rejected',p.user_email,p.plan_code,p.amount_yen,NULL,NULL,p.rejected_at,1
+ SELECT p.id::text,'rejected',p.user_email,p.plan_code,p.amount_yen,p.bank_key,p.payment_quote,NULL,NULL,p.rejected_at,1
  FROM exam_payment_requests p
  WHERE p.status='rejected' AND p.deleted_at IS NULL AND p.rejected_at >= $1::timestamptz
    AND p.rejected_at >= NOW()-INTERVAL '2 days'
  UNION ALL
  SELECT p.id::text,CASE WHEN a.expires_at > NOW() THEN 'expiry_reminder' ELSE 'expired' END,
-        p.user_email,p.plan_code,p.amount_yen,a.starts_at,a.expires_at,a.expires_at,3
+        p.user_email,p.plan_code,p.amount_yen,p.bank_key,p.payment_quote,a.starts_at,a.expires_at,a.expires_at,3
  FROM exam_payment_requests p JOIN exam_paid_access a ON a.payment_request_id=p.id AND a.user_id=p.user_id
  WHERE p.status='approved' AND p.deleted_at IS NULL AND p.approved_at >= $1::timestamptz
    AND a.starts_at <= NOW() AND a.expires_at >= NOW()-INTERVAL '2 days'
@@ -188,7 +197,9 @@ export async function dispatch(db:Db,s:Settings, opts:{paymentId?:string;kind?:K
     const mail=renderMail(s,r);
     if(!mail){
       await db.query(`INSERT INTO exam_customer_email_events(payment_id,kind,state,payload,attempts,next_attempt_at,last_result)
-        VALUES($1,$2,'review','{}'::jsonb,1,NOW(),'invalid_event_payload') ON CONFLICT(payment_id,kind) DO NOTHING`,[r.payment_id,r.kind]);
+        VALUES($1,$2,'review','{}'::jsonb,1,NOW(),'invalid_event_payload')
+        ON CONFLICT(payment_id,kind) DO UPDATE SET state='review',payload='{}'::jsonb,last_result='invalid_event_payload',updated_at=NOW(),next_attempt_at=NOW()
+        WHERE exam_customer_email_events.state='retry' AND exam_customer_email_events.next_attempt_at<=NOW()`,[r.payment_id,r.kind]);
       skipped++;continue
     }
     // Atomic claim; conflict updates respect the current lease. Payload remains
@@ -206,15 +217,23 @@ export async function dispatch(db:Db,s:Settings, opts:{paymentId?:string;kind?:K
     // Do not replay if the customer address or sender was changed, or QA is not
     // the exact allowlisted synthetic account. No list-wide or fallback send.
     let state:"accepted"|"retry"|"review"="review",result="configuration_changed",providerId:string|null=null;
-    if(payload.from===s.from&&payload.reply_to===s.replyTo&&payload.to?.length===1&&payload.to[0]===r.user_email&&
+    if(payload?.from===s.from&&payload.reply_to===s.replyTo&&payload.to?.length===1&&payload.to[0]===r.user_email&&
       (s.mode==="qa"?payload.to[0].toLowerCase()===s.qaTo:s.mode==="live")){
       // Recheck eligibility after the claim before transmitting. The ledger
       // claim prevents simultaneous delivery; uncertain sends go to review.
       const {rows:eligible}=await db.query(CANDIDATES,[s.startAt,r.payment_id,s.qaTo||"",r.kind,1,attempts]);
       if(!eligible.length){result="event_no_longer_eligible"}
       else {
-        const outcome=await deliverGmail(s,payload,r.payment_id,r.kind,send);
-        state=outcome.state;result=outcome.result;providerId=outcome.providerId;
+        // Old retry payloads may have been rendered before the MMK fix, or
+        // the committed amount/plan/access dates may have changed. Do not
+        // rewrite an immutable payload or transmit stale content: review it.
+        const current=renderMail(s,eligible[0] as EventRow);
+        if(!current||payload.to[0]!==current.to[0]||payload.subject!==current.subject||payload.text!==current.text||payload.html!==current.html){
+          result="event_content_changed";
+        }else{
+          const outcome=await deliverGmail(s,payload,r.payment_id,r.kind,send);
+          state=outcome.state;result=outcome.result;providerId=outcome.providerId;
+        }
       }
     }
     if(state==="retry"&&attempts>=6){state="review";result="retry_limit_"+result}
