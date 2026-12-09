@@ -21,7 +21,7 @@ for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'
 console.log('PASS Exam Center footer patch scoped to directory only, unchanged original markup and actions');
 
 // Mobile-only guide-link visibility, including Home/Study and Exam Center.
-const mobileHref='/assets/yk-mobile-footer-links.css?v=20261209b';
+const mobileHref='/assets/yk-mobile-footer-links.css?v=20261209c';
 copyFileSync('assets/yk-mobile-footer-links.css','dist/assets/yk-mobile-footer-links.css');
 const targets=[];
 for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'))){
@@ -47,3 +47,12 @@ const loginAfter=login.replace('</head>',loginLink+'</head>');
 assert.equal(loginAfter.replace(loginLink,''),login);
 writeFileSync(loginPath,loginAfter);
 console.log('PASS mobile login footer presentation only; original auth forms and links preserved');
+
+const videoPath='dist/video-class.html',video=readFileSync(videoPath,'utf8');
+assert(video.includes('class="vc-footer"')&&video.includes('class="wrap vc-footer-inner"')&&video.includes('Official YouTube')&&video.includes('id="vcPlayerDialog"'));
+assert.equal(video.split('</head>').length,2);assert(!video.includes(mobileHref));
+const videoLink='<link rel="stylesheet" href="'+mobileHref+'">';
+const videoAfter=video.replace('</head>',videoLink+'</head>');
+assert.equal(videoAfter.replace(videoLink,''),video);
+writeFileSync(videoPath,videoAfter);
+console.log('PASS Study and Video compact mobile footer styling; original video links and contact forms preserved');

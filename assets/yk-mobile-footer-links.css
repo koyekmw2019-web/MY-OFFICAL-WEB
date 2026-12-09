@@ -21,3 +21,32 @@
    min-height:0!important;line-height:1.6;overflow-wrap:anywhere;
  }
 }
+
+/* Study uses the legacy index shell. Video uses its own footer.
+ * One dock reserve, not stacked body/wrap/footer padding. */
+@media(max-width:720px){
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home):not(.netlify-badge-present){
+   padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap{
+   padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap > #direct-contact{
+   margin-bottom:0!important;padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap > footer{
+   margin:0!important;padding:12px 0 0!important;
+ }
+ body:has(> .vc-footer) > main.wrap > .vc-contact{
+   margin-bottom:12px!important;
+ }
+ body:has(> .vc-footer) > .vc-footer{
+   padding:12px 0 0!important;margin:0!important;
+ }
+ body > .vc-footer .vc-footer-inner{
+   display:block!important;text-align:center!important;
+ }
+ body > .vc-footer .vc-footer-inner > span:has(> a){
+   display:none!important;
+ }
+}

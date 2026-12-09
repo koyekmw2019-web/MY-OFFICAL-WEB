@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/yk-dashboard-v2.css'
       - 'assets/yk-exam-directory-footer-v2.css'
+      - 'assets/yk-mobile-footer-links.css'
       - 'scripts/apply-exam-directory-footer-v2.mjs'
       - 'assets/yk-exam-center-tools-v2.js'
       - 'scripts/apply-exam-center-tools-v2.mjs'
@@ -15,7 +16,7 @@ permissions:
   contents: read
 jobs:
   dashboard:
-    if: (github.head_ref == 'qa/dashboard-v2-20261209' || github.head_ref == 'qa/exam-center-tools-20261209' || github.head_ref == 'qa/exam-center-footer-20261209') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'qa/dashboard-v2-20261209' || github.head_ref == 'qa/exam-center-tools-20261209' || github.head_ref == 'qa/exam-center-footer-20261209' || github.head_ref == 'qa/study-video-footer-20261209') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
