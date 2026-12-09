@@ -20,6 +20,10 @@ on:
       - 'assets/yk-jlpt-grammar-v2.css'
       - 'qa/jlpt-ux-v2/grammar-inline.fragment.js'
       - 'tests/jlpt-grammar-v2.browser.cjs'
+      - 'scripts/apply-jlpt-vocabulary-v2.mjs'
+      - 'assets/yk-jlpt-vocabulary-v2.css'
+      - 'qa/jlpt-ux-v2/vocabulary.fragment.js'
+      - 'tests/jlpt-vocabulary-v2.browser.cjs'
 permissions:
   contents: read
 jobs:
@@ -54,3 +58,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-vocabulary-v2.browser.cjs
