@@ -1,0 +1,189 @@
+{
+  "batch": "dictionary-review-20261207-phase5",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 2213,
+  "phase5_candidates_inspected": 581,
+  "phase5_processed": 571,
+  "phase5_actual_runtime_meaning_changes": 497,
+  "phase5_runtime_meanings_retained": 74,
+  "phase5_legacy_meanings_retained": 1,
+  "cumulative_processed": 2784,
+  "machine_review_queue_remaining": 2992,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 2982
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 3588,
+      "jp": "佚",
+      "reading": "いつ",
+      "reference_url": "https://www.kanjipedia.jp/kanji/0000248300/",
+      "note": "Kanji dictionary confirms uncommon character and broad historical senses."
+    },
+    {
+      "index": 3746,
+      "jp": "反る",
+      "reading": "かえる",
+      "reference_url": "https://www.kanjipedia.jp/kotoba/0005720700",
+      "note": "かえる reading means turning inside out / overturning, not the ordinary そる meaning."
+    },
+    {
+      "index": 4529,
+      "jp": "せめて",
+      "reading": "せめて",
+      "reference_url": "https://kotobank.jp/word/%E3%81%9B%E3%82%81%E3%81%A6-548899",
+      "note": "Minimum wish/at least, not offense."
+    },
+    {
+      "index": 4569,
+      "jp": "卒直",
+      "reading": "そっちょく",
+      "reference_url": "https://www.edrdg.org/jmwsgi/edform.py?a=2&q=1596570&sid=&svc=jmdict",
+      "note": "JMdict confirms 卒直 rare spelling of 率直."
+    },
+    {
+      "index": 4741,
+      "jp": "努める",
+      "reading": "つとめる",
+      "reference_url": "https://kotobank.jp/word/%E5%8A%AA%E3%82%81%E3%82%8B-572055",
+      "note": "Effort/endeavor, not serving in a post."
+    },
+    {
+      "index": 4807,
+      "jp": "統計",
+      "reading": "とうけい",
+      "reference_url": "https://kotobank.jp/word/%E7%B5%B1%E8%A8%88-580054",
+      "note": "Statistics, not scattering."
+    },
+    {
+      "index": 4880,
+      "jp": "傾らか",
+      "reading": "なだらか",
+      "reference_url": "https://tangorin.com/words/%E3%81%AA%E3%81%A0%E3%82%89%E3%81%8B",
+      "note": "JMdict-derived listing confirms uncommon spelling; modern gloss follows kana word."
+    },
+    {
+      "index": 4886,
+      "jp": "何分",
+      "reading": "なにぶん",
+      "reference_url": "https://kotobank.jp/word/%E4%BD%95%E5%88%86-589306",
+      "note": "なにぶん means given circumstances / anyhow, not number of minutes."
+    },
+    {
+      "index": 5039,
+      "jp": "引返す",
+      "reading": "ひきかえす",
+      "reference_url": "https://kotobank.jp/word/%E5%BC%95%E8%BF%94%E3%81%99-609010",
+      "note": "Modern meaning turn back; older senses account for original English."
+    },
+    {
+      "index": 5072,
+      "jp": "日日",
+      "reading": "ひにち",
+      "reference_url": "https://kotobank.jp/word/%E6%97%A5%E6%97%A5-592060",
+      "note": "ひにち reading means date or count of days, not daily (ひび)."
+    },
+    {
+      "index": 5332,
+      "jp": "目下",
+      "reading": "めした",
+      "reference_url": "https://kotobank.jp/word/%E7%9B%AE%E4%B8%8B-643739",
+      "note": "めした means junior; もっか means now."
+    },
+    {
+      "index": 5507,
+      "jp": "コンセント",
+      "reading": "コンセント",
+      "reference_url": "https://kotobank.jp/word/%E3%81%93%E3%82%93%E3%81%9B%E3%82%93%E3%81%A8-3152275",
+      "note": "Electrical socket, not consent or concentric."
+    },
+    {
+      "index": 5540,
+      "jp": "ダム",
+      "reading": "ダム",
+      "reference_url": "https://id.ndl.go.jp/auth/ndlsh/%E3%83%80%E3%83%A0",
+      "note": "NDL subject heading confirms dam (堰堤), not dumb."
+    }
+  ],
+  "prior_deferred_resolved": 8,
+  "deferred_source_review": [
+    {
+      "index": 3881,
+      "jp": "きい",
+      "reading": "きい",
+      "reason": "Kana-only entry きい has an unclear headword and inconsistent English source."
+    },
+    {
+      "index": 3905,
+      "jp": "既然",
+      "reading": "きぜん",
+      "reason": "Rare 既然; verify exact Japanese source and intended sense."
+    },
+    {
+      "index": 3952,
+      "jp": "教信",
+      "reading": "きょうしん",
+      "reason": "Unclear uncommon 教信 headword; verify source and reading. Dictionaries also document a proper name, not the supplied generic sense."
+    },
+    {
+      "index": 3958,
+      "jp": "許可",
+      "reading": "きょか",
+      "reason": "Duplicate historical 許可（きょか） key at indices 3958 and 5992; preserve both until separate source reconciliation."
+    },
+    {
+      "index": 4056,
+      "jp": "鹸素",
+      "reading": "けんそ",
+      "reason": "鹸素 and English ketone appear inconsistent; source headword/sense verification required."
+    },
+    {
+      "index": 4380,
+      "jp": "獣医",
+      "reading": "じゅういん",
+      "reason": "獣医 standard reading is じゅうい, not supplied じゅういん; original source verification needed. Confirmed standard reading; key migration required."
+    },
+    {
+      "index": 4480,
+      "jp": "青健",
+      "reading": "せいけん",
+      "reason": "Uncommon 青健 headword; verify intended Japanese word and sense."
+    },
+    {
+      "index": 4655,
+      "jp": "近々",
+      "reading": "ちかじか",
+      "reason": "Reading ちかじか differs from common ちかぢか, separately listed; verify source spelling. Standard kana spelling ちかぢか confirmed by Agency for Cultural Affairs; duplicate key migration required."
+    },
+    {
+      "index": 5096,
+      "jp": "美容院",
+      "reading": "びようういん",
+      "reason": "美容院 standard reading is びよういん, not びようういん; confirmed source typo in public matching PDF preview; key migration required."
+    },
+    {
+      "index": 5181,
+      "jp": "分面",
+      "reading": "ぶんめん",
+      "reason": "English content of a letter corresponds to 文面（ぶんめん）, not supplied 分面. Matching PDF preview also has typo; confirm and migrate key separately."
+    }
+  ]
+}

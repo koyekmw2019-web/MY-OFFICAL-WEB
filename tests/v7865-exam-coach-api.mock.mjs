@@ -19,6 +19,12 @@ function reset(){const queries=[];globalThis.__coachUser={id:'student-A'};
  }};return queries;}
 const get=(type='truck')=>new Request('http://local/.netlify/functions/exam-coach?exam_type='+encodeURIComponent(type));
 const post=(type,date)=>new Request('http://local/.netlify/functions/exam-coach',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({exam_type:type,target_date:date})});
+// Construct request dates relative to Tokyo's current calendar day. The stored
+// GET fixture stays fixed; only POST validation needs a moving date window.
+const todayJst=Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const relativeDate=days=>new Date(Date.parse(todayJst+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);
+const validTarget=relativeDate(1),pastTarget=relativeDate(-1),tooFarTarget=relativeDate(1100);
+
 await test('GET returns only requested signed-in exam and server evidence',async()=>{
  const q=reset(),r=await handler(get());assert.equal(r.status,200);const data=await r.json();
  assert.equal(data.analysis.examType,'truck');assert.equal(data.analysis.topics[0].correct,12);
@@ -29,11 +35,12 @@ await test('Reject invalid type and client controlled query',async()=>{
  const q=reset(),r=await handler(get('unknown'));assert.equal(r.status,400);assert.equal(q.length,0);
 });
 await test('POST validates date and uses bound user id',async()=>{
- const q=reset();const r=await handler(post('jlpt_n5','2026-12-06'));
- assert.equal(r.status,200);assert.deepEqual(q[0].values,['student-A','jlpt_n5','2026-12-06']);
+ const q=reset();const r=await handler(post('jlpt_n5',validTarget));
+ assert.equal(r.status,200);assert.deepEqual(q[0].values,['student-A','jlpt_n5',validTarget]);
+ assert.equal((await r.json()).targetDate,validTarget);
 });
 await test('Invalid date and past date rejected before SQL',async()=>{
- const q=reset();for(const value of ['2026-02-30','2039-01-01','2020-01-01','<script>']){
+ const q=reset();for(const value of ['2026-02-30',tooFarTarget,pastTarget,'<script>']){
   const r=await handler(post('truck',value));assert.equal(r.status,400,value);
  }assert.equal(q.length,0);
 });

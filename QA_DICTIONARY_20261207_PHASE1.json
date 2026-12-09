@@ -1,0 +1,79 @@
+{
+  "batch": "dictionary-review-20261207-phase1",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_before": 0,
+  "blank_after": 0,
+  "machine_review_queue_before": 5776,
+  "ai_editorial_draft_count": 461,
+  "updated_meanings": 428,
+  "retained_meanings": 33,
+  "legacy_collisions_deferred": 6,
+  "machine_review_queue_after": 5315,
+  "expert_verified_by_this_batch": 0,
+  "by_primary_level": {
+    "N1": {
+      "before": 3018,
+      "processed": 36,
+      "remaining": 2982
+    },
+    "N2": {
+      "before": 1789,
+      "processed": 24,
+      "remaining": 1765
+    },
+    "N3": {
+      "before": 969,
+      "processed": 401,
+      "remaining": 568
+    },
+    "N4": {
+      "before": 0,
+      "processed": 0,
+      "remaining": 0
+    },
+    "N5": {
+      "before": 0,
+      "processed": 0,
+      "remaining": 0
+    }
+  },
+  "deferred": [
+    {
+      "index": 6393,
+      "jp": "重要",
+      "reading": "じゅうよう",
+      "reason": "preserve existing legacy glossary (separate review)"
+    },
+    {
+      "index": 6540,
+      "jp": "増加",
+      "reading": "ぞうか",
+      "reason": "preserve existing legacy glossary (separate review)"
+    },
+    {
+      "index": 6551,
+      "jp": "対象",
+      "reading": "たいしょう",
+      "reason": "preserve existing legacy glossary (separate review)"
+    },
+    {
+      "index": 6656,
+      "jp": "調査",
+      "reading": "ちょうさ",
+      "reason": "preserve existing legacy glossary (separate review)"
+    },
+    {
+      "index": 6704,
+      "jp": "適切",
+      "reading": "てきせつ",
+      "reason": "preserve existing legacy glossary (separate review)"
+    },
+    {
+      "index": 6706,
+      "jp": "適用",
+      "reading": "てきよう",
+      "reason": "preserve existing legacy glossary (separate review)"
+    }
+  ]
+}
