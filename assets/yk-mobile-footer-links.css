@@ -8,3 +8,16 @@
    padding-top:12px!important;padding-bottom:0!important;margin-bottom:0!important;
  }
 }
+
+/* Login/account entry: keep the brand panel and all authentication controls.
+ * The guest guidance repeats the heading; Exam is already in the mobile dock. */
+@media(max-width:720px){
+ body:has(> .yk-auth-main) > .yk-auth-main > .auth-guest,
+ body > .yk-auth-footer > a[data-t="exams"]{display:none!important}
+ body > .yk-auth-main{padding-bottom:12px!important}
+ body > .yk-auth-footer{
+   display:block!important;text-align:center!important;
+   padding:0 12px!important;margin:0 auto!important;
+   min-height:0!important;line-height:1.6;overflow-wrap:anywhere;
+ }
+}

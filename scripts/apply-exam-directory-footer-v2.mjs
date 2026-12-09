@@ -21,7 +21,7 @@ for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'
 console.log('PASS Exam Center footer patch scoped to directory only, unchanged original markup and actions');
 
 // Mobile-only guide-link visibility, including Home/Study and Exam Center.
-const mobileHref='/assets/yk-mobile-footer-links.css?v=20261209a';
+const mobileHref='/assets/yk-mobile-footer-links.css?v=20261209b';
 copyFileSync('assets/yk-mobile-footer-links.css','dist/assets/yk-mobile-footer-links.css');
 const targets=[];
 for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'))){
@@ -37,3 +37,13 @@ for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'
 }
 assert(targets.includes('index.html')&&targets.includes('mock-exams.html'));
 console.log('PASS mobile footer guide links hidden by CSS only; desktop and all six original links preserved on '+targets.length+' pages',JSON.stringify(targets));
+
+// Auth page has a different footer from the public guide routes.
+const loginPath='dist/login.html',login=readFileSync(loginPath,'utf8');
+assert(login.includes('class="yk-auth-footer"')&&login.includes('data-t="exams"')&&login.includes('class="auth-guest"')&&login.includes('id="loginForm"')&&login.includes('id="signupForm"')&&login.includes('id="forgotForm"'));
+assert.equal(login.split('</head>').length,2);assert(!login.includes(mobileHref));
+const loginLink='<link rel="stylesheet" href="'+mobileHref+'">';
+const loginAfter=login.replace('</head>',loginLink+'</head>');
+assert.equal(loginAfter.replace(loginLink,''),login);
+writeFileSync(loginPath,loginAfter);
+console.log('PASS mobile login footer presentation only; original auth forms and links preserved');

@@ -313,6 +313,33 @@ with sync_playwright() as pw:
         p.locator("#furiganaToggleV7").wait_for(state="visible")
         check(f"Dedicated exam footer untouched {width}",p.locator("nav.seo-links-v781").count()==0 and p.locator('link[href*="yk-mobile-footer-links.css"]').count()==0 and p.locator("#furiganaToggleV7").is_visible() and not writes)
         c.close()
+
+    # Login footer: no duplicate guest copy or exam link on mobile, retain
+    # welcome panel, copyright and functional view switching; no real auth requests.
+    for width in [320,390,430,720,721,1280]:
+        c,p,calls,writes,errs=setup(b,"guest",width)
+        p.emulate_media(reduced_motion="reduce")
+        p.goto(BASE+"/login.html")
+        p.locator("#loginSubmit").wait_for(state="visible")
+        for theme in ["dark","light"]:
+            if p.locator("html").get_attribute("data-yk-ui-theme")!=theme:
+                p.locator(".yk-ui-theme-toggle").first.click()
+            p.wait_for_function("(t)=>document.documentElement.dataset.ykUiTheme===t",arg=theme)
+            f=p.locator(".yk-auth-footer")
+            check(f"Auth responsive footer {width} {theme}",f.is_visible() and f.locator("a[data-t=exams]").count()==1 and f.locator("a[data-t=exams]").is_visible()==(width>720) and p.locator(".auth-guest").is_visible()==(width>720) and "© YE KUN" in f.inner_text() and p.locator(".auth-story-panel").is_visible() and no_overflow(p))
+            if width<=720:
+                metrics=p.evaluate("""async()=>{await document.fonts.ready;window.scrollTo({top:999999,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const f=document.querySelector('.yk-auth-footer'),d=document.querySelector('#yk-mobile-nav'),sc=document.scrollingElement;return {gap:d.getBoundingClientRect().top-f.getBoundingClientRect().bottom,max:sc.scrollHeight-sc.clientHeight,y:scrollY,dock:d.getBoundingClientRect().height}}""")
+                assert metrics["dock"]>=50 and metrics["gap"]>=-1 and (metrics["max"]<=1 or metrics["gap"]<=40),metrics
+                print("Auth footer geometry",width,theme,json.dumps(metrics),flush=True)
+                if width==390:capture(p,"auth-footer-"+theme)
+        p.locator("#forgotSwitch").click()
+        check(f"Auth recovery view {width}",p.locator("#forgotEmail").is_visible() and p.locator("#forgotSubmit").is_visible())
+        p.locator('#viewForgot [data-switch="login"]').click()
+        p.locator('[data-switch="signup"]:visible').first.click()
+        check(f"Auth registration view {width}",p.locator("#signupSubmit").is_visible() and p.locator("#suPassword").is_visible())
+        p.locator('[data-switch="login"]:visible').first.click()
+        check(f"Auth login retained {width}",p.locator("#loginSubmit").is_visible() and not writes and not errs)
+        c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")
