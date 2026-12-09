@@ -26,9 +26,9 @@ copyFileSync('assets/yk-mobile-footer-links.css','dist/assets/yk-mobile-footer-l
 const targets=[];
 for(const p of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html'))){
  const file='dist/'+p,s=readFileSync(file,'utf8');
- const match=s.match(/<nav\\b[^>]*class="[^"]*\\bseo-links-v781\\b[^"]*"[^>]*>[\\s\\S]*?<\\/nav>/g);
+ const match=s.match(/<nav\b[^>]*class="[^"]*\bseo-links-v781\b[^"]*"[^>]*>[\s\S]*?<\/nav>/g);
  if(!match)continue;
- assert.equal(match.length,1,p);assert.equal((match[0].match(/<a\\b/g)||[]).length,6,p);
+ assert.equal(match.length,1,p);assert.equal((match[0].match(/<a\b/g)||[]).length,6,p);
  assert.equal(s.split('</head>').length,2,p);
  const link='<link rel="stylesheet" href="'+mobileHref+'">';
  const out=s.replace('</head>',link+'</head>');
