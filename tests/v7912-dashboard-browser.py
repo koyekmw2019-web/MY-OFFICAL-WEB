@@ -295,7 +295,7 @@ with sync_playwright() as pw:
 
     # The screenshot request: no guide links on mobile Study or Exam;
     # desktop retains the original six links and copyright.
-    for route in ["/index.html#study-hub","/mock-exams.html","/exams/truck.html"]:
+    for route in ["/index.html#study-hub","/mock-exams.html"]:
         for width in [390,720,721,1280]:
             c,p,calls,writes,errs=setup(b,"guest",width)
             p.emulate_media(reduced_motion="reduce")
@@ -305,6 +305,14 @@ with sync_playwright() as pw:
             links=footer.locator("nav.seo-links-v781")
             check(f"Footer responsive links {route} {width}",links.count()==1 and links.locator("a").count()==6 and links.is_visible()==(width>720) and "© 2026 YE KUN" in footer.inner_text() and not writes)
             c.close()
+    # Dedicated exam shells do not include the legacy public guide navigation.
+    # Verify unchanged exam controls and absence of the new mobile footer patch.
+    for width in [390,720,721,1280]:
+        c,p,calls,writes,errs=setup(b,"guest",width)
+        p.goto(BASE+"/exams/truck.html")
+        p.locator("#furiganaToggleV7").wait_for(state="visible")
+        check(f"Dedicated exam footer untouched {width}",p.locator("nav.seo-links-v781").count()==0 and p.locator('link[href*="yk-mobile-footer-links.css"]').count()==0 and p.locator("#furiganaToggleV7").is_visible() and not writes)
+        c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")
