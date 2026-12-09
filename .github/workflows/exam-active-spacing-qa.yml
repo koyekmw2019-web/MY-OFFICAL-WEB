@@ -1,0 +1,38 @@
+name: YKOC active exam mobile layout QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/exam-active-spacing-qa.yml'
+      - 'assets/yk-exam-start-ui.css'
+      - 'tests/exam-active-spacing.browser.cjs'
+permissions:
+  contents: read
+jobs:
+  active-exams:
+    if: github.head_ref == 'qa/exam-active-spacing-20261209' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          npm install --no-package-lock
+          npm run build
+      - name: Browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/exam-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/exam-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run isolated active exam tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/exam-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs

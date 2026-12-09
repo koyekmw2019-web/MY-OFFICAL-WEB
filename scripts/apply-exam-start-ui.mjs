@@ -16,7 +16,7 @@ for(const file of files){
  assert(html.includes('id="examIntro"')||html.includes('id="examPanel"'));
  html=html.replace(/<body class="([^"]+)"/,'<body class="$1 yk-exam-start-ui"');
  assert(html.includes(' yk-exam-start-ui"'));
- html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=5"></head>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/assets/'+style+'?v=6"></head>');
  html=html.replace('</body>','<script defer src="/assets/'+script+'?v=5"></script></body>');
  if(file!=='mock-second-license.html'){
    const anchor="if(r.res.status===409&&r.data?.reason==='resume_other'){";

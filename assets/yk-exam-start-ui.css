@@ -263,3 +263,48 @@ body.yk-exam-start-ui #examIntro .intro-top{margin:0!important}
 @media(max-width:720px){
  body.yk-exam-start-ui #examIntro .intro-frame{justify-content:flex-start!important;gap:14px!important}
 }
+
+/* Active mobile exam only. The dock is hidden while taking an exam, so
+   never reserve its intro-page padding/spacer. Keep real question and review
+   content naturally scrollable, without locking the document height. */
+@media(max-width:720px){
+ html:has(body.yk-exam-start-ui :is(#examPanel.active,#examView.open)){
+  scroll-padding-bottom:12px!important;
+ }
+ body.yk-exam-start-ui:has(:is(#examPanel.active,#examView.open)){
+  padding-bottom:0!important;
+ }
+ body.yk-exam-start-ui:has(:is(#examPanel.active,#examView.open)) > .yk-mobile-nav-space{
+  display:none!important;height:0!important;min-height:0!important;
+ }
+ body.yk-exam-start-ui.yk872-single-exam:has(#examPanel.active) > .wrap{
+  padding-bottom:12px!important;
+ }
+ body.yk-exam-start-ui.yk872-single-exam:has(#examPanel.active) #online-mock-exam{
+  padding-bottom:0!important;margin-bottom:0!important;
+ }
+ body.yk-exam-start-ui.yk872-single-exam #examPanel.active{
+  /* overflow:hidden creates an inner sticky scroll container, forcing the
+     toolbar down by the global header offset even when the panel is at rest.
+     clip retains the rounded edge without creating that scroll container. */
+  overflow:clip!important;
+  scroll-margin-top:0!important;
+  margin-bottom:0!important;
+ }
+ body.yk-exam-start-ui.yk872-single-exam #examPanel.active .exam-toolbar{
+  /* One normal-flow toolbar on phones; no phantom header-height gap.
+     Desktop sticky behavior and the timer itself are unchanged. */
+  position:relative!important;top:auto!important;
+ }
+ /* The ordinary-second engine uses examView, not examPanel. Override
+    the generated dock's important display rule only during this exam. */
+ body.yk-exam-start-ui:has(#examView.open) #yk-mobile-nav{
+  display:none!important;
+ }
+ body.yk-exam-start-ui:has(#examView.open) main.site-main{
+  padding-bottom:12px!important;
+ }
+ body.yk-exam-start-ui #examView.open{
+  margin-top:0!important;margin-bottom:0!important;
+ }
+}
