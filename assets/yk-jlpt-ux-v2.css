@@ -1,0 +1,12 @@
+/* JLPT V2 only: the fixed dock spacer is the sole clearance. */
+body.yk-jv2-landing .yk82-main{max-width:880px}
+body.yk-jv2-landing .yk821-hero-actions>a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+body.yk-jv2-explore .yk-jv2-explore-title{font-size:clamp(24px,5.8vw,35px);margin:0 0 14px;line-height:1.3;color:var(--jc-text)}
+body.yk-jv2-explore .yk-jc-back{margin-bottom:5px}
+@media(max-width:720px){
+ body:is(.yk-jv2-landing,.yk-jv2-explore,.yk-jv2-lessons):has(> .yk-mobile-nav-space){padding-bottom:0!important}
+ body:is(.yk-jv2-landing,.yk-jv2-explore,.yk-jv2-lessons):has(> .yk-mobile-nav-space) > :is(.yk82-main,.yk-jc-main){padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
+ body.yk-jv2-landing .yk821-outside-note,body.yk-jv2-explore .yk-jc-note{margin-bottom:0!important}
+ body.yk-jv2-lessons .yk82-columns,body.yk-jv2-lessons .yk82-aside>.yk82-block:last-child{margin-bottom:0!important}
+ body.yk-jv2-lessons .yk82-aside>.yk82-block:last-child>.yk82-fineprint:last-child{margin-bottom:0}
+}
