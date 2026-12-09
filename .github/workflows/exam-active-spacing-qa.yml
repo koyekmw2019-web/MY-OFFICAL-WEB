@@ -16,6 +16,10 @@ on:
       - 'assets/yk-jlpt-ux-v2-entry.js'
       - 'tests/jlpt-ux-v2.browser.cjs'
       - 'tests/jlpt-ux-v2.release.mjs'
+      - 'scripts/apply-jlpt-grammar-v2.mjs'
+      - 'assets/yk-jlpt-grammar-v2.css'
+      - 'qa/jlpt-ux-v2/grammar-inline.fragment.js'
+      - 'tests/jlpt-grammar-v2.browser.cjs'
 permissions:
   contents: read
 jobs:
@@ -49,3 +53,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-v2.browser.cjs
