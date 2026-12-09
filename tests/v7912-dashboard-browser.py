@@ -64,7 +64,7 @@ def setup(browser, role, width=390, error=False):
 window.dispatchEvent(new Event('yk-identity-ready'));""")
         if path.startswith("/.netlify/functions/"):
             endpoint=path.split("/")[-1];calls[endpoint]+=1
-            if r.request.method!="GET":writes.append(endpoint);return r.fulfill(status=405,content_type="application/json",body='{"error":"blocked by test"}')
+            if r.request.method!="GET":writes.append(endpoint);print("BLOCKED API WRITE",role,width,endpoint,flush=True);return r.fulfill(status=405,content_type="application/json",body='{"error":"blocked by test"}')
             if endpoint=="exam-status":
                 return r.fulfill(status=503 if error else 200,json={"error":"Synthetic unavailable"} if error else status)
             fixtures={
@@ -80,7 +80,7 @@ window.dispatchEvent(new Event('yk-identity-ready'));""")
         return r.continue_()
     c.route("**/*",route)
     p=c.new_page()
-    p.on("pageerror",lambda e:errs.append(str(e)))
+    p.on("pageerror",lambda e:(errs.append(str(e)),print("PAGE ERROR",role,width,str(e),flush=True)))
     return c,p,calls,writes,errs
 def settled(p):
     p.locator("#dashboardBody .yk7912-tiles").wait_for()
@@ -220,6 +220,37 @@ with sync_playwright() as pw:
             check("V2 original section "+role+" "+str(width),p.locator(".yk7912-section:visible").count()==1 and p.locator('nav.yk7912-tiles a[href="#'+target+'"]').get_attribute("aria-current")=="true")
             check("V2 no writes/errors "+role+" "+str(width),not writes and not errs)
             c.close()
+
+    # Exam Center: no toolbar/panel space; dedicated start and original storage preserved.
+    for width in [320,390,430,1280]:
+        for role in ["admin","student","paid","free","guest"]:
+            c,p,calls,writes,errs=setup(b,role,width)
+            p.goto(BASE+"/mock-exams.html")
+            p.locator("#online-mock-exam .exam-category").first.wait_for()
+            row=p.locator("#online-mock-exam .exam-feature-row-v7")
+            panel=p.locator("#examHistoryPanelV7")
+            check(f"Directory toolbar hidden {role} {width}",row.count()==1 and not row.is_visible() and not panel.is_visible() and row.evaluate("(e)=>e.getBoundingClientRect().height")==0 and panel.evaluate("(e)=>e.getBoundingClientRect().height")==0)
+            check(f"Directory original categories {role} {width}",p.locator("[data-exam-v728]").count()==12 and no_overflow(p))
+            check(f"Directory no attempts {role} {width}",not writes)
+            c.close()
+    for role,route_name in [("admin","admin"),("student","student"),("paid","member"),("free","member")]:
+        c,p,calls,writes,errs=setup(b,role)
+        suffix="?view=personal" if role=="admin" else ""
+        p.goto(BASE+"/"+route_name+"-dashboard.html"+suffix);settled(p)
+        p.evaluate("""()=>{localStorage.setItem('yk_exam_history_v7',JSON.stringify([{type:'truck',total:42,tc:25,pc:17,pass:true,at:1760000000000}]));localStorage.setItem('yk_exam_bookmarks_v7',JSON.stringify(['<img src=x onerror=alert(1)> synthetic saved question']))}""")
+        open_section(p,"yk7912Results")
+        h=p.locator('[data-yk-device-exam="history"]');h.wait_for()
+        check(role+" device records not auto-disclosed",h.locator("[data-device-records]").inner_text()=="")
+        h.locator("summary").click();h.locator("button").click()
+        check(role+" legacy history and server results separate","42/50" in h.inner_text() and p.locator("#myAttempts").is_visible() and "not tied to your account" in h.inner_text())
+        open_section(p,"yk7912Review")
+        bm=p.locator('[data-yk-device-exam="bookmarks"]');bm.locator("summary").click();bm.locator("button").click()
+        check(role+" bookmark retained safely","synthetic saved question" in bm.inner_text() and bm.locator("[data-device-records] img").count()==0)
+        check(role+" original browser storage untouched",p.evaluate("JSON.parse(localStorage.getItem('yk_exam_bookmarks_v7')).length===1&&JSON.parse(localStorage.getItem('yk_exam_history_v7'))[0].total===42") and not writes and not errs)
+        p.goto(BASE+"/exams/truck.html")
+        p.locator("#furiganaToggleV7").wait_for()
+        check(role+" dedicated Furigana unchanged",p.locator("#furiganaToggleV7").is_visible() and p.locator("#examHistoryBtnV7").is_visible() and p.locator("#examBookmarkListBtnV7").is_visible())
+        c.close()
     b.close()
 server.shutdown()
 print(f"TOTAL {pass_count} PASS / 0 FAIL")

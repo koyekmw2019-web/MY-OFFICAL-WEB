@@ -169,3 +169,6 @@ await import("../tests/unified-header.release.mjs");
 
 // Dashboard V2: scoped styling after global header, no behavior changes.
 await import("./apply-dashboard-v2.mjs");
+
+// Exam Center directory-only tool cleanup and read-only personal dashboard records.
+await import("./apply-exam-center-tools-v2.mjs");
