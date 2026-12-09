@@ -8,11 +8,14 @@ on:
       - 'tests/exam-active-spacing.browser.cjs'
       - 'scripts/build-v7872-mobile-exams.mjs'
       - 'tests/v7872-release.mjs'
+      - 'assets/yk88-jlpt-ux.css'
+      - 'study/jlpt-grammar-detail.html'
+      - 'tests/jlpt-grammar-footer.browser.cjs'
 permissions:
   contents: read
 jobs:
   active-exams:
-    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209' || github.head_ref == 'qa/jlpt-grammar-footer-spacing-20261209') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -38,3 +41,4 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
