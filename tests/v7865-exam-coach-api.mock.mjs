@@ -7,6 +7,11 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const source=resolve(root,'netlify/functions/exam-coach.mts');const temp=resolve(root,'netlify/functions/.test-v7865-exam-coach.mts');
 let s=readFileSync(source,'utf8').replace("import { getDatabase } from '@netlify/database';",'const getDatabase=()=>globalThis.__coachDB;')
 .replace("import { requireUser, asResponse } from './_shared/auth.mts';","const requireUser=async()=>{if(!globalThis.__coachUser)throw new Response('Unauthorized',{status:401});return globalThis.__coachUser};const asResponse=e=>e;");
+// Keep the existing date assertions deterministic: freeze only the clock in the temporary mock module.
+// The production handler and its date validation remain unchanged.
+const clockNeedle = ".formatToParts(new Date())";
+assert.equal(s.split(clockNeedle).length,2,'Expected exactly one fixture clock');
+s=s.replace(clockNeedle,".formatToParts(new Date('2026-11-20T03:00:00Z'))");
 writeFileSync(temp,s);
 const handler=(await import(pathToFileURL(temp).href)).default;unlinkSync(temp);
 let count=0;async function test(name,fn){await fn();count++;console.log('PASS v7865-api '+name)}
