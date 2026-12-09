@@ -1,0 +1,48 @@
+/* Dashboard UI V2. Scoped to four account shells; no shared header or dock rules. */
+body[data-dashboard]{--dv2-card:#2b2b2d;--dv2-border:#434347;--dv2-text:#f5f5f6;--dv2-blue:#77baff;--dv2-gold:#f4ca72;--dv2-green:#73d6aa;--dv2-purple:#b69aff;--dv2-cyan:#62c4e9;--dv2-rose:#ff859b;--dv2-slate:#c4c5d6}
+html[data-yk-ui-theme="light"] body[data-dashboard]{--dv2-card:#f4f4f6;--dv2-border:#dedee3;--dv2-text:#202024;--dv2-blue:#1768bd;--dv2-gold:#946000;--dv2-green:#13784e;--dv2-purple:#6941bf;--dv2-cyan:#08789e;--dv2-rose:#b12b54;--dv2-slate:#555b76}
+body[data-dashboard] .intro{padding:18px 0 12px}
+body[data-dashboard] .intro::before{top:7px}
+body[data-dashboard] .intro h1{font-size:clamp(22px,4.8vw,32px);line-height:1.3;letter-spacing:-.025em;margin:8px 0 6px;overflow-wrap:anywhere}
+body[data-dashboard] .intro p{font-size:12px;line-height:1.65}
+body[data-dashboard] .intro .role-pill{margin-top:10px}
+body[data-dashboard] #dashboardBody .yk7912-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:14px 0 8px}
+body[data-dashboard] #dashboardBody .yk7912-tiles a{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:132px;height:100%;padding:17px 16px;box-sizing:border-box;background:var(--dv2-card)!important;border:1px solid var(--dv2-border)!important;border-radius:22px;color:var(--dv2-text)!important;text-decoration:none!important;box-shadow:none;min-width:0;touch-action:manipulation}
+body[data-dashboard] #dashboardBody .yk7912-tiles a b{flex:0 1 auto;font-size:15px;line-height:1.55;font-weight:700;overflow-wrap:anywhere;color:inherit!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;font-size:0}
+body[data-dashboard] .ykdv2-icon svg{display:block;width:32px;height:32px}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-blue{color:var(--dv2-blue)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-gold{color:var(--dv2-gold)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-green{color:var(--dv2-green)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-purple{color:var(--dv2-purple)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-cyan{color:var(--dv2-cyan)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-rose{color:var(--dv2-rose)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a .ykdv2-slate{color:var(--dv2-slate)!important}
+body[data-dashboard] #dashboardBody .yk7912-tiles a[aria-current="true"]{border-color:#d71940!important;box-shadow:0 0 0 1px #d7194038}
+body[data-dashboard] #dashboardBody .yk7912-tiles a:focus-visible{outline:2px solid #ed6680;outline-offset:2px}
+body[data-dashboard] #yk84Admin.yk84-wrap{padding:16px;border-radius:20px;margin:8px 0 16px;box-shadow:none}
+body[data-dashboard] #yk84Admin .yk84-title{gap:12px;margin-bottom:12px}
+body[data-dashboard] #yk84Admin .yk84-title h2{font-size:clamp(20px,4.5vw,27px);line-height:1.35;margin:5px 0}
+body[data-dashboard] #yk84Admin .yk84-overline{font-size:9px;letter-spacing:.08em;line-height:1.55}
+body[data-dashboard] #yk84Admin .yk84-title p{font-size:11px}
+body[data-dashboard] #yk84AdminBody:has(>.yk84-kpis){background:transparent!important;padding:0!important;border:0!important}
+body[data-dashboard] #yk84Admin .yk84-kpis{gap:9px}
+body[data-dashboard] #yk84Admin .yk84-metric{padding:12px;gap:5px;border-radius:15px}
+body[data-dashboard] #yk84Admin .yk84-metric>span{font-size:12px;line-height:1.5}
+body[data-dashboard] #yk84Admin .yk84-metric strong{font-size:clamp(21px,4.8vw,28px)}
+body[data-dashboard] #yk84Admin .yk84-metric small{font-size:11px;line-height:1.55}
+@media(max-width:720px){
+ body[data-dashboard] #dashboardBody .yk7912-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-dashboard] #dashboardBody .yk7912-tiles a{min-height:126px;padding:14px;gap:12px;border-radius:20px}
+ body[data-dashboard] #dashboardBody .yk7912-tiles a b{font-size:13px;line-height:1.65}
+ body[data-dashboard] #yk84Admin.yk84-wrap{padding:12px}
+ body[data-dashboard] #yk84Admin .yk84-controls{gap:6px}
+ body[data-dashboard] #yk84Admin .yk84-controls select,body[data-dashboard] #yk84Admin .yk84-refresh{min-width:0;padding:8px;font-size:12px}
+ body[data-dashboard]:has(>.yk-mobile-nav-space){padding-bottom:0!important}
+ body[data-dashboard]:has(>.yk-mobile-nav-space)>.shell{padding-bottom:0!important}
+ body[data-dashboard] #dashboardBody>.yk7912-tiles:last-child{margin-bottom:8px}
+}
+@media(max-width:350px){body[data-dashboard] #dashboardBody .yk7912-tiles a{padding:12px;min-height:124px}body[data-dashboard] #dashboardBody .yk7912-tiles a b{font-size:12px}}
+@media(hover:hover){body[data-dashboard] #dashboardBody .yk7912-tiles a:hover{border-color:#d76579!important}}
+@media(prefers-reduced-motion:no-preference){body[data-dashboard] #dashboardBody .yk7912-tiles a{transition:transform .15s ease,border-color .15s ease}body[data-dashboard] #dashboardBody .yk7912-tiles a:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){body[data-dashboard] #dashboardBody .yk7912-tiles a{transition:none!important;transform:none!important}}
