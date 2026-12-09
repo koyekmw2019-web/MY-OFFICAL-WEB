@@ -274,7 +274,7 @@ with sync_playwright() as pw:
                   const start=[...document.querySelectorAll('#ykPrepMountV750 button')].find(e=>r(e).height>0&&e.textContent.includes('始める'));
                   const details=e=>{const c=getComputedStyle(e),b=r(e);return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',top:b.top,bottom:b.bottom,left:b.left,right:b.right,height:b.height,scrollHeight:e.scrollHeight,marginBottom:c.marginBottom,paddingBottom:c.paddingBottom,minHeight:c.minHeight,position:c.position,overflowX:c.overflowX,overflowY:c.overflowY}};
                   const overflow=[...w.querySelectorAll('*')].filter(e=>{const b=r(e);return b.width>0&&b.height>0&&(b.right>r(w).right+2||b.bottom>f.bottom+2)&&getComputedStyle(e).position!=='fixed'}).map(details).slice(0,30);
-                  return {footerDetails:details(footer),linkDetails:details(links),wrapDetails:details(w),visibleChildren:[...w.children].filter(e=>r(e).height>0).map(details).slice(-12),overflowNodes:overflow,footTail:f.bottom-last.bottom,endGap:dock.top-last.bottom,cardGap:f.top-h.bottom,footerGap:f.top-r(section).bottom,wrapGap:dock.top-r(w).bottom,scrollMax:w.scrollHeight-w.clientHeight,scrollTop:w.scrollTop,rootScroll:sc.scrollHeight-sc.clientHeight,overflow:sc.scrollWidth-innerWidth,wrapOverflow:w.scrollWidth-w.clientWidth,padding:getComputedStyle(w).paddingBottom,footerPad:getComputedStyle(footer).paddingBottom,spacer:r(document.querySelector('.yk-mobile-nav-space')).height,dockHeight:dock.height,dockTop:dock.top,links:links.querySelectorAll('a').length,startBottom:start?r(start).bottom:null};
+                  return {footerDetails:details(footer),linkDetails:details(links),wrapDetails:details(w),visibleChildren:[...w.children].filter(e=>r(e).height>0).map(details).slice(-12),overflowNodes:overflow,footTail:0,linkHeight:last.height,linkDisplay:getComputedStyle(links).display,copyright:footer.textContent.includes('© 2026 YE KUN'),endGap:dock.top-f.bottom,cardGap:f.top-h.bottom,footerGap:f.top-r(section).bottom,wrapGap:dock.top-r(w).bottom,scrollMax:w.scrollHeight-w.clientHeight,scrollTop:w.scrollTop,rootScroll:sc.scrollHeight-sc.clientHeight,overflow:sc.scrollWidth-innerWidth,wrapOverflow:w.scrollWidth-w.clientWidth,padding:getComputedStyle(w).paddingBottom,footerPad:getComputedStyle(footer).paddingBottom,spacer:r(document.querySelector('.yk-mobile-nav-space')).height,dockHeight:dock.height,dockTop:dock.top,links:links.querySelectorAll('a').length,startBottom:start?r(start).bottom:null};
                 }""")
                 print("Directory footer diagnostics",role,width,height,theme,json.dumps(metrics),flush=True)
                 assert metrics["scrollMax"]>0 and abs(metrics["scrollTop"]-metrics["scrollMax"])<=2,metrics
@@ -282,7 +282,7 @@ with sync_playwright() as pw:
                 assert 0<=metrics["endGap"]<=26 and 0<=metrics["cardGap"]<=20 and -1<=metrics["footerGap"]<=2,metrics
                 assert -1<=metrics["wrapGap"]<=5 and metrics["dockHeight"]>=50,metrics
                 assert metrics["overflow"]<=1 and metrics["wrapOverflow"]<=1 and metrics["rootScroll"]<=2,metrics
-                assert metrics["links"]==6 and metrics["startBottom"] is not None and metrics["startBottom"]<=metrics["dockTop"]-1,metrics
+                assert metrics["links"]==6 and metrics["linkHeight"]==0 and metrics["linkDisplay"]=="none" and metrics["copyright"] and metrics["startBottom"] is not None and metrics["startBottom"]<=metrics["dockTop"]-1,metrics
                 assert not writes, writes
                 check(f"Exam directory footer {role} {width}x{height} {theme}",True)
                 print("Directory footer geometry",json.dumps(metrics),flush=True)
@@ -291,6 +291,19 @@ with sync_playwright() as pw:
                     if folder:
                         Path(folder).mkdir(parents=True,exist_ok=True)
                         p.screenshot(path=str(Path(folder)/("exam-directory-footer-"+theme+".png")),animations="disabled")
+            c.close()
+
+    # The screenshot request: no guide links on mobile Study or Exam;
+    # desktop retains the original six links and copyright.
+    for route in ["/index.html#study-hub","/mock-exams.html","/exams/truck.html"]:
+        for width in [390,720,721,1280]:
+            c,p,calls,writes,errs=setup(b,"guest",width)
+            p.emulate_media(reduced_motion="reduce")
+            p.goto(BASE+route)
+            footer=p.locator("body > .wrap > footer")
+            footer.wait_for(state="visible")
+            links=footer.locator("nav.seo-links-v781")
+            check(f"Footer responsive links {route} {width}",links.count()==1 and links.locator("a").count()==6 and links.is_visible()==(width>720) and "© 2026 YE KUN" in footer.inner_text() and not writes)
             c.close()
     b.close()
 server.shutdown()

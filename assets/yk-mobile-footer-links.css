@@ -1,0 +1,10 @@
+/* Keep public guide links in HTML and desktop view; mobile uses the app navigation. */
+@media(max-width:720px){
+ body footer nav.seo-links-v781{
+   display:none!important;
+ }
+ /* A compact copyright-only footer; preserve the existing dock clearance. */
+ body > .wrap > footer:has(> nav.seo-links-v781){
+   padding-top:12px!important;padding-bottom:0!important;margin-bottom:0!important;
+ }
+}
