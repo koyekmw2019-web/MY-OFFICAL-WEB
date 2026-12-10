@@ -1,0 +1,572 @@
+﻿index,jp,reading,level,old_catalog_mm,old_runtime_mm,new_mm,action,translation_review_status
+3588,佚,いつ,N2,ပျောက်ဆုံးခြင်း၊ အေးချမ်းခြင်း (ရှားပါးသော ခန်းဂျီး),ပျောက်ဆုံးခြင်း၊ အေးချမ်းခြင်း (ရှားပါးသော ခန်းဂျီး),ပျောက်ဆုံးခြင်း၊ လွတ်မြောက်ပုန်းရှောင်ခြင်း၊ အပန်းဖြေအနားယူခြင်း (ရှားပါး ခန်းဂျီး),meaning_corrected,editorial_draft_v783_not_expert_verified
+3746,反る,かえる,N2,ကွေးရန်,ကွေးရန်,အတွင်းအပြင် ပြောင်းပြန်လန်သွားသည်၊ ဇောက်ထိုးမှောက်သွားသည် (かえる),meaning_corrected,editorial_draft_v783_not_expert_verified
+4529,せめて,せめて,N2,အနည်းဆုံးတော့,အနည်းဆုံးတော့,အနည်းဆုံးတော့၊ ဒီလောက်လေးပဲဖြစ်ဖြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+4569,卒直,そっちょく,N2,ရိုးသားဖြောင့်မတ်မှု,ရိုးသားဖြောင့်မတ်မှု,ပွင့်ပွင့်လင်းလင်း၊ မကွယ်ဝှက်ဘဲ ဖြောင့်ဖြောင့်တန်းတန်း (率直 ၏ ရှားပါးစာလုံးပုံစံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+4741,努める,つとめる,N2,ကြိုးစား,ကြိုးစား,ကြိုးပမ်းအားထုတ်သည်၊ အစွမ်းကုန်ကြိုးစားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+4807,統計,とうけい,N2,စာရင်းအင်းများ,စာရင်းအင်းများ,အချက်အလက်များကို စုစည်းတွက်ချက်ထားသော စာရင်းအင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4880,傾らか,なだらか,N2,စောင်းခြင်း,စောင်းခြင်း,မတ်စောက်ဘဲ ဖြည်းဖြည်း လျှောစောင်းနေသော၊ ချောမွေ့ညင်သာသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+4886,何分,なにぶん,N2,ဘယ်နှစ်မိနစ်လဲ,ဘယ်နှစ်မိနစ်လဲ,ဘယ်လိုပဲဖြစ်ဖြစ်၊ အကြောင်းအရင်းကတော့ (မတတ်သာသော အခြေအနေကို ရှင်းပြရာတွင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5006,早まる,はやまる,N2,အရှိန်မြှင့်,အရှိန်မြှင့်,သတ်မှတ်ချိန်ထက် စောလာသည်၊ အလျင်စလို ဆုံးဖြတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5007,流行り,はやり,N2,ဖက်ရှင်,ဖက်ရှင်,ခေတ်စားမှု၊ လူကြိုက်များနေသောအရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5008,流行る,はやる,N2,လူကြိုက်များသော,လူကြိုက်များသော,ခေတ်စားလာသည်၊ လူကြိုက်များသည်၊ ရောဂါပျံ့နှံ့သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5009,払い込む,はらいこむ,N2,ပေးချေရန်,ပေးချေရန်,သတ်မှတ်ငွေကို ပေးသွင်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5010,払い戻す,はらいもどす,N2,ပြန်အမ်းငွေ,ပြန်အမ်းငွေ,ငွေပြန်အမ်းပေးသည်၊ ပြန်ပေးချေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5011,腹を立てる,はらをたてる,N2,ဒေါသထွက်ဖို့,ဒေါသထွက်ဖို့,ဒေါသထွက်သည်၊ စိတ်ဆိုးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5012,針金,はりがね,N2,ဝါယာကြိုး,ဝါယာကြိုး,သတ္တုဝါယာကြိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5013,張り切る,はりきる,N2,စိတ်အားထက်သန်ပါ,စိတ်အားထက်သန်ပါ,စိတ်အားထက်သန်တက်ကြွသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5014,反映,はんえい,N2,ရောင်ပြန်ဟပ်မှု,ရောင်ပြန်ဟပ်မှု,ရောင်ပြန်ဟပ်မှု၊ တစ်စုံတစ်ရာ၏ သက်ရောက်မှု ထင်ဟပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5015,半額,はんがく,N2,တစ်ဝက်,တစ်ဝက်,ဈေးနှုန်းတစ်ဝက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5016,半径,はんけい,N2,အချင်းဝက်,အချင်းဝက်,အချင်းဝက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5017,半減,はんげん,N2,ထက်ဝက်လျှော့ချခြင်း,ထက်ဝက်လျှော့ချခြင်း,ထက်ဝက်လျော့နည်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5018,判子,はんこ,N2,တံဆိပ်,တံဆိပ်,ကိုယ်ပိုင်တံဆိပ်တုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5019,判事,はんじ,N2,တရားသူကြီး,တရားသူကြီး,တရားသူကြီး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5020,半数,はんすう,N2,တစ်ဝက်,တစ်ဝက်,အရေအတွက်၏ ထက်ဝက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5021,反省,はんせい,N2,ကိုယ့်ကိုယ်ကိုယ် ဆန်းစစ်ခြင်း,ကိုယ့်ကိုယ်ကိုယ် ဆန်းစစ်ခြင်း,မိမိလုပ်ရပ်များကို ပြန်လည်သုံးသပ်ဆင်ခြင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5022,半島,はんとう,N2,ကျွန်းဆွယ်,ကျွန်းဆွယ်,ကျွန်းဆွယ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5023,半日,はんにち,N2,နေ့တစ်ဝက်,နေ့တစ်ဝက်,နေ့တစ်ဝက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5024,販売者,はんばいしゃ,N2,ရောင်းသူ,ရောင်းသူ,ရောင်းချသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5025,反論,はんろん,N2,ဆန့်ကျင်ဘက်ငြင်းခုံချက်,ဆန့်ကျင်ဘက်ငြင်းခုံချက်,ကန့်ကွက်ချေပပြောဆိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5026,倍増,ばいぞう,N2,နှစ်ဆတိုးခြင်း,နှစ်ဆတိုးခြင်း,နှစ်ဆတိုးလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5027,売店,ばいてん,N2,ရပ်,ရပ်,ပစ္စည်းအရောင်းဆိုင်ငယ်၊ ဈေးဆိုင်ငယ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5028,売買,ばいばい,N2,ဝယ်ယူရောင်းချခြင်း,ဝယ်ယူရောင်းချခြင်း,ဝယ်ယူရောင်းချခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5029,ばからしい,ばからしい,N2,ရယ်စရာကောင်းတယ်,ရယ်စရာကောင်းတယ်,အဓိပ္ပာယ်မရှိသော၊ မိုက်မဲလှသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5030,ばっさり,ばっさり,N2,လုံးဝဖြတ်လိုက်ပါ,လုံးဝဖြတ်လိုက်ပါ,တစ်ချက်တည်းဖြတ်၍၊ ပြတ်ပြတ်သားသား ဖြတ်တောက်၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+5031,ばね,ばね,N2,နွေဦး,နွေဦး,စပရိန်၊ ပျော့ပြောင်းပြီး ပြန်ကန်နိုင်သော စက်ပစ္စည်းအစိတ်အပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5032,万歳,ばんざい,N2,ဟေး!,ဟေး!,အောင်ပွဲခံ အားပေးအော်ဟစ်သည့်စကား (ဘန်ဇိုင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5033,番地,ばんち,N2,လမ်းလိပ်စာ,လမ်းလိပ်စာ,လိပ်စာတွင် အသုံးပြုသော မြေကွက်အမှတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5034,日当たり,ひあたり,N2,နေရောင်ခြည်,နေရောင်ခြည်,နေရောင်ရရှိမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5035,比較的,ひかくてき,N2,နှိုင်းယှဉ်လျှင်,နှိုင်းယှဉ်လျှင်,အတော်အသင့်၊ အခြားအရာနှင့် နှိုင်းယှဉ်လျှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5036,日陰,ひかげ,N2,အရိပ်,အရိပ်,နေရောင်မထိသော အရိပ်နေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5037,日帰り,ひがえり,N2,တစ်ရက်တာခရီးစဉ်,တစ်ရက်တာခရီးစဉ်,နေ့ချင်းပြန်ခရီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5038,引受る,ひきうける,N2,လုပ်ဆောင်,လုပ်ဆောင်,တာဝန်ယူလက်ခံဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5039,引返す,ひきかえす,N2,နောက်ပြန်လှည့်ပါ,နောက်ပြန်လှည့်ပါ,လာခဲ့သည့်လမ်းအတိုင်း ပြန်လှည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5040,引き込む,ひきこむ,N2,ဆွဲသွင်း,ဆွဲသွင်း,အတွင်းသို့ ဆွဲသွင်းသည်၊ ဆွဲဆောင်ပါဝင်စေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5041,引算,ひきざん,N2,နုတ်ခြင်း,နုတ်ခြင်း,အနုတ်တွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5042,引出す,ひきだす,N2,အံဆွဲ,အံဆွဲ,ဆွဲထုတ်သည်၊ ငွေထုတ်ယူသည်၊ စွမ်းရည်ထုတ်ဖော်စေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5043,引き続き,ひきつづき,N2,ဆက်လက်လုပ်ဆောင်ခြင်း,ဆက်လက်လုပ်ဆောင်ခြင်း,ဆက်လက်၍၊ အဆက်မပြတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5044,引き止める,ひきとめる,N2,သူတို့ကို ရပ်တန့်ဖို့ ကြိုးစားပါ,သူတို့ကို ရပ်တန့်ဖို့ ကြိုးစားပါ,ထွက်ခွာမည့်သူကို တားဆီးထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5045,卑怯,ひきょう,N2,ကြောက်တတ်သူ,ကြောက်တတ်သူ,သူရဲဘောကြောင်သော၊ မတရားကောက်ကျစ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5046,引分け,ひきわけ,N2,ရေးဆွဲပါ,ရေးဆွဲပါ,သရေကျခြင်း (ပြိုင်ပွဲ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5047,引き渡す,ひきわたす,N2,လက်လွှဲသည်,လက်လွှဲသည်,လွှဲပြောင်းပေးအပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5048,惹く,ひく,N2,ဆွဲဆောင်ပါ,ဆွဲဆောင်ပါ,စိတ်ဝင်စားမှုကို ဆွဲဆောင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5049,髭,ひげ,N2,မုတ်ဆိတ်,မုတ်ဆိတ်,နှုတ်ခမ်းမွေး၊ မုတ်ဆိတ်မွေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5050,非公式,ひこうしき,N2,တရားဝင်မဟုတ်သော,တရားဝင်မဟုတ်သော,တရားဝင်မဟုတ်သော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5051,陽射,ひざし,N2,နေရောင်ခြည်များ,နေရောင်ခြည်များ,နေရောင်ခြည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5052,肘,ひじ,N2,တံတောင်ဆစ်,တံတောင်ဆစ်,တံတောင်ဆစ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5054,引っ掛かる,ひっかかる,N2,ဖမ်းခံရသည်,ဖမ်းခံရသည်,ချိတ်မိသည်၊ ညပ်မိသည်၊ လှည့်ဖြားခံရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5055,筆記,ひっき,N2,ရေးသားခြင်း,ရေးသားခြင်း,စာရေးမှတ်တမ်းတင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5056,引っ繰り返す,ひっくりかえす,N2,လှည့်ပါ,လှည့်ပါ,ဇောက်ထိုးလှန်သည်၊ မှောက်လှန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5057,引っ繰り返る,ひっくりかえる,N2,ဇောက်ထိုးလှန်ရန်,ဇောက်ထိုးလှန်ရန်,ဇောက်ထိုးလန်သွားသည်၊ မှောက်သွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5058,引越し,ひっこし,N2,ရွေ့လျားနေသော,ရွေ့လျားနေသော,အိမ်ပြောင်းရွှေ့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5059,引っ込む,ひっこむ,N2,ဆုတ်ခွာ,ဆုတ်ခွာ,အတွင်းသို့ ဝင်သွားသည်၊ နောက်ဆုတ်သည်၊ ချိုင့်ဝင်သွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5060,筆者,ひっしゃ,N2,စာရေးသူ,စာရေးသူ,စာရေးသူ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5061,必着,ひっちゃく,N2,ဒီရက်အမီရောက်ရပါမယ်,ဒီရက်အမီရောက်ရပါမယ်,သတ်မှတ်သည့်ရက်အမီ မဖြစ်မနေ ရောက်ရှိရမည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5062,必需品,ひつじゅひん,N2,လိုအပ်ချက်များ,လိုအပ်ချက်များ,မရှိမဖြစ် လိုအပ်သောပစ္စည်းများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5063,人差指,ひとさしゆび,N2,လက်ညှိုး,လက်ညှိုး,လက်ညှိုး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5064,一通り,ひととおり,N2,ယေဘုယျအားဖြင့်,ယေဘုယျအားဖြင့်,အစမှအဆုံး အကြမ်းဖျင်း၊ တစ်လှည့်စာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5066,ひとまず,ひとまず,N2,အခုအတွက်တော့,အခုအတွက်တော့,လောလောဆယ်၊ ယာယီအနေဖြင့် အရင်ဆုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5067,瞳,ひとみ,N2,ကျောင်းသား,ကျောင်းသား,မျက်လုံးသူငယ်အိမ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5068,一休み,ひとやすみ,N2,အနားယူပါ,အနားယူပါ,ခဏတာ အနားယူခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5069,独り言,ひとりごと,N2,ကိုယ့်ကိုယ်ကိုယ် စကားပြောနေတာ,ကိုယ့်ကိုယ်ကိုယ် စကားပြောနေတာ,တစ်ယောက်တည်း ပြောသောစကား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5070,ひとりでに,ひとりでに,N2,သူ့ဘာသာသူ,သူ့ဘာသာသူ,အလိုအလျောက်၊ သူ့အလိုလို,meaning_corrected,editorial_draft_v783_not_expert_verified
+5071,皮肉,ひにく,N2,သရော်စာ,သရော်စာ,ရွဲ့စောင်းသရော်ပြောဆိုမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5072,日日,ひにち,N2,နေ့ခင်းနေ့,နေ့ခင်းနေ့,သတ်မှတ်နေ့ရက်၊ ရက်အရေအတွက် (ひにち),meaning_corrected,editorial_draft_v783_not_expert_verified
+5073,捻る,ひねる,N2,လိမ်,လိမ်,လှည့်သည်၊ လိမ်သည်၊ ဦးနှောက်စား၍ စဉ်းစားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5074,日の入り,ひのいり,N2,နေဝင်ချိန်,နေဝင်ချိန်,နေဝင်ချိန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5075,日の出,ひので,N2,နေထွက်ချိန်,နေထွက်ချိန်,နေထွက်ချိန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5076,響き,ひびき,N2,အသံ,အသံ,ပဲ့တင်ထပ်သံ၊ ကြားရသောအသံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5077,響く,ひびく,N2,ပဲ့တင်သံ,ပဲ့တင်သံ,ပဲ့တင်ထပ်သည်၊ သက်ရောက်မှုရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5078,皮膚,ひふ,N2,အရေပြား,အရေပြား,အရေပြား,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5079,非凡,ひぼん,N2,ထူးကဲသော,ထူးကဲသော,သာမန်ထက် ထူးကဲသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5080,ひゃっかじてん,ひゃっかじてん,N2,နှစ် ၁၀၀ အဘိဓာန်,နှစ် ၁၀၀ အဘိဓာန်,စွယ်စုံကျမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5082,表紙,ひょうし,N2,ဖုံးအုပ်,ဖုံးအုပ်,စာအုပ်၏ မျက်နှာဖုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5084,標準,ひょうじゅん,N2,စံ,စံ,စံနှုန်း၊ သတ်မှတ်စံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5085,標本,ひょうほん,N2,နမူနာ,နမူနာ,လေ့လာရန် သိမ်းဆည်းပြသထားသော နမူနာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5086,評論,ひょうろん,N2,ဝေဖန်မှု,ဝေဖန်မှု,သုံးသပ်ဝေဖန်ချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5087,平仮名,ひらがな,N2,ဟီရာဂန,ဟီရာဂန,ဟိရဂန (ဂျပန်စာ ရေးသားသည့် အက္ခရာအမျိုးအစား),meaning_corrected,editorial_draft_v783_not_expert_verified
+5088,昼寝,ひるね,N2,နေ့ခင်းတရေးအိပ်ခြင်း,နေ့ခင်းတရေးအိပ်ခြင်း,နေ့ခင်းတစ်ရေးအိပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5089,広げる,ひろげる,N2,ဖြန့်သည်၊ ချဲ့ထွင်သည်,ဖြန့်သည်၊ ချဲ့ထွင်သည်,ဖြန့်သည်၊ ချဲ့ထွင်သည်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5090,広さ,ひろさ,N2,အရွယ်အစား,အရွယ်အစား,အကျယ်အဝန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5091,広場,ひろば,N2,လူစုဝေးနိုင်သော ကွင်းပြင်၊ ရင်ပြင်,လူစုဝေးနိုင်သော ကွင်းပြင်၊ ရင်ပြင်,လူစုဝေးနိုင်သော ကွင်းပြင်၊ ရင်ပြင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5092,広々,ひろびろ,N2,ကျယ်ဝန်းသော,ကျယ်ဝန်းသော,ကျယ်ကျယ်ဝန်းဝန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5095,美容,びよう,N2,အလှအပ,အလှအပ,အလှအပထိန်းသိမ်းပြုပြင်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5098,便箋,びんせん,N2,စာစက္ကူ,စာစက္ကူ,ပေးစာရေးသည့် စာရွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5099,瓶詰,びんづめ,N2,ပုလင်းထဲထည့်ထားသော,ပုလင်းထဲထည့်ထားသော,ပုလင်း သို့မဟုတ် ဖန်ဘူးထဲသို့ ထည့်သိမ်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5100,ぴかぴか,ぴかぴか,N2,တောက်ပနေသော,တောက်ပနေသော,ပြောင်လက်တောက်ပနေသော၊ အသစ်စက်စက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5101,ぴたり,ぴたり,N2,ပြီးပြည့်စုံစွာ,ပြီးပြည့်စုံစွာ,ကွက်တိ၊ တိတိကျကျ၊ ရုတ်တရက် ရပ်တန့်၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+5102,不安定,ふあんてい,N2,မတည်ငြိမ်သော,မတည်ငြိမ်သော,မတည်ငြိမ်သော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5103,風,ふう,N2,လေတိုက်,လေတိုက်,ပုံစံ၊ ဟန်ပန်၊ စတိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5104,風船,ふうせん,N2,ပူဖောင်း,ပူဖောင်း,လေထိုးထားသော ပူဖောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5105,不運,ふうん,N2,ကံဆိုးတယ်,ကံဆိုးတယ်,ကံမကောင်းခြင်း၊ ကံဆိုးသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5106,殖える,ふえる,N2,များပြားစေ,များပြားစေ,တိုးပွားများပြားလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5107,不快,ふかい,N2,မနှစ်မြို့ဖွယ်,မနှစ်မြို့ဖွယ်,မနှစ်မြို့ဖွယ်၊ မသက်မသာဖြစ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5108,深まる,ふかまる,N2,နက်ရှိုင်းစေခြင်း,နက်ရှိုင်းစေခြင်း,ပိုမိုနက်ရှိုင်းလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5109,不完全,ふかんぜん,N2,မပြည့်စုံသော,မပြည့်စုံသော,မပြည့်စုံသော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5110,不機嫌,ふきげん,N2,စိတ်သုန်မှုန်သော,စိတ်သုန်မှုန်သော,စိတ်မကြည်လင်သော၊ စိတ်ဆိုးမာန်ဆိုးဖြစ်နေသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5112,普及,ふきゅう,N2,လူကြိုက်များလာစေခြင်း,လူကြိုက်များလာစေခြင်း,ကျယ်ပြန့်စွာ ပျံ့နှံ့အသုံးပြုလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5113,付近,ふきん,N2,အနီးအနားရှိ,အနီးအနားရှိ,အနီးအနားပတ်ဝန်းကျင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5114,副,ふく,N2,ဒုတိယ,ဒုတိယ,ဒုတိယ၊ လက်ထောက်၊ တွဲဖက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5116,副詞,ふくし,N2,ကြိယာဝိသေသန,ကြိယာဝိသေသန,ကြိယာဝိသေသန,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5117,複写,ふくしゃ,N2,မိတ္တူ,မိတ္တူ,မိတ္တူကူးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5119,含める,ふくめる,N2,ပါဝင်သည်,ပါဝင်သည်,ထည့်သွင်းပါဝင်စေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5120,膨らます,ふくらます,N2,ဖောင်းပွစေသည်,ဖောင်းပွစေသည်,ဖောင်းပွစေသည်၊ ချဲ့ထွင်စေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5121,膨らむ,ふくらむ,N2,ရောင်ရမ်းခြင်း,ရောင်ရမ်းခြင်း,ဖောင်းပွလာသည်၊ ပိုမိုကြီးမားလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5122,不潔,ふけつ,N2,မသန့်ရှင်းသော,မသန့်ရှင်းသော,မသန့်ရှင်းသော၊ ညစ်ပတ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5123,更ける,ふける,N2,ညဉ့်က ပိုနက်လာတယ်,ညဉ့်က ပိုနက်လာတယ်,ညဉ့်နက်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5124,符号,ふごう,N2,လက္ခဏာ,လက္ခဏာ,သင်္ကေတ၊ အမှတ်အသား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5125,夫妻,ふさい,N2,ခင်ပွန်းနှင့်ဇနီး,ခင်ပွန်းနှင့်ဇနီး,ဇနီးမောင်နှံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5126,不採用,ふさいよう,N2,ငြင်းပယ်ခံရသည်,ငြင်းပယ်ခံရသည်,အလုပ်ခန့်ရန် သို့မဟုတ် ရွေးချယ်လက်ခံရန် ငြင်းပယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5127,塞がる,ふさがる,N2,ပိတ်ဆို့ထားသည်,ပိတ်ဆို့ထားသည်,ပိတ်ဆို့နေသည်၊ နေရာလွတ်မရှိတော့သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5128,塞ぐ,ふさぐ,N2,ပိတ်ဆို့,ပိတ်ဆို့,ပိတ်ဆို့သည်၊ အပေါက်ကို ပိတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5129,ふざける,ふざける,N2,မိုက်မဲဖို့,မိုက်မဲဖို့,နောက်ပြောင်သည်၊ အရယ်အမောလုပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5130,不十分,ふじゅうぶん,N2,မလုံလောက်သော,မလုံလောက်သော,မလုံလောက်သော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5131,襖,ふすま,N2,ဖူဆုမာ (လျှောတံခါးများ),ဖူဆုမာ (လျှောတံခါးများ),ဂျပန်ရိုးရာအခန်းတွင် အသုံးပြုသည့် လျှောတံခါး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5132,附属,ふぞく,N2,ပူးတွဲထားသော,ပူးတွဲထားသော,တွဲဖက်ပါဝင်ခြင်း၊ လက်အောက်ခံဖြစ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5133,蓋,ふた,N2,အဖုံး,အဖုံး,အဖုံး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5134,不通,ふつう,N2,ပျက်နေသည်,ပျက်နေသည်,သွားလာရေး သို့မဟုတ် ဆက်သွယ်ရေး ပြတ်တောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5135,不動産屋,ふどうさんや,N2,အိမ်ခြံမြေအကျိုးဆောင်,အိမ်ခြံမြေအကျိုးဆောင်,အိမ်ခြံမြေအကျိုးဆောင်၊ အိမ်ခြံမြေအရောင်းအဝယ်ဆိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5136,船便,ふなびん,N2,ပင်လယ်ရေကြောင်းကုန်စည်ပို့ဆောင်ရေး,ပင်လယ်ရေကြောင်းကုန်စည်ပို့ဆောင်ရေး,သင်္ဘောဖြင့် စာနှင့်ပစ္စည်း ပို့ဆောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5137,不妊,ふにん,N2,မျိုးမပွားနိုင်ခြင်း,မျိုးမပွားနိုင်ခြင်း,ကိုယ်ဝန်ရရန် ခက်ခဲခြင်း၊ မျိုးမအောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5139,吹雪,ふぶき,N2,နှင်းမုန်တိုင်း,နှင်းမုန်တိုင်း,နှင်းမုန်တိုင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5140,父母,ふぼ,N2,မိဘ,မိဘ,မိဘနှစ်ပါး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5142,不明瞭,ふめいりょう,N2,မရှင်းလင်းသော,မရှင်းလင်းသော,မရှင်းလင်းသော၊ မပီပြင်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5143,ふもと,ふもと,N2,တောင်ခြေ,တောင်ခြေ,တောင်ခြေ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5144,麓,ふもと,N2,တောင်ခြေရင်း,တောင်ခြေရင်း,တောင်ခြေရင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5145,増やす,ふやす,N2,တိုးမြှင့်လာသည်,တိုးမြှင့်လာသည်,အရေအတွက် တိုးစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5146,殖やす,ふやす,N2,တိုးမြှင့်လာသည်,တိုးမြှင့်လာသည်,မျိုးပွားတိုးပွားစေသည်၊ စည်းစိမ်တိုးပွားစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5147,不愉快,ふゆかい,N2,မနှစ်မြို့ဖွယ်ကောင်းသော,မနှစ်မြို့ဖွယ်ကောင်းသော,စိတ်မချမ်းသာဖွယ်၊ မနှစ်မြို့ဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5148,ふらふら,ふらふら,N2,ယိုင်ထိုးနေသည်,ယိုင်ထိုးနေသည်,ယိုင်တိယိုင်တိုင်၊ မူးဝေ၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+5149,振り仮名,ふりがな,N2,ခန်းဂျီး၏ အသံထွက်ကို ဖော်ပြသည့် ဖူရိဂါနာ,ခန်းဂျီး၏ အသံထွက်ကို ဖော်ပြသည့် ဖူရိဂါနာ,ခန်းဂျီး၏ ဖတ်ပုံကို ဖော်ပြသည့် ဖူရိဂါနာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5150,振り込み,ふりこみ,N2,ဘဏ်ငွေလွှဲခြင်း,ဘဏ်ငွေလွှဲခြင်း,ဘဏ်ငွေလွှဲခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5151,振り向く,ふりむく,N2,ပြန်လှည့်သည်,ပြန်လှည့်သည်,နောက်သို့ ပြန်လှည့်ကြည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5152,不良品,ふりょうひん,N2,ချို့ယွင်းနေသော ထုတ်ကုန်,ချို့ယွင်းနေသော ထုတ်ကုန်,အရည်အသွေးချို့ယွင်းနေသော ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5153,振舞う,ふるまう,N2,ပြုမူပါ,ပြုမူပါ,ပြုမူကျင့်ကြံသည်၊ ဧည့်ခံကျွေးမွေးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5154,触れ合い,ふれあい,N2,အပြန်အလှန် ဆက်သွယ်မှု,အပြန်အလှန် ဆက်သွယ်မှု,အပြန်အလှန် ထိတွေ့ဆက်ဆံမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5155,触れ合う,ふれあう,N2,ထိတွေ့,ထိတွေ့,အချင်းချင်း ထိတွေ့သည်၊ ရင်းနှီးစွာ ဆက်ဆံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5156,風呂敷,ふろしき,N2,ဖူရိုရှီကီ (ထုပ်ပိုးအဝတ်),ဖူရိုရှီကီ (ထုပ်ပိုးအဝတ်),ပစ္စည်းထုပ်ပိုးသည့် ဂျပန်ရိုးရာ အဝတ်စ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5157,ふわふわ,ふわふわ,N2,ဖောင်းကြွနေသော,ဖောင်းကြွနေသော,နူးညံ့ပေါ့ပါးသော၊ ပေါ့ပေါ့ပါးပါး လွင့်မျောသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5158,噴火,ふんか,N2,ပေါက်ကွဲမှု,ပေါက်ကွဲမှု,မီးတောင်ပေါက်ကွဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5159,噴水,ふんすい,N2,စမ်းရေတွင်း,စမ်းရေတွင်း,ရေပန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5160,部員,ぶいん,N2,ကလပ်အသင်းဝင်များ,ကလပ်အသင်းဝင်များ,အသင်းဝင်၊ ဌာနအဖွဲ့ဝင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5161,無沙汰,ぶさた,N2,မတွေ့တာကြာပြီ,မတွေ့တာကြာပြီ,အချိန်ကြာမြင့်စွာ မဆက်သွယ်ဖြစ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5162,武士,ぶし,N2,ဆာမူရိုင်း,ဆာမူရိုင်း,ဂျပန်ရှေးခေတ် စစ်သူရဲ (ဆာမူရိုင်း),meaning_corrected,editorial_draft_v783_not_expert_verified
+5163,部首,ぶしゅ,N2,အစွန်းရောက်သော,အစွန်းရောက်သော,ခန်းဂျီးစာလုံး၏ အမျိုးအစားခွဲရာ အဓိကအစိတ်အပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5164,物騒,ぶっそう,N2,အန္တရာယ်ရှိသော,အန္တရာယ်ရှိသော,အန္တရာယ်များ၍ စိတ်မချရသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5165,ぶつかる,ぶつかる,N2,တိုက်မိ,တိုက်မိ,တိုက်မိသည်၊ ထိပ်တိုက်ရင်ဆိုင်ရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5166,ぶつける,ぶつける,N2,ရိုက်ခတ်,ရိုက်ခတ်,တစ်စုံတစ်ရာနှင့် ထိခိုက်တိုက်မိစေသည်၊ ပစ်တိုက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5167,ぶつぶつ,ぶつぶつ,N2,တိုးတိုးလေးပြောခြင်း,တိုးတိုးလေးပြောခြင်း,မကျေမနပ် တိုးတိုးရေရွတ်၍၊ အဖုအပြောက်များ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5169,ぶらさげる,ぶらさげる,N2,ချိတ်ဆွဲရန်,ချိတ်ဆွဲရန်,တွဲလောင်းဆွဲထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5171,分割,ぶんかつ,N2,ပိုင်းခြားခြင်း,ပိုင်းခြားခြင်း,အပိုင်းများ ခွဲခြားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5172,文系,ぶんけい,N2,လူသားပညာ,လူသားပညာ,လူမှုရေးနှင့် လူသားပညာရပ်ဘက် (ဝိဇ္ဇာဘာသာရပ်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5173,文献,ぶんけん,N2,စာပေ,စာပေ,ကိုးကားလေ့လာနိုင်သော စာတမ်း၊ စာပေမှတ်တမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5174,文芸,ぶんげい,N2,စာပေ,စာပေ,စာပေအနုပညာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5175,分数,ぶんすう,N2,အပိုင်းအစ,အပိုင်းအစ,အပိုင်းကိန်း (သင်္ချာ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5176,文体,ぶんたい,N2,ရေးသားမှုပုံစံ,ရေးသားမှုပုံစံ,စာရေးဟန်၊ ရေးသားမှုပုံစံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5177,分布,ぶんぷ,N2,ဖြန့်ဖြူးမှု,ဖြန့်ဖြူးမှု,နေရာအနှံ့ ပျံ့နှံ့တည်ရှိမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5178,分別,ぶんべつ,N2,စီခြင်း,စီခြင်း,အမျိုးအစားအလိုက် ခွဲခြားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5179,文房具,ぶんぼうぐ,N2,စာရေးကိရိယာ,စာရေးကိရိယာ,စာရေးကိရိယာများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5180,文脈,ぶんみゃく,N2,အခြေအနေ,အခြေအနေ,ရှေ့နောက်စာသား ဆက်စပ်အဓိပ္ပာယ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5182,分量,ぶんりょう,N2,ပမာဏ,ပမာဏ,ပမာဏ၊ အတိုင်းအဆ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5183,分類,ぶんるい,N2,အမျိုးအစားခွဲခြားခြင်း,အမျိုးအစားခွဲခြားခြင်း,အမျိုးအစားခွဲခြားခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5184,閉会,へいかい,N2,ပိတ်ပွဲ,ပိတ်ပွဲ,အစည်းအဝေး၊ အခမ်းအနား ပိတ်သိမ်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5185,平気,へいき,N2,ကောင်းပါတယ်,ကောင်းပါတယ်,စိတ်မပူသော၊ ဘာမှမဖြစ်သလို တည်ငြိမ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5186,並行,へいこう,N2,ပြိုင်တူ,ပြိုင်တူ,ယှဉ်တွဲပြိုင်တူ ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5187,弊社,へいしゃ,N2,ကျွန်ုပ်တို့ကုမ္ပဏီ,ကျွန်ုပ်တို့ကုမ္ပဏီ,ကျွန်ုပ်တို့ကုမ္ပဏီ (ယဉ်ကျေးစွာ နှိမ့်ချရည်ညွှန်းပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5188,平日,へいじつ,N2,ရက်သတ္တပတ်များ,ရက်သတ္တပတ်များ,ပိတ်ရက်မဟုတ်သော ပုံမှန်အလုပ်ရက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5189,兵隊,へいたい,N2,စစ်သား,စစ်သား,စစ်သား,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5191,平凡,へいぼん,N2,သာမန်,သာမန်,သာမန်ရိုးရိုး၊ ထူးခြားမှုမရှိသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5192,平野,へいや,N2,ဟီရာနို,ဟီရာနို,မြေပြန့်လွင်ပြင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5193,凹む,へこむ,N2,စိတ်ဓာတ်ကျနေသော,စိတ်ဓာတ်ကျနေသော,ချိုင့်ဝင်သွားသည်၊ စိတ်ဓာတ်ကျသွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5194,へそ,へそ,N2,ချက်,ချက်,ချက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5195,隔てる,へだてる,N2,သီးခြား,သီးခြား,အကွာအဝေး သို့မဟုတ် အတားအဆီးဖြင့် ခြားထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5196,へる,へる,N2,ငရဲ,ငရဲ,လျော့နည်းလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5197,変換,へんかん,N2,ပြောင်းလဲခြင်း,ပြောင်းလဲခြင်း,ပုံစံ သို့မဟုတ် စနစ် ပြောင်းလဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5198,返金,へんきん,N2,ပြန်အမ်းငွေ,ပြန်အမ်းငွေ,ငွေပြန်အမ်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5199,変形,へんけい,N2,ပုံပျက်ခြင်း,ပုံပျက်ခြင်း,ပုံသဏ္ဌာန်ပြောင်းလဲခြင်း၊ ပုံပျက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5200,編集,へんしゅう,N2,တည်းဖြတ်ခြင်း,တည်းဖြတ်ခြင်း,စာ၊ ရုပ်သံ စသည်ကို တည်းဖြတ်စီစဉ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5201,偏食,へんしょく,N2,စားရွေးတတ်သူ,စားရွေးတတ်သူ,အစားအစာရွေးချယ်လွန်း၍ အာဟာရမမျှတစွာ စားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5202,返信,へんしん,N2,ပြန်ကြားချက်,ပြန်ကြားချက်,ပြန်စာ၊ စာပြန်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5203,返送,へんそう,N2,ပြန်သွားပါ,ပြန်သွားပါ,ပြန်လည်ပေးပို့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5204,返品,へんぴん,N2,ပြန်အမ်းငွေများ,ပြန်အမ်းငွေများ,ဝယ်ယူထားသောပစ္စည်း ပြန်အပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5206,別々,べつべつ,N2,သီးခြားစီ,သီးခြားစီ,သီးခြားစီ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5207,便所,べんじょ,N2,အိမ်သာ,အိမ်သာ,အိမ်သာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5208,ぺん,ぺん,N2,ဘောပင်,ဘောပင်,ဘောပင်၊ စာရေးကလောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5209,方角,ほうがく,N2,ဦးတည်ချက်,ဦးတည်ချက်,အရပ်မျက်နှာ၊ ဦးတည်ရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5210,箒,ほうき,N2,တံမြက်စည်း,တံမြက်စည်း,တံမြက်စည်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5211,方言,ほうげん,N2,ဒေသိယစကား,ဒေသိယစကား,ဒေသိယစကား၊ ဒေသအလိုက် ပြောဆိုပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5212,方針,ほうしん,N2,မူဝါဒ,မူဝါဒ,မူဝါဒ၊ ဆောင်ရွက်မည့် လမ်းညွှန်ချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5214,法則,ほうそく,N2,ဥပဒေ,ဥပဒေ,သဘာဝ သို့မဟုတ် သင်္ချာဆိုင်ရာ နိယာမ၊ စည်းမျဉ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5215,包帯,ほうたい,N2,ပတ်တီး,ပတ်တီး,ဒဏ်ရာပတ်သည့် ပတ်တီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5216,庖丁,ほうちょう,N2,မီးဖိုချောင်သုံးဓား,မီးဖိုချောင်သုံးဓား,မီးဖိုချောင်သုံးဓား,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5217,方程式,ほうていしき,N2,ညီမျှခြင်း,ညီမျှခြင်း,ညီမျှခြင်း (သင်္ချာ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5218,方面,ほうめん,N2,ဦးတည်ချက်,ဦးတည်ချက်,ဦးတည်ရာ၊ နယ်ပယ်၊ ဒေသဘက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5219,放る,ほうる,N2,ပစ်,ပစ်,ပစ်ချသည်၊ လျစ်လျူရှုထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5220,朗らか,ほがらか,N2,ပျော်ရွှင်သော,ပျော်ရွှင်သော,ရွှင်လန်းပွင့်လင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5221,保健,ほけん,N2,ကျန်းမာရေး,ကျန်းမာရေး,ကျန်းမာရေး စောင့်ရှောက်ထိန်းသိမ်းမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5222,綻ぶ,ほころぶ,N2,ပြေလည်စေခြင်း,ပြေလည်စေခြင်း,ချုပ်ရိုးပြေထွက်သည်၊ ပန်းဖူးပွင့်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5223,干す,ほす,N2,ခြောက်သွေ့သော,ခြောက်သွေ့သော,နေလှန်းသည်၊ ခြောက်အောင် လှန်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5224,北極,ほっきょく,N2,အာတိတ်,အာတိတ်,မြောက်ဝင်ရိုးစွန်း၊ အာတိတ်ဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5225,ほどく,ほどく,N2,ဖြည်ပါ,ဖြည်ပါ,ချည်ထားသောအရာကို ဖြည်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5226,堀,ほり,N2,ကျုံး,ကျုံး,ကျုံး၊ တူးဖော်ထားသော မြောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5227,彫る,ほる,N2,ထွင်းထု,ထွင်းထု,ပန်းပုထုသည်၊ ထွင်းထုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5228,掘る,ほる,N2,တူး,တူး,တူးသည်၊ တူးဖော်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5229,本部,ほんぶ,N2,ဌာနချုပ်,ဌာနချုပ်,ဌာနချုပ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5230,本来,ほんらい,N2,မူလက,မူလက,မူလအားဖြင့်၊ သဘာဝအရ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5231,望遠鏡,ぼうえんきょう,N2,တယ်လီစကုပ်,တယ်လီစကုပ်,အဝေးကြည့်မှန်ပြောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5233,坊さん,ぼうさん,N2,ရဟန်း,ရဟန်း,ဗုဒ္ဓဘာသာ ဘုန်းတော်ကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5237,坊や,ぼうや,N2,ကောင်လေး,ကောင်လေး,ကောင်လေး၊ သားငယ် (ချစ်စနိုးခေါ်ပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5240,牧畜,ぼくちく,N2,မွေးမြူရေးတိရစ္ဆာန်များ,မွေးမြူရေးတိရစ္ဆာန်များ,တိရစ္ဆာန် မွေးမြူရေးလုပ်ငန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5241,募集,ぼしゅう,N2,အလုပ်ခန့်ထားမှု,လျှောက်ထားသူများခေါ်ယူခြင်း,လျှောက်ထားသူများခေါ်ယူခြင်း,legacy_meaning_retained,editorial_draft_v783_not_expert_verified
+5242,坊っちゃん,ぼっちゃん,N2,ငယ်ရွယ်သော ဆရာ,ငယ်ရွယ်သော ဆရာ,သားငယ်၊ လူငယ်သခင်လေး (သူတစ်ပါး၏သားကို ခေါ်ပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5243,ぼろ,ぼろ,N2,အဝတ်စုတ်များ,အဝတ်စုတ်များ,အဝတ်စုတ်၊ ချို့ယွင်းချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5244,盆,ぼん,N2,အိုဘွန်,အိုဘွန်,ဗန်း၊ ဂျပန်ရိုးရာ ဘိုးဘေးများကို အောက်မေ့သည့် အိုဘွန်ပွဲတော်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5245,盆地,ぼんち,N2,ရေကန်,ရေကန်,တောင်များဝန်းရံထားသော မြေနိမ့်ဒေသ၊ ချိုင့်ဝှမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5246,まあまあ,まあまあ,N2,အလယ်အလတ်အဆင့်,အလယ်အလတ်အဆင့်,အသင့်အတင့်၊ မဆိုးပါဘူး၊ ကဲကဲ (နှစ်သိမ့်ပြောဆိုပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5247,枚数,まいすう,N2,စာရွက်အရေအတွက်,စာရွက်အရေအတွက်,ပါးလွှာပြားချပ်သော ပစ္စည်းများ၏ အရေအတွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5248,毎度,まいど,N2,အချိန်တိုင်း,အချိန်တိုင်း,အကြိမ်တိုင်း၊ အမြဲတမ်း (ဆိုင်များတွင် နှုတ်ဆက်သုံး),meaning_corrected,editorial_draft_v783_not_expert_verified
+5249,巻く,まく,N2,လိပ်,လိပ်,လိပ်သည်၊ ရစ်ပတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5250,撒く,まく,N2,မျိုးစေ့ကြဲ,မျိုးစေ့ကြဲ,ဖြန့်ကြဲသည်၊ ရေဖြန်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5251,蒔く,まく,N2,မျိုးစေ့ကြဲ,မျိုးစေ့ကြဲ,မျိုးစေ့ကြဲသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5252,枕,まくら,N2,ခေါင်းအုံး,ခေါင်းအုံး,ခေါင်းအုံး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5253,曲げる,まげる,N2,ကွေးညွှတ်,ကွေးညွှတ်,ကွေးညွှတ်သည်၊ ဖြောင့်တန်းနေသည်ကို ကွေးစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5254,まごまご,まごまご,N2,မာဂိုမာဂို,မာဂိုမာဂို,ဘာလုပ်ရမှန်းမသိဘဲ တွေဝေရှုပ်ထွေး၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+5255,摩擦,まさつ,N2,ပွတ်တိုက်မှု,ပွတ်တိုက်မှု,ပွတ်တိုက်မှု၊ ပဋိပက္ခ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5256,交ざる,まざる,N2,အပြန်အလှန် ဆက်ဆံခြင်း,အပြန်အလှန် ဆက်ဆံခြင်း,အခြားအရာများနှင့် ရောနှောပါဝင်နေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5257,混ざる,まざる,N2,ရောနှော,ရောနှော,အရာများ အချင်းချင်း ရောနှောနေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5258,交じる,まじる,N2,ရောနှော,ရောနှော,အခြားအရာများကြား ရောနှောပါဝင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5259,混じる,まじる,N2,ရောနှော,ရောနှော,ရောနှောပါဝင်နေသည်၊ အခြားအရာ ရောပါနေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5260,交ぜる,まぜる,N2,ရောနှော,ရောနှော,အခြားအရာများနှင့် ရောနှောပေါင်းထည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5261,混ぜる,まぜる,N2,ရောနှော,ရောနှော,ရောမွှေသည်၊ ရောနှောသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5262,またぐ,またぐ,N2,ကျော်သွားပါ,ကျော်သွားပါ,ခြေတစ်ဖက်စီ ခွ၍ ကျော်သည်၊ အပိုင်းအခြားတစ်ခုကို ကျော်လွန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5263,又は,または,N2,သို့မဟုတ်,သို့မဟုတ်,သို့မဟုတ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5264,待合室,まちあいしつ,N2,စောင့်ဆိုင်းခန်း,စောင့်ဆိုင်းခန်း,စောင့်ဆိုင်းခန်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5265,待ち合わせる,まちあわせる,N2,တွေ့ဆုံပါ,တွေ့ဆုံပါ,ကြိုတင်ချိန်းဆိုထားသော နေရာနှင့်အချိန်၌ တွေ့ဆုံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5266,街角,まちかど,N2,လမ်းထောင့်,လမ်းထောင့်,မြို့တွင်းလမ်းထောင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5267,真っ暗,まっくら,N2,မှောင်မည်းမည်း,မှောင်မည်းမည်း,လုံးဝမှောင်မည်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5268,真っ黒,まっくろ,N2,မှောင်မည်းမည်း,မှောင်မည်းမည်း,အလွန်မည်းနက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5269,真っ青,まっさお,N2,အပြာရင့်ရောင်,အပြာရင့်ရောင်,ပြာပြာလဲ့လဲ့၊ မျက်နှာဖြူဖျော့သွားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5270,真っ先,まっさき,N2,ပထမဆုံး,ပထမဆုံး,အလျင်ဆုံး၊ ရှေ့ဆုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5271,真っ白,まっしろ,N2,ဖြူစင်သောအဖြူရောင်,ဖြူစင်သောအဖြူရောင်,ဖြူဖွေးသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5272,祭る,まつる,N2,ကိုးကွယ်ရန်,ကိုးကွယ်ရန်,နတ်ဘုရား သို့မဟုတ် ဘိုးဘေးတို့ကို ပူဇော်ကိုးကွယ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5273,纏まる,まとまる,N2,စုဝေးလာရန်,စုဝေးလာရန်,စုစည်းဖြစ်လာသည်၊ စနစ်တကျဖြစ်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5274,纏める,まとめる,N2,အကျဉ်းချုပ်ပါ,အကျဉ်းချုပ်ပါ,စုစည်းသည်၊ အနှစ်ချုပ်သည်၊ စနစ်တကျဖြစ်စေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5275,窓口,まどぐち,N2,ပြတင်းပေါက်,ပြတင်းပေါက်,လက်မှတ်ရောင်း၊ ဝန်ဆောင်မှုပေးရာ ကောင်တာ၊ ဆက်သွယ်ရမည့်ဌာန,meaning_corrected,editorial_draft_v783_not_expert_verified
+5276,真似る,まねる,N2,အတုယူ,အတုယူ,အတုယူသည်၊ လိုက်လုပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5277,まぶしい,まぶしい,N2,တောက်ပသော,တောက်ပသော,မျက်စိကျိန်းလောက်အောင် တောက်ပသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5278,まぶた,まぶた,N2,မျက်ခွံ,မျက်ခွံ,မျက်ခွံ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5279,間も無く,まもなく,N2,မကြာခင်မှာပဲ,မကြာခင်မှာပဲ,မကြာမီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5280,円い,まるい,N2,ဝိုင်းစက်သော,ဝိုင်းစက်သော,ဝိုင်းစက်သော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5281,稀,まれ,N2,ရှားပါးသော,ရှားပါးသော,ရှားပါးသော၊ ဖြစ်ခဲသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5282,回り道,まわりみち,N2,လမ်းလွှဲ,လမ်းလွှဲ,တိုက်ရိုက်မဟုတ်ဘဲ ပတ်သွားသောလမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5283,満員,まんいん,N2,အပြည့်,အပြည့်,သတ်မှတ်လူဦးရေ ပြည့်နေသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5284,満点,まんてん,N2,ပြီးပြည့်စုံသောရမှတ်,ပြီးပြည့်စုံသောရမှတ်,အမှတ်ပြည့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5285,見送る,みおくる,N2,ချွတ်ကြည့်ခြင်း,ချွတ်ကြည့်ခြင်း,ထွက်ခွာသူကို လိုက်ပို့နှုတ်ဆက်သည်၊ အစီအစဉ်ကို ဆိုင်းငံ့သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5286,見下ろす,みおろす,N2,အောက်ကို ငုံ့ကြည့်ခြင်း,အောက်ကို ငုံ့ကြည့်ခြင်း,အမြင့်မှ အောက်သို့ ငုံ့ကြည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5287,見掛け,みかけ,N2,အသွင်အပြင်,အသွင်အပြင်,အပြင်ပန်းအသွင်အပြင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5288,三日月,みかづき,N2,လခြမ်းပုံ,လခြမ်းပုံ,လဆန်းသုံးရက်ခန့်တွင် မြင်ရသော လခြမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5289,岬,みさき,N2,ကုတ်အင်္ကျီ,ကုတ်အင်္ကျီ,ပင်လယ်ထဲသို့ ထိုးထွက်နေသော ကုန်းမြေအစွန်း၊ အငူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5290,みじめ,みじめ,N2,စိတ်ဆင်းရဲစရာ,စိတ်ဆင်းရဲစရာ,သနားဖွယ် စိတ်ဆင်းရဲဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5291,店屋,みせや,N2,ဈေးဝယ်ပါ,ဈေးဝယ်ပါ,ဈေးဆိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5292,見出し,みだし,N2,ခေါင်းစဉ်,ခေါင်းစဉ်,သတင်း သို့မဟုတ် စာသား၏ ခေါင်းစဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5293,道順,みちじゅん,N2,လမ်းညွှန်ချက်များ,လမ်းညွှန်ချက်များ,သွားရမည့်လမ်းကြောင်း၊ လမ်းညွှန်အစီအစဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5294,みっともない,みっともない,N2,ရှက်ဖွယ်ကောင်းသည်,ရှက်ဖွယ်ကောင်းသည်,ကြည့်မကောင်းသော၊ ရှက်ဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5295,見付かる,みつかる,N2,တွေ့ရှိ,တွေ့ရှိ,ရှာတွေ့ခံရသည်၊ တွေ့ရှိလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5296,見付ける,みつける,N2,ရှာဖွေပါ,ရှာဖွေပါ,ရှာဖွေတွေ့ရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5297,見直す,みなおす,N2,ပြန်လည်သုံးသပ်ချက်,ပြန်လည်သုံးသပ်ချက်,ပြန်ကြည့်သုံးသပ်သည်၊ အမြင်ကောင်းလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5298,見慣れる,みなれる,N2,ရင်းနှီးကျွမ်းဝင်ပါ,ရင်းနှီးကျွမ်းဝင်ပါ,မကြာခဏ မြင်တွေ့ရ၍ ရင်းနှီးကျင့်သားရလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5299,醜い,みにくい,N2,ရုပ်ဆိုးတယ်,ရုပ်ဆိုးတယ်,ရုပ်ဆိုးသော၊ ကြည့်ရဆိုးသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5300,実る,みのる,N2,အသီးအနှံသီးဖို့,အသီးအနှံသီးဖို့,အသီးသီးသည်၊ ကြိုးစားမှု အကျိုးရလဒ်ပေါ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5301,身分,みぶん,N2,အခြေအနေ,အခြေအနေ,လူမှုအဆင့်အတန်း၊ ကိုယ်ပိုင်အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5302,見本,みほん,N2,နမူနာ,နမူနာ,နမူနာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5303,見舞う,みまう,N2,သွားရောက်လည်ပတ်ပါ,သွားရောက်လည်ပတ်ပါ,နာမကျန်းသူကို သွားရောက်အားပေးသည်၊ ကပ်ဘေး စသည် ကျရောက်ထိခိုက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5304,未満,みまん,N2,ထက်နည်းသော,ထက်နည်းသော,သတ်မှတ်ပမာဏထက် နည်းသော (ထိုပမာဏ မပါဝင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5305,名字,みょうじ,N2,မျိုးရိုးနာမည်,မျိုးရိုးနာမည်,မျိုးရိုးအမည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5306,診る,みる,N2,စစ်ဆေးပါ,စစ်ဆေးပါ,ဆေးဘက်ဆိုင်ရာ စစ်ဆေးကြည့်ရှုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5307,民間,みんかん,N2,သီးသန့်,သီးသန့်,အစိုးရမဟုတ်သော ပုဂ္ဂလိကကဏ္ဍ၊ အများပြည်သူအကြား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5308,民謡,みんよう,N2,ရိုးရာသီချင်းများ,ရိုးရာသီချင်းများ,ရိုးရာတေးသီချင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5309,向う,むかう,N2,ဟိုမှာပါ,ဟိုမှာပါ,ဦးတည်၍ သွားသည်၊ မျက်နှာမူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5310,剥く,むく,N2,အခွံခွာ,အခွံခွာ,အခွံခွာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5311,無限,むげん,N2,အဆုံးမဲ့,အဆုံးမဲ့,အဆုံးမရှိသော၊ အကန့်အသတ်မဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+5312,蒸し暑い,むしあつい,N2,စိုထိုင်းဆ,စိုထိုင်းဆ,စိုထိုင်းပြီး ပူအိုက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5313,無地,むじ,N2,ရိုးရှင်းသော,ရိုးရှင်းသော,အဆင်ပုံစံမပါသော အပြောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5314,矛盾,むじゅん,N2,ဆန့်ကျင်ဘက်ဖြစ်မှု,ဆန့်ကျင်ဘက်ဖြစ်မှု,ရှေ့နောက်မညီညွတ်သော ဆန့်ကျင်ကွဲလွဲမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5315,蒸す,むす,N2,ရေနွေးငွေ့,ရေနွေးငွေ့,ရေနွေးငွေ့ဖြင့် ပေါင်းသည်၊ ပူအိုက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5316,無数,むすう,N2,မရေမတွက်နိုင်သော,မရေမတွက်နိုင်သော,ရေတွက်၍မရနိုင်အောင် များပြားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5317,紫,むらさき,N2,ခရမ်းရောင်,ခရမ်းရောင်,ခရမ်းရောင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5318,群れ,むれ,N2,သိုးစု,သိုးစု,အုပ်စု၊ တိရစ္ဆာန်အုပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5319,姪,めい,N2,တူမ,တူမ,တူမ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5320,名作,めいさく,N2,လက်ရာမြောက်သော,လက်ရာမြောက်သော,ထူးချွန်ပြောင်မြောက်သော လက်ရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5321,名詞,めいし,N2,နာမ်,နာမ်,နာမ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5322,名所,めいしょ,N2,နာမည်ကြီးနေရာများ,နာမည်ကြီးနေရာများ,ထင်ရှားကျော်ကြားသောနေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5323,迷信,めいしん,N2,အယူသီးမှု,အယူသီးမှု,အယူသီးယုံကြည်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5324,命ずる,めいずる,N2,အမိန့်ပေးချက်,အမိန့်ပေးချက်,အမိန့်ပေးသည်၊ တာဝန်အပ်နှင်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5325,名物,めいぶつ,N2,အထူးပြု,အထူးပြု,ဒေသတစ်ခု၏ ထင်ရှားကျော်ကြားသော ပစ္စည်း၊ အစားအစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5326,銘々,めいめい,N2,တစ်ခုချင်းစီ,တစ်ခုချင်းစီ,တစ်ဦးချင်းစီ၊ တစ်ခုချင်းစီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5327,目上,めうえ,N2,သာလွန်သော,သာလွန်သော,မိမိထက် အသက်အရွယ် သို့မဟုတ် ရာထူးမြင့်သူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5328,恵まれる,めぐまれる,N2,ကောင်းချီးမင်္ဂလာရှိ,ကောင်းချီးမင်္ဂလာရှိ,ကောင်းသောအခွင့်အလမ်း သို့မဟုတ် အခြေအနေကို ရရှိခံစားရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5329,巡る,めぐる,N2,လည်ပတ်နေသည်,လည်ပတ်နေသည်,လှည့်လည်သွားလာသည်၊ အရာတစ်ခုကို ပတ်သက်၍ ဖြစ်ပေါ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5330,目指す,めざす,N2,ရည်မှန်းချက်,ရည်မှန်းချက်,ရည်မှန်းသည်၊ ဦးတည်ကြိုးပမ်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5331,目覚し,めざまし,N2,နှိုးစက်,နှိုးစက်,အိပ်ရာနိုးစေသော နှိုးစက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5332,目下,めした,N2,လက်ရှိတွင်,လက်ရှိတွင်,မိမိထက် အသက်အရွယ် သို့မဟုတ် ရာထူးနိမ့်သူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5333,目印,めじるし,N2,အထင်ကရနေရာ,အထင်ကရနေရာ,မှတ်မိလွယ်စေရန် သတ်မှတ်ထားသော အမှတ်အသား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5334,目立つ,めだつ,N2,ထင်ရှားသည်,ထင်ရှားသည်,သူများထက် ထင်ရှားပေါ်လွင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5335,めちゃくちゃ,めちゃくちゃ,N2,အလွန်,အလွန်,ကမောက်ကမဖြစ်သော၊ စည်းမဲ့ကမ်းမဲ့၊ အလွန်အမင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5336,めっきり,めっきり,N2,သိသိသာသာ,သိသိသာသာ,သိသိသာသာ (အခြေအနေပြောင်းလဲလာသောအခါ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5337,めでたい,めでたい,N2,ဂုဏ်ယူပါတယ်။,ဂုဏ်ယူပါတယ်။,ဝမ်းမြောက်ဂုဏ်ပြုဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5338,めまい,めまい,N2,မူးဝေခြင်း,မူးဝေခြင်း,ခေါင်းမူးဝေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5339,目安,めやす,N2,လမ်းညွှန်ချက်,လမ်းညွှန်ချက်,အကြမ်းဖျင်းသတ်မှတ်ချက်၊ ခန့်မှန်းရာစံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5340,面積,めんせき,N2,ဧရိယာ,ဧရိယာ,ဧရိယာ၊ မျက်နှာပြင်အကျယ်အဝန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5341,面接,めんせつ,N2,အင်တာဗျူး,အင်တာဗျူး,လူတွေ့မေးမြန်းခြင်း၊ အင်တာဗျူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5342,免税,めんぜい,N2,အခွန်ကင်းလွတ်ခွင့်,အခွန်ကင်းလွတ်ခွင့်,အခွန်ကင်းလွတ်ခွင့်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5343,面倒臭い,めんどうくさい,N2,ဒုက္ခပေးသော,ဒုက္ခပေးသော,လုပ်ဆောင်ရန် အလုပ်ရှုပ်၍ စိတ်ပင်ပန်းစရာကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5344,儲かる,もうかる,N2,အမြတ်ရအောင်,အမြတ်ရအောင်,အမြတ်ရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5345,儲ける,もうける,N2,ငွေရှာပါ,ငွေရှာပါ,အမြတ်အစွန်းရှာဖွေရယူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5346,申し訳ない,もうしわけない,N2,တောင်းပန်ပါတယ်,တောင်းပန်ပါတယ်,အလွန်အားနာပါတယ်၊ တောင်းပန်ပါတယ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5347,木材,もくざい,N2,သစ်သား,သစ်သား,အသုံးပြုနိုင်သော သစ်သား၊ သစ်材,meaning_corrected,editorial_draft_v783_not_expert_verified
+5348,目次,もくじ,N2,မာတိကာ,မာတိကာ,မာတိကာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5349,木造,もくぞう,N2,သစ်သား,သစ်သား,သစ်သားဖြင့် ဆောက်လုပ်ထားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5350,潜る,もぐる,N2,ငုပ်ခြင်း,ငုပ်ခြင်း,ရေအောက်ငုပ်သည်၊ အောက်သို့ဝင်သည်၊ လျှို့ဝှက်ဝင်ရောက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5351,もしかしたら,もしかしたら,N2,ဖြစ်နိုင်စရာ,ဖြစ်နိုင်စရာ,ဖြစ်ကောင်းဖြစ်နိုင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5352,もしかすると,もしかすると,N2,ဖြစ်ကောင်းဖြစ်နိုင်တယ်,ဖြစ်ကောင်းဖြစ်နိုင်တယ်,ဖြစ်နိုင်ချေရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5353,もたれる,もたれる,N2,ယိမ်းယိုင်နေသော,ယိမ်းယိုင်နေသော,မှီထားသည်၊ အစာမကြေ၍ ဝမ်းဗိုက်လေးလံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5354,餅,もち,N2,ဆန်ကိတ်,ဆန်ကိတ်,ကောက်ညှင်းဆန်ဖြင့်ပြုလုပ်သော မိုချိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5355,もったいない,もったいない,N2,ဖြုန်းတီးဖို့ ကောင်းလွန်းတယ်,ဖြုန်းတီးဖို့ ကောင်းလွန်းတယ်,နှမြောစရာကောင်းသော၊ အလဟဿဖြစ်၍ နှမြောသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5356,元々,もともと,N2,မူလက,မူလက,မူလကတည်းက,meaning_corrected,editorial_draft_v783_not_expert_verified
+5357,物置,ものおき,N2,သိုလှောင်ရုံ,သိုလှောင်ရုံ,ပစ္စည်းသိုလှောင်ခန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5358,物語る,ものがたる,N2,ဇာတ်လမ်းတစ်ပုဒ်ပြောပြဖို့,ဇာတ်လမ်းတစ်ပုဒ်ပြောပြဖို့,အကြောင်းအရာကို ပြောပြသည်၊ ထင်ရှားစွာ သက်သေပြသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5359,物差し,ものさし,N2,ပေတံ,ပေတံ,ပေတံ၊ တိုင်းတာသတ်မှတ်ရာ စံနှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5360,物凄い,ものすごい,N2,မယုံနိုင်စရာပဲ,မယုံနိုင်စရာပဲ,အလွန်အမင်း၊ အံ့ဩလောက်အောင် ပြင်းထန်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5361,紅葉,もみじ,N2,ဆောင်းဦးရွက်များ,ဆောင်းဦးရွက်များ,မိုမိဂျိ မေပယ်ပင်၊ ဆောင်းဦးတွင် အရောင်ပြောင်းသော အရွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5362,揉む,もむ,N2,ပွတ်တိုက်,ပွတ်တိုက်,လက်ဖြင့် နယ်သည်၊ နှိပ်နယ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5363,燃やす,もやす,N2,မီးလောင်,မီးလောင်,မီးရှို့သည်၊ လောင်ကျွမ်းစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5364,催し,もよおし,N2,ဖြစ်ရပ်,ဖြစ်ရပ်,ကျင်းပသောပွဲ၊ အခမ်းအနား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5365,盛る,もる,N2,ပုံ,ပုံ,ပန်းကန်ထဲ အစားအစာပုံထည့်သည်၊ တင်ပုံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5366,問答,もんどう,N2,မေးခွန်းနှင့်အဖြေ,မေးခွန်းနှင့်အဖြေ,အမေးအဖြေ၊ ဆွေးနွေးမေးမြန်းမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5367,やかましい,やかましい,N2,ဆူညံသံများ,ဆူညံသံများ,ဆူညံသော၊ အလွန်ဇီဇာကြောင် တင်းကျပ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5369,薬缶,やかん,N2,ရေနွေးအိုး,ရေနွေးအိုး,ရေနွေးကျိုအိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5370,役者,やくしゃ,N2,သရုပ်ဆောင်,သရုပ်ဆောင်,သရုပ်ဆောင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5371,役所,やくしょ,N2,အစိုးရရုံး,အစိုးရရုံး,အစိုးရအုပ်ချုပ်ရေးရုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5372,訳す,やくす,N2,ဘာသာပြန်ပါ,ဘာသာပြန်ပါ,ဘာသာပြန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5373,役人,やくにん,N2,တရားဝင်,တရားဝင်,အစိုးရအရာရှိ၊ အစိုးရဝန်ထမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5374,薬品,やくひん,N2,ဆေးဝါးများ,ဆေးဝါးများ,ဆေးဝါး၊ ဓာတုပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5376,火傷,やけど,N2,မီးလောင်,မီးလောင်,မီးလောင်ဒဏ်ရာ၊ ရေနွေးပူလောင်ဒဏ်ရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5377,夜行,やこう,N2,ညရထား,ညရထား,ညအချိန် ခရီးသွားလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5378,矢印,やじるし,N2,မြား,မြား,ဦးတည်ရာပြသော မြားသင်္ကေတ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5379,やたらに,やたらに,N2,အလွန်အကျွံ,အလွန်အကျွံ,အကြောင်းမဲ့ အလွန်အကျွံ၊ စည်းမဲ့ကမ်းမဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+5380,薬局,やっきょく,N2,ဆေးဆိုင်,ဆေးဆိုင်,ဆေးဆိုင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5381,やっつける,やっつける,N2,ကစ်အက်စ်,ကစ်အက်စ်,အနိုင်ယူနှိမ်နင်းသည်၊ အလုပ်ကို အပြီးသတ်လိုက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5382,やっぱり,やっぱり,N2,ဒုတိယအတွေးများအပေါ်,ဒုတိယအတွေးများအပေါ်,ထင်ထားသည့်အတိုင်း၊ နောက်ဆုံးတော့လည်း (やはり ၏ စကားပြောပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5383,家主,やぬし,N2,အိမ်ရှင်,အိမ်ရှင်,အိမ်ပိုင်ရှင်၊ အိမ်ငှားပေးသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5384,破く,やぶく,N2,ဆုတ်ဖြဲရန်,ဆုတ်ဖြဲရန်,ဆုတ်ဖြဲသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5385,破れる,やぶれる,N2,မျက်ရည်,မျက်ရည်,ပြဲသွားသည်၊ ပေါက်ပြဲသွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5386,やむをえない,やむをえない,N2,မလွဲမသွေ,မလွဲမသွေ,မလွဲမရှောင်သာသော၊ မတတ်သာသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5388,軟らかい,やわらかい,N2,နူးညံ့သော,နူးညံ့သော,ပျော့ပျောင်းနူးညံ့သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5389,遊園地,ゆうえんち,N2,အပန်းဖြေဥယျာဥ်,အပန်းဖြေဥယျာဥ်,အပျော်စီးကစားစရာများပါသော အပန်းဖြေဥယျာဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5390,夕刊,ゆうかん,N2,ညနေပိုင်းထုတ်ဝေမှု,ညနေပိုင်းထုတ်ဝေမှု,ညနေပိုင်းထုတ် သတင်းစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5391,友好,ゆうこう,N2,ချစ်ကြည်ရင်းနှီးမှု,ချစ်ကြည်ရင်းနှီးမှု,ချစ်ကြည်ရင်းနှီးမှု,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5392,郵送,ゆうそう,N2,စာတိုက်မှပို့ခြင်း,စာတိုက်မှပို့ခြင်း,စာတိုက်မှတစ်ဆင့် ပေးပို့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5393,夕立,ゆうだち,N2,ညနေခင်း ရေချိုးခြင်း,ညနေခင်း ရေချိုးခြင်း,ညနေပိုင်း ရုတ်တရက် သည်းထန်စွာရွာသောမိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5394,夕日,ゆうひ,N2,နေဝင်ချိန်,နေဝင်ချိန်,ညနေဆည်းဆာနေရောင်၊ နေဝင်ခါနီး နေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5395,悠々,ゆうゆう,N2,ပေါ့ပေါ့ပါးပါး,ပေါ့ပေါ့ပါးပါး,အေးအေးဆေးဆေး၊ စိတ်အေးလက်အေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5396,有料,ゆうりょう,N2,ပေးချေပြီးပါပြီ,ပေးချေပြီးပါပြီ,အခကြေးငွေပေးရသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5397,浴衣,ゆかた,N2,ယူကာတာ,ယူကာတာ,ယူကာတာ (ပေါ့ပါးသော ဂျပန်ရိုးရာ နွေရာသီကီမိုနို),meaning_corrected,editorial_draft_v783_not_expert_verified
+5398,輸血,ゆけつ,N2,သွေးသွင်းခြင်း,သွေးသွင်းခြင်း,သွေးသွင်းခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5399,湯気,ゆげ,N2,ရေနွေးငွေ့,ရေနွေးငွေ့,ရေနွေးငွေ့,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5402,ゆでる,ゆでる,N2,ဆူပွက်ခြင်း,ဆူပွက်ခြင်း,ရေနွေးထဲတွင် ပြုတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5403,湯飲み,ゆのみ,N2,လက်ဖက်ရည်ခွက်,လက်ဖက်ရည်ခွက်,လက်ကိုင်မပါသော ဂျပန်လက်ဖက်ရည်ခွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5404,緩い,ゆるい,N2,လျော့ရဲနေသော,လျော့ရဲနေသော,ချောင်သော၊ မတင်းကျပ်သော၊ နှေးကွေးသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5405,溶岩,ようがん,N2,ချော်ရည်,ချော်ရည်,မီးတောင်မှ ထွက်လာသော ချော်ရည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5406,容器,ようき,N2,ကွန်တိန်နာ,ကွန်တိန်နာ,ပစ္စည်း သို့မဟုတ် အရည်ထည့်သည့် ခွက်ဘူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5407,要件,ようけん,N2,လိုအပ်ချက်များ,လိုအပ်ချက်များ,မရှိမဖြစ် လိုအပ်သော သတ်မှတ်ချက်များ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5408,用語,ようご,N2,အသုံးအနှုန်း,အသုံးအနှုန်း,သတ်မှတ်နယ်ပယ်တွင် အသုံးပြုသော ဝေါဟာရ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5409,要旨,ようし,N2,စိတ္တဇ,စိတ္တဇ,အဓိကဆိုလိုရင်း၊ အနှစ်ချုပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5411,用水,ようすい,N2,ရေပေးဝေရေး,ရေပေးဝေရေး,စိုက်ပျိုးရေး၊ စက်မှုလုပ်ငန်း စသည်အတွက် အသုံးပြုရေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5412,容積,ようせき,N2,အသံအတိုးအကျယ်,အသံအတိုးအကျယ်,ပစ္စည်းတစ်ခု သိမ်းဆည်းနိုင်သော ထုထည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5413,幼稚,ようち,N2,ကလေးဆန်သော,ကလေးဆန်သော,ကလေးဆန်သော၊ ရင့်ကျက်မှုမရှိသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5414,用地,ようち,N2,ဆိုက်,ဆိုက်,သတ်မှတ်ရည်ရွယ်ချက်အတွက် အသုံးပြုမည့် မြေကွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5415,幼稚園,ようちえん,N2,သူငယ်တန်း,သူငယ်တန်း,မူကြိုကျောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5416,用途,ようと,N2,ရည်ရွယ်ချက်,ရည်ရွယ်ချက်,အသုံးပြုရမည့် ရည်ရွယ်ချက်၊ အသုံးဝင်ပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5417,洋品店,ようひんてん,N2,အဝတ်အစားဆိုင်,အဝတ်အစားဆိုင်,အနောက်တိုင်းစတိုင် အဝတ်အထည်နှင့် အဆင်တန်ဆာဆိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5418,洋服,ようふく,N2,အဝတ်အစားများ,အဝတ်အစားများ,အနောက်တိုင်းစတိုင် အဝတ်အစား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5419,養分,ようぶん,N2,အာဟာရဓာတ်များ,အာဟာရဓာတ်များ,ကြီးထွားရှင်သန်ရန် လိုအပ်သော အာဟာရဓာတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5420,養蜂,ようほう,N2,ပျားမွေးမြူရေး,ပျားမွေးမြူရေး,ပျားမွေးမြူရေး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5421,羊毛,ようもう,N2,သိုးမွှေး,သိုးမွှေး,သိုးမွေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5422,漸く,ようやく,N2,နောက်ဆုံးတော့,နောက်ဆုံးတော့,အတော်ကြာပြီးမှ နောက်ဆုံးတွင်၊ ခဲခဲယဉ်းယဉ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5423,容量,ようりょう,N2,စွမ်းရည်,စွမ်းရည်,ဆံ့နိုင်သော ပမာဏ၊ သိုလှောင်နိုင်စွမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5425,養老,ようろう,N2,ရန်ပုံငွေထောက်ပံ့မှု,ရန်ပုံငွေထောက်ပံ့မှု,သက်ကြီးရွယ်အိုများကို ပြုစုထောက်ပံ့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5426,欲張り,よくばり,N2,လောဘကြီးသော,လောဘကြီးသော,လောဘကြီးသောသူ၊ လောဘကြီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5427,余計,よけい,N2,မလိုအပ်သော,မလိုအပ်သော,လိုအပ်သည်ထက် ပိုသော၊ မလိုအပ်သော၊ ပို၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+5428,よこす,よこす,N2,လက်လွှဲသည်,လက်လွှဲသည်,တစ်ဖက်မှ မိမိထံသို့ ပေးပို့သည်၊ ပေးအပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5429,汚す,よごす,N2,အစွန်းအထင်းများ စွန်းထင်းစေရန်,အစွန်းအထင်းများ စွန်းထင်းစေရန်,ညစ်ပတ်စေသည်၊ စွန်းထင်းစေသည်၊ ဂုဏ်သိက္ခာညှိုးနွမ်းစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5430,寄せる,よせる,N2,ပိုမိုနီးကပ်လာစေရန်,ပိုမိုနီးကပ်လာစေရန်,အနီးသို့ ယူလာသည်၊ စုစည်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5431,余所,よそ,N2,အခြားနေရာများ,အခြားနေရာများ,တခြားနေရာ၊ တခြားသူ၏နေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5432,酔っ払い,よっぱらい,N2,မူးယစ်နေသော,မူးယစ်နေသော,အရက်မူးနေသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5434,予備,よび,N2,အပို,အပို,ကြိုတင်ပြင်ဆင်ထားသော အပို၊ အရန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5435,呼び掛ける,よびかける,N2,အရေးပေါ်အတွက်ခေါ်သည်,အရေးပေါ်အတွက်ခေါ်သည်,လှမ်းခေါ်သည်၊ အများပြည်သူအား တိုက်တွန်းနှိုးဆော်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5436,呼び出す,よびだす,N2,ဖုန်းခေါ်ဆိုခြင်း,ဖုန်းခေါ်ဆိုခြင်း,ခေါ်ထုတ်သည်၊ လာရောက်ရန် ခေါ်ယူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5437,蘇る,よみがえる,N2,ပြန်လည်ရှင်သန်လာစေပါ,ပြန်လည်ရှင်သန်လာစေပါ,ပြန်လည်ရှင်သန်လာသည်၊ ပြန်လည်သတိရလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5438,因る,よる,N2,ကြောင့်,ကြောင့်,အကြောင်းရင်းခံသည်၊ အကြောင်းပြု၍ ဖြစ်ပေါ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5439,慶び,よろこび,N2,ဝမ်းမြောက်ခြင်း,ဝမ်းမြောက်ခြင်း,ဝမ်းမြောက်ခြင်း၊ ဝမ်းမြောက်ဂုဏ်ပြုမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5440,慶ぶ,よろこぶ,N2,ဝမ်းမြောက်ပါ,ဝမ်းမြောက်ပါ,ဝမ်းမြောက်သည်၊ ဂုဏ်ပြုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5441,来日,らいにち,N2,ဂျပန်ကိုရောက်နေတာ,ဂျပန်ကိုရောက်နေတာ,ဂျပန်နိုင်ငံသို့ လာရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5442,落第,らくだい,N2,မအောင်မြင်ပါ,မအောင်မြင်ပါ,စာမေးပွဲမအောင်ခြင်း၊ အတန်းမတက်နိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5443,欄,らん,N2,ကော်လံ,ကော်လံ,စာမျက်နှာ သို့မဟုတ် ဖောင်တွင် သတ်မှတ်ထားသော ကော်လံ၊ အကွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5445,理科,りか,N2,သိပ္ပံပညာ,သိပ္ပံပညာ,သိပ္ပံဘာသာရပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5446,利害,りがい,N2,စိတ်ဝင်စားမှုများ,စိတ်ဝင်စားမှုများ,အကျိုးအမြတ်နှင့် အနစ်နာ၊ အကျိုးစီးပွား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5447,略す,りゃくす,N2,အတိုကောက်ရေးပါ,အတိုကောက်ရေးပါ,အတိုကောက်ပြုသည်၊ ချန်လှပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5448,流域,りゅういき,N2,ရေကန်,ရေကန်,မြစ်ရေစီးဝင်ရာ မြစ်ဝှမ်းဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5449,寮,りょう,N2,အဆောင်,အဆောင်,ကျောင်းသား သို့မဟုတ် ဝန်ထမ်းနေထိုင်ရာ အဆောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5450,両側,りょうがわ,N2,နှစ်ဖက်စလုံး,နှစ်ဖက်စလုံး,နှစ်ဖက်စလုံး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5451,漁師,りょうし,N2,တံငါသည်,တံငါသည်,တံငါသည်၊ ငါးဖမ်းသမား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5452,領収,りょうしゅう,N2,ပြေစာ,ပြေစာ,ငွေ သို့မဟုတ် ပစ္စည်း လက်ခံရယူခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5453,領事,りょうじ,N2,ကောင်စစ်ဝန်,ကောင်စစ်ဝန်,ကောင်စစ်ဝန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5454,臨時,りんじ,N2,ယာယီ,ယာယီ,ယာယီ၊ အထူးလိုအပ်ချက်အတွက် သတ်မှတ်ထားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5455,留守番,るすばん,N2,အိမ်မှာတစ်ယောက်တည်း,အိမ်မှာတစ်ယောက်တည်း,အိမ်ရှင်မရှိစဉ် အိမ်စောင့်ခြင်း၊ အိမ်စောင့်သူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5457,零点,れいてん,N2,သုညအမှတ်,သုညအမှတ်,သုညအမှတ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5458,冷凍,れいとう,N2,အေးခဲထားသည်,အေးခဲထားသည်,အေးခဲအောင် ပြုလုပ်ခြင်း၊ အေးခဲသိုလှောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5459,列島,れっとう,N2,ကျွန်းစု,ကျွန်းစု,အတန်းလိုက်စီလျက် တည်ရှိသော ကျွန်းစု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5460,煉瓦,れんが,N2,အုတ်,အုတ်,အုတ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5461,連合,れんごう,N2,ပြည်ထောင်စု,ပြည်ထောင်စု,ပေါင်းစည်းထားသော မဟာမိတ်အဖွဲ့၊ ပေါင်းစည်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5462,蝋燭,ろうそく,N2,ဖယောင်းတိုင်,ဖယောင်းတိုင်,ဖယောင်းတိုင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5463,録音,ろくおん,N2,မှတ်တမ်းတင်ခြင်း,မှတ်တမ်းတင်ခြင်း,အသံသွင်းမှတ်တမ်းတင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5464,論ずる,ろんずる,N2,ဆွေးနွေးရန်,ဆွေးနွေးရန်,အကြောင်းအရာကို အကြောင်းပြချက်ဖြင့် ဆွေးနွေးသုံးသပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5465,和英,わえい,N2,ဂျပန်-အင်္ဂလိပ်,ဂျပန်-အင်္ဂလိပ်,ဂျပန်ဘာသာမှ အင်္ဂလိပ်ဘာသာသို့၊ ဂျပန်-အင်္ဂလိပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5466,分かる,わかる,N2,ကျွန်တော်နားလည်ပါတယ်,ကျွန်တော်နားလည်ပါတယ်,နားလည်သည်၊ သိရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5467,分かれる,わかれる,N2,ခွဲထွက်ရန်,ခွဲထွက်ရန်,ခွဲထွက်သွားသည်၊ အပိုင်းများ ကွဲသွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5468,若々しい,わかわかしい,N2,ငယ်ရွယ်သော,ငယ်ရွယ်သော,နုပျိုလန်းဆန်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5469,湧く,わく,N2,ပေါက်ဖွားလာ,ပေါက်ဖွားလာ,ရေ စသည် ပန်းထွက်လာသည်၊ စိတ်ခံစားချက် ပေါ်ပေါက်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5470,詫びる,わびる,N2,တောင်းပန်ပါ,တောင်းပန်ပါ,တောင်းပန်သည်၊ အပြစ်အတွက် တောင်းပန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5472,わりあいに,わりあいに,N2,နှိုင်းယှဉ်ချက်အရ,နှိုင်းယှဉ်ချက်အရ,နှိုင်းယှဉ်လျှင် အတော်အသင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5473,割算,わりざん,N2,ပိုင်းခြားခြင်း,ပိုင်းခြားခြင်း,စားခြင်းတွက်ချက်မှု (သင်္ချာ),meaning_corrected,editorial_draft_v783_not_expert_verified
+5474,割と,わりと,N2,နှိုင်းယှဉ်လျှင်,နှိုင်းယှဉ်လျှင်,ထင်ထားသည်နှင့်နှိုင်းလျှင် အတော်လေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5475,割引,わりびき,N2,လျှော့စျေး,လျှော့စျေး,ဈေးလျှော့ခြင်း၊ လျှော့ဈေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5476,椀,わん,N2,ဇလုံ,ဇလုံ,ဟင်းချို၊ ထမင်း ထည့်စားသည့် သစ်သားခွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5477,碗,わん,N2,ဇလုံ,ဇလုံ,ကြွေခွက်၊ ထမင်းပန်းကန်လုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5478,アクセント,アクセント,N2,အသံထွက်,အသံထွက်,အသံအနိမ့်အမြင့် အလေးအပေါ့ထွက်ပုံ၊ အလေးပေးချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5479,アンテナ,アンテナ,N2,အင်တင်နာ,အင်တင်နာ,ဆက်သွယ်ရေးအင်တင်နာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5480,イコール,イコール,N2,ညီမျှသော,ညီမျှသော,ညီမျှခြင်း၊ ညီမျှသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5481,インキ,インキ,N2,မင်,မင်,ပုံနှိပ်မှင်၊ ရေးမှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5482,インタビュー,インタビュー,N2,အင်တာဗျူး,အင်တာဗျူး,တွေ့ဆုံမေးမြန်းခြင်း၊ အင်တာဗျူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5483,ウエートレス,ウエートレス,N2,စားပွဲထိုး,စားပွဲထိုး,အမျိုးသမီး စားပွဲထိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5484,ウーマン,ウーマン,N2,အမျိုးသမီး,အမျိုးသမီး,အမျိုးသမီး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5485,ウール,ウール,N2,သိုးမွှေး,သိုးမွှေး,သိုးမွေး၊ သိုးမွေးချည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5486,エチケット,エチケット,N2,ကျင့်ဝတ်,ကျင့်ဝတ်,လူမှုဆက်ဆံရေး ယဉ်ကျေးမှုစည်းကမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5487,エプロン,エプロン,N2,ခါးစည်း,ခါးစည်း,အဝတ်မညစ်စေရန် ရှေ့မှဝတ်သော ခါးစည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5488,オイル,オイル,N2,ဆီ,ဆီ,ဆီ၊ စက်ဆီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5489,オルガン,オルガン,N2,အင်္ဂါ,အင်္ဂါ,လေ သို့မဟုတ် လျှပ်စစ်သုံး ခလုတ်နှိပ်တူရိယာ (အော်ဂင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5490,オーケストラ,オーケストラ,N2,သံစုံတီးဝိုင်း,သံစုံတီးဝိုင်း,သံစုံတီးဝိုင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5491,オートメーション,オートメーション,N2,အလိုအလျောက်စနစ်,အလိုအလျောက်စနစ်,အလိုအလျောက် လုပ်ငန်းဆောင်ရွက်မှုစနစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5492,オーバーコート,オーバーコート,N2,အပေါ်ဝတ်အင်္ကျီ,အပေါ်ဝတ်အင်္ကျီ,အပြင်မှထပ်ဝတ်သော အင်္ကျီရှည်ထူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5493,カセット,カセット,N2,ကက်ဆက်,ကက်ဆက်,ကက်ဆက်တိပ်ခွေ၊ ထည့်သွင်းအသုံးပြုနိုင်သော အစိတ်အပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5494,カバー,カバー,N2,ဖုံးအုပ်,ဖုံးအုပ်,အဖုံး၊ အကာအကွယ်၊ လွှမ်းခြုံပေးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5495,カラー,カラー,N2,အရောင်,အရောင်,အရောင်၊ အင်္ကျီကော်လာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5496,カロリー,カロリー,N2,ကယ်လိုရီ,ကယ်လိုရီ,စွမ်းအင်တိုင်းတာသည့် ကယ်လိုရီယူနစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5498,ガム,ガム,N2,ပီကေ,ပီကေ,ပီကေ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5499,キャンパス,キャンパス,N2,ကျောင်းဝင်း,ကျောင်းဝင်း,တက္ကသိုလ်ကျောင်းဝင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5500,ギャング,ギャング,N2,ဂိုဏ်း,ဂိုဏ်း,လူဆိုးဂိုဏ်း၊ လူဆိုးဂိုဏ်းဝင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5501,クリーニング,クリーニング,N2,သန့်ရှင်းရေး,သန့်ရှင်းရေး,အဝတ်လျှော်သန့်စင်ခြင်း၊ အဝတ်လျှော်သန့်စင်လုပ်ငန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5502,クーラー,クーラー,N2,ရေခဲသေတ္တာ,ရေခဲသေတ္တာ,အအေးပေးစက်၊ လေအေးပေးစက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5503,コック,コック,N2,ကြက်,ကြက်,ထမင်းချက်၊ စားဖိုမှူး၊ အရည်စီးဆင်းမှု ဖွင့်ပိတ်ခေါင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5504,コレクション,コレクション,N2,စုဆောင်းမှု,စုဆောင်းမှု,စုဆောင်းထားသော ပစ္စည်းများ၊ စုဆောင်းမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5505,コンクリート,コンクリート,N2,ကွန်ကရစ်,ကွန်ကရစ်,ကွန်ကရစ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5506,コンクール,コンクール,N2,ယှဉ်ပြိုင်မှု,ယှဉ်ပြိုင်မှု,အနုပညာ သို့မဟုတ် ကျွမ်းကျင်မှု ပြိုင်ပွဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5507,コンセント,コンセント,N2,လျှပ်စစ်ပလပ်ပေါက်,လျှပ်စစ်ပလပ်ပေါက်,လျှပ်စစ်ပလပ်ပေါက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5508,コース,コース,N2,သင်တန်း,သင်တန်း,သင်တန်းလမ်းကြောင်း၊ သတ်မှတ်သွားရာလမ်း၊ အစားအစာအစီအစဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5509,コーラス,コーラス,N2,သံပြိုင်အဖွဲ့,သံပြိုင်အဖွဲ့,သံပြိုင်သီဆိုခြင်း၊ သံပြိုင်အဖွဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+5510,ゴム,ゴム,N2,ရော်ဘာ,ရော်ဘာ,ရော်ဘာ၊ ရော်ဘာပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5511,サイレン,サイレン,N2,ဥဩသံ,ဥဩသံ,အချက်ပေးဥဩသံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5512,サラリーマン,サラリーマン,N2,လစာ,လစာ,လစာရ ကုမ္ပဏီဝန်ထမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5513,サンプル,サンプル,N2,နမူနာ,နမူနာ,နမူနာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5514,サークル,サークル,N2,စက်ဝိုင်း,စက်ဝိုင်း,စက်ဝိုင်း၊ ဝါသနာတူလှုပ်ရှားမှုအဖွဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+5515,シャッター,シャッター,N2,ရှပ်တာ,ရှပ်တာ,ကင်မရာ ရှပ်တာ၊ လိပ်တင်တံခါး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5516,ショップ,ショップ,N2,ဆိုင်,ဆိုင်,ဈေးဆိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5517,シリーズ,シリーズ,N2,စီးရီး,စီးရီး,အဆက်ဆက် ထုတ်လုပ်ထားသော စီးရီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5518,シーズン,シーズン,N2,ရာသီ,ရာသီ,ရာသီကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5519,シーツ,シーツ,N2,စာရွက်များ,စာရွက်များ,အိပ်ရာခင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5520,ジャーナリスト,ジャーナリスト,N2,သတင်းထောက်,သတင်းထောက်,သတင်းသမား၊ သတင်းထောက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5521,スカーフ,スカーフ,N2,ပဝါ,ပဝါ,လည်ပင်း သို့မဟုတ် ခေါင်းပတ်ပဝါ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5522,スクール,スクール,N2,ကျောင်း,ကျောင်း,ကျောင်း၊ သင်တန်းကျောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5523,スケジュール,スケジュール,N2,အချိန်ဇယား,အချိန်ဇယား,အချိန်ဇယား၊ အစီအစဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5524,スタート,スタート,N2,စတင်,စတင်,စတင်ခြင်း၊ အစပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5525,スチュワーデス,スチュワーデス,N2,လေယာဉ်မယ်,လေယာဉ်မယ်,အမျိုးသမီး လေယာဉ်အမှုထမ်း (ယခင်အသုံးအနှုန်း),meaning_corrected,editorial_draft_v783_not_expert_verified
+5526,ステージ,ステージ,N2,စင်မြင့်,စင်မြင့်,ဖျော်ဖြေရေးစင်မြင့်၊ အဆင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5527,ストッキング,ストッキング,N2,ခြေအိတ်များ,ခြေအိတ်များ,ပါးလွှာသော ခြေအိတ်ရှည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5528,ストップ,ストップ,N2,ရပ်,ရပ်,ရပ်တန့်ခြင်း၊ ရပ်တန့်စေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5529,スピーカー,スピーカー,N2,စပီကာ,စပီကာ,အသံထုတ်စက်၊ ဟောပြောသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5530,スマート,スマート,N2,ထက်မြက်သော,ထက်မြက်သော,သွယ်လျကျစ်လျစ်သော၊ ခေတ်မီသပ်ရပ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5531,スライド,スライド,N2,လျှော,လျှော,လျှောရွှေ့ခြင်း၊ ဆလိုက်ပြကွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5532,セメント,セメント,N2,ဘိလပ်မြေ,ဘိလပ်မြေ,ဘိလပ်မြေ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5533,センチ,センチ,N2,စင်တီမီတာ,စင်တီမီတာ,စင်တီမီတာ (cm အတိုကောက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5534,ゼミ,ゼミ,N2,ဆွေးနွေးပွဲ,ဆွေးနွေးပွဲ,အုပ်စုငယ်ဖြင့် ဆွေးနွေးလေ့လာသည့် တက္ကသိုလ်သင်တန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5535,タイア,タイア,N2,တာယာ,တာယာ,တာယာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5536,ダイヤグラム,ダイヤグラム,N2,ပုံကြမ်း,ပုံကြမ်း,ပုံပြဇယား၊ ယာဉ်ပြေးဆွဲချိန်ပြဇယား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5537,ダイヤモンド,ダイヤモンド,N2,စိန်,စိန်,စိန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5538,ダイヤル,ダイヤル,N2,ခေါ်ဆိုပါ,ခေါ်ဆိုပါ,လှည့်၍ အမှတ်ရွေးသည့် ခလုတ်၊ ဖုန်းနံပါတ်နှိပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5539,ダブル,ダブル,N2,နှစ်ဆ,နှစ်ဆ,နှစ်ထပ်၊ နှစ်ဆ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5540,ダム,ダム,N2,ရေကာတာ,ရေကာတာ,ရေကာတာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5541,チップ,チップ,N2,အကြံပြုချက်,အကြံပြုချက်,ဝန်ဆောင်ခအပြင် ပေးသည့် ဘောက်ဆူး၊ ချစ်ပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5542,チョーク,チョーク,N2,ချော့ခဲ,ချော့ခဲ,မြေဖြူတံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5543,テニスコート,テニスコート,N2,တင်းနစ်ကွင်း,တင်းနစ်ကွင်း,တင်းနစ်ကစားကွင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5544,テンポ,テンポ,N2,စည်းချက်,စည်းချက်,ဂီတစည်းချက်၏ အမြန်နှုန်း၊ လုပ်ဆောင်မှုအရှိန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5545,テーマ,テーマ,N2,အဓိကအကြောင်းအရာ,အဓိကအကြောင်းအရာ,အဓိကအကြောင်းအရာ၊ ဆောင်ပုဒ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5546,トレーニング,トレーニング,N2,လေ့ကျင့်ရေး,လေ့ကျင့်ရေး,လေ့ကျင့်ရေး၊ လေ့ကျင့်ခန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5547,ナイロン,ナイロン,N2,နိုင်လွန်,နိုင်လွန်,နိုင်လွန် (ဓာတုမျှင်အမျိုးအစား),meaning_corrected,editorial_draft_v783_not_expert_verified
+5548,ナンバー,ナンバー,N2,နံပါတ်,နံပါတ်,နံပါတ်၊ အမှတ်စဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5549,ネックレス,ネックレス,N2,လည်ဆွဲ,လည်ဆွဲ,လည်ဆွဲ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5550,ハンドル,ハンドル,N2,လက်ကိုင်,လက်ကိုင်,လက်ကိုင်၊ ယာဉ်စတီယာရင်ဘီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5551,バイバイ,バイバイ,N2,နှုတ်ဆက်ပါတယ်,နှုတ်ဆက်ပါတယ်,တာ့တာ၊ နှုတ်ဆက်စကား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5552,バケツ,バケツ,N2,ပုံး,ပုံး,ရေပုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5553,バック,バック,N2,နောက်သို့,နောက်သို့,နောက်ဘက်၊ နောက်ဆုတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5554,バランス,バランス,N2,ဟန်ချက်ညီမှု,ဟန်ချက်ညီမှု,ဟန်ချက်ညီမှု၊ မျှတမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5555,バンド,バンド,N2,တီးဝိုင်း,တီးဝိုင်း,တီးဝိုင်း၊ ခါးပတ် သို့မဟုတ် ပတ်ကြိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5556,パターン,パターン,N2,ပုံစံ,ပုံစံ,ပုံစံ၊ ထပ်တလဲလဲ ဖြစ်ပေါ်တတ်သော နမူနာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5557,パンツ,パンツ,N2,ဘောင်းဘီ,ဘောင်းဘီ,ဘောင်းဘီ၊ အတွင်းခံဘောင်းဘီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5558,ビタミン,ビタミン,N2,ဗီတာမင်,ဗီတာမင်,ဗီတာမင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5559,ビニール,ビニール,N2,ဗီနိုင်း,ဗီနိုင်း,ဗီနိုင်း၊ ပလတ်စတစ်အပျော့,meaning_corrected,editorial_draft_v783_not_expert_verified
+5560,ビルディング,ビルディング,N2,အဆောက်အဦ,အဆောက်အဦ,အဆောက်အအုံကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5561,ピストル,ピストル,N2,ပစ္စတို,ပစ္စတို,ပစ္စတိုသေနတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5562,ピンク,ピンク,N2,ပန်းရောင်,ပန်းရောင်,ပန်းရောင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5563,ファスナー,ファスナー,N2,ချိတ်ဆွဲကိရိယာ,ချိတ်ဆွဲကိရိယာ,ဇစ်၊ အပိတ်အဖွင့်ချိတ်ဆက်ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5564,フライパン,フライパン,N2,ဒယ်အိုး,ဒယ်အိုး,ကြော်ချက်ရန် လက်ကိုင်ပါ ဒယ်အိုးပြား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5565,フリー,フリー,N2,အခမဲ့,အခမဲ့,လွတ်လပ်သော၊ အခမဲ့ဖြစ်သော (အသုံးအနှုန်းအလိုက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+5566,ブラウス,ブラウス,N2,ဘလောက်စ်,ဘလောက်စ်,အမျိုးသမီး အပေါ်ဝတ်အင်္ကျီပါး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5567,ブラシ,ブラシ,N2,ဘရက်ရှ်,ဘရက်ရှ်,ပွတ်တိုက်သန့်စင်ရန် ဘရပ်ရှ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5568,ブローチ,ブローチ,N2,ရင်ထိုး,ရင်ထိုး,ရင်ထိုးအလှဆင်ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5569,プラスチック,プラスチック,N2,ပလတ်စတစ်,ပလတ်စတစ်,ပလတ်စတစ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5570,プラットホーム,プラットホーム,N2,ပလက်ဖောင်း,ပလက်ဖောင်း,ရထားဘူတာတွင် ယာဉ်တက်ဆင်းရန် စင်္ကြံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5571,プリント,プリント,N2,ပုံနှိပ်,ပုံနှိပ်,ပုံနှိပ်ခြင်း၊ ပုံနှိပ်ဝေငှသော စာရွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5572,プログラム,プログラム,N2,အစီအစဉ်,အစီအစဉ်,လုပ်ငန်းအစီအစဉ်၊ ကွန်ပျူတာပရိုဂရမ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5573,ヘリコプター,ヘリコプター,N2,ရဟတ်ယာဉ်,ရဟတ်ယာဉ်,ရဟတ်ယာဉ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5574,ベテラン,ベテラン,N2,စစ်မှုထမ်းဟောင်း,စစ်မှုထမ်းဟောင်း,အတွေ့အကြုံရင့်ကျက် ကျွမ်းကျင်သူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5575,ペンチ,ペンチ,N2,ညှပ်,ညှပ်,ဝါယာကြိုး စသည် ညှပ်ကိုင်ဖြတ်ရန် သုံးသော ပလာယာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5576,ボーナス,ボーナス,N2,ဘောနပ်စ်,ဘောနပ်စ်,အပိုဆုကြေးငွေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5577,ポスター,ポスター,N2,ပိုစတာ,ပိုစတာ,ကြေညာပိုစတာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5578,マイナス,マイナス,N2,အနုတ်,အနုတ်,အနုတ်၊ အားနည်းချက်၊ ဆိုးကျိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5579,マスク,マスク,N2,မျက်နှာဖုံး,မျက်နှာဖုံး,နှာခေါင်းပါးစပ်ဖုံး၊ မျက်နှာဖုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+5580,マフラー,マフラー,N2,မာဖလာ,မာဖလာ,လည်ပတ်ပဝါ၊ ယာဉ်အိတ်ဇောအသံလျှော့စက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5581,マラソン,マラソン,N2,မာရသွန်,မာရသွန်,မာရသွန်အပြေးပြိုင်ပွဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5582,マンション,マンション,N2,တိုက်ခန်း,တိုက်ခန်း,စုပေါင်းတိုက်ခန်းအဆောက်အအုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5583,ミシン,ミシン,N2,အပ်ချုပ်စက်,အပ်ချုပ်စက်,အပ်ချုပ်စက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5584,メニュー,メニュー,N2,မီနူး,မီနူး,အစားအစာစာရင်း၊ ရွေးချယ်နိုင်သည့် ဝန်ဆောင်မှုစာရင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5585,メーター,メーター,N2,မီတာ,မီတာ,တိုင်းတာပြသသည့် မီတာကိရိယာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5586,モダン,モダン,N2,ခေတ်သစ်,ခေတ်သစ်,ခေတ်မီသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5587,モデル,モデル,N2,မော်ဒယ်,မော်ဒယ်,စံပြနမူနာ၊ မော်ဒယ်၊ ထုတ်လုပ်မှုပုံစံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5588,モノレール,モノレール,N2,မိုနိုရထား,မိုနိုရထား,သံလမ်းတစ်ကြောင်းတည်းပေါ် ပြေးဆွဲသောရထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+5589,モーター,モーター,N2,မော်တာ,မော်တာ,စက်လည်ပတ်စေသော မော်တာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5590,ラッシュアワー,ラッシュアワー,N2,အလုပ်များချိန်,အလုပ်များချိန်,အသွားအလာ အလွန်များပြားသော အလုပ်တက်ဆင်းချိန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5591,ランチ,ランチ,N2,နေ့လည်စာ,နေ့လည်စာ,နေ့လယ်စာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5592,ランニング,ランニング,N2,ပြေးနေသည်,ပြေးနေသည်,ပြေးခြင်း၊ လက်ပြတ်အတွင်းခံအင်္ကျီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5593,リズム,リズム,N2,စည်းချက်,စည်းချက်,စည်းချက်၊ ပုံမှန်ထပ်တလဲလဲ လည်ပတ်မှုပုံစံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5594,リットル,リットル,N2,လီတာ,လီတာ,လီတာ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5595,リボン,リボン,N2,ဖဲကြိုး,ဖဲကြိုး,ဖဲကြိုး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5596,リポート,リポート,N2,အစီရင်ခံစာ,အစီရင်ခံစာ,အစီရင်ခံစာ၊ အကြောင်းအရာတင်ပြချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5597,レインコート,レインコート,N2,မိုးကာအင်္ကျီ,မိုးကာအင်္ကျီ,မိုးကာအင်္ကျီ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5598,レクリェーション,レクリェーション,N2,အပန်းဖြေမှု,အပန်းဖြေမှု,အပန်းဖြေလှုပ်ရှားမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+5599,レジャー,レジャー,N2,အားလပ်ချိန်,အားလပ်ချိန်,အားလပ်ချိန်တွင် အပန်းဖြေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5600,レベル,レベル,N2,အဆင့်,အဆင့်,အဆင့်၊ အရည်အချင်းစံနှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5601,レンズ,レンズ,N2,မှန်ဘီလူး,မှန်ဘီလူး,မှန်ဘီလူး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+5602,ロッカー,ロッカー,N2,သော့ခတ်သေတ္တာ,သော့ခတ်သေတ္တာ,သော့ခတ်၍ ပစ္စည်းသိမ်းနိုင်သော ဗီရို,meaning_corrected,editorial_draft_v783_not_expert_verified
+5603,ロビー,ロビー,N2,လော်ဘီ,လော်ဘီ,ဧည့်ကြိုခန်းမ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5604,ローマじ,ローマじ,N2,ရိုမန်အက္ခရာ,ရိုမန်အက္ခရာ,ရိုမန်အက္ခရာ၊ ဂျပန်စကားကို လက်တင်အက္ခရာဖြင့် ရေးပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5605,ワンピース,ワンピース,N2,ဂါဝန်အရှည်တစ်ဆက်တည်း,ဂါဝန်အရှည်တစ်ဆက်တည်း,အပေါ်နှင့်အောက် တစ်ဆက်တည်းချုပ်ထားသော ဂါဝန်,meaning_corrected,editorial_draft_v783_not_expert_verified

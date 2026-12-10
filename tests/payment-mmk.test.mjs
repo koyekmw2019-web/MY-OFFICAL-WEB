@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import {randomUUID,createHmac} from 'node:crypto';
 import { PLAN_PRICE, PLAN_DAYS } from '../netlify/functions/_shared/security.mts';
 import * as fx from '../netlify/functions/_shared/payment-quote.mts';
+import {afterPaymentCommit} from '../netlify/functions/_shared/customer-email.mts';
 const now=Date.now(),secret='fixture-only-secret-not-a-production-key-123456';
 const dest=fx.readDestination(JSON.stringify({holder:'QA TEST ONLY',phone:'09000000000',number:'0000-0000-0000-0000'}));
 const signed=q=>{const payload=Buffer.from(JSON.stringify(q)).toString('base64url');return payload+'.'+createHmac('sha256',secret).update(payload).digest('base64url')};
@@ -75,7 +76,7 @@ test('actual shared admin guard fails closed for missing and malformed Identity 
 });
 function handler(p,ctx){
  const code=stripTypeScriptTypes(source(p),{mode:'strip'}).replace(/^import .*;$/gm,'').replace('export default async','globalThis.handler=async');
- const sandbox={Response,Request,Date,File,FormData,URL,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,...fx,...ctx};
+ const sandbox={Response,Request,Date,File,FormData,URL,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,afterPaymentCommit,...fx,...ctx};
  vm.createContext(sandbox);vm.runInContext(code,sandbox);return sandbox.handler;
 }
 const req=(type,body)=>new Request('https://qa.example.test/api',{method:type,body:body instanceof FormData?body:JSON.stringify(body),headers:body instanceof FormData?undefined:{'Content-Type':'application/json'}});

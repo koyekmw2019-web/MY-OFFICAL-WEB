@@ -1,0 +1,89 @@
+{
+  "batch": "dictionary-review-20261207-phase4",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 1622,
+  "phase4_candidates_inspected": 600,
+  "phase4_processed": 591,
+  "phase4_actual_runtime_meaning_changes": 522,
+  "phase4_runtime_meanings_retained": 69,
+  "phase4_legacy_meanings_retained": 0,
+  "cumulative_processed": 2213,
+  "machine_review_queue_remaining": 3563,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 2982
+    },
+    "N2": {
+      "remaining": 581
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "deferred_source_review": [
+    {
+      "index": 4380,
+      "jp": "獣医",
+      "reading": "じゅういん",
+      "reason": "獣医 standard reading is じゅうい, not supplied じゅういん; original source verification needed."
+    },
+    {
+      "index": 4480,
+      "jp": "青健",
+      "reading": "せいけん",
+      "reason": "Uncommon 青健 headword; verify intended Japanese word and sense."
+    },
+    {
+      "index": 4529,
+      "jp": "せめて",
+      "reading": "せめて",
+      "reason": "Kana せめて and Burmese minimum sense conflict with English offense; confirm source."
+    },
+    {
+      "index": 4569,
+      "jp": "卒直",
+      "reading": "そっちょく",
+      "reason": "Uncommon 卒直 spelling; verify intended source headword and conventional 率直."
+    },
+    {
+      "index": 4655,
+      "jp": "近々",
+      "reading": "ちかじか",
+      "reason": "Reading ちかじか differs from common ちかぢか, separately listed; verify source spelling."
+    },
+    {
+      "index": 4741,
+      "jp": "努める",
+      "reading": "つとめる",
+      "reason": "努める (endeavor) conflicts with English serve/work, identical to 務める source; verify intended sense."
+    },
+    {
+      "index": 4807,
+      "jp": "統計",
+      "reading": "とうけい",
+      "reason": "統計 (statistics) conflicts with English dispersion; confirm source mapping."
+    },
+    {
+      "index": 4880,
+      "jp": "傾らか",
+      "reading": "なだらか",
+      "reason": "Uncommon 傾らか spelling; confirm headword for なだらか."
+    },
+    {
+      "index": 4886,
+      "jp": "何分",
+      "reading": "なにぶん",
+      "reason": "Reading なにぶん and English how many minutes (なんぷん) are inconsistent; verify intended sense."
+    }
+  ]
+}

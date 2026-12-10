@@ -1,0 +1,599 @@
+﻿index,jp,reading,level,old_catalog_mm,old_runtime_mm,new_mm,action,translation_review_status
+1598,真相,しんそう,N1,အမှန်တရား,အမှန်တရား,ဖြစ်ရပ်တစ်ခု၏ အစစ်အမှန် အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1599,新築,しんちく,N1,ဆောက်လုပ်ရေးအသစ်,ဆောက်လုပ်ရေးအသစ်,အဆောက်အအုံအသစ် ဆောက်လုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1600,進呈,しんてい,N1,လက်ဆောင်,လက်ဆောင်,လေးစားစွာ လက်ဆောင်ပေးအပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1601,進展,しんてん,N1,တိုးတက်မှု,တိုးတက်မှု,ဖြစ်စဉ်တစ်ခု ရှေ့သို့ တိုးတက်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1602,神殿,しんでん,N1,ဘုရားကျောင်း,ဘုရားကျောင်း,နတ်ဘုရား အထွတ်အမြတ်ထားရာ ဘုရားကျောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1603,進度,しんど,N1,တိုးတက်မှု,တိုးတက်မှု,လုပ်ငန်း သို့မဟုတ် သင်ယူမှု ပြီးမြောက်တိုးတက်နေသည့် အဆင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1604,振動,しんどう,N1,တုန်ခါမှု,တုန်ခါမှု,တုန်ခါမှု,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+1605,新入生,しんにゅうせい,N1,ကျောင်းသားသစ်များ,ကျောင်းသားသစ်များ,အသစ်ဝင်ရောက်သော ကျောင်းသား၊ ကျောင်းသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1606,信任,しんにん,N1,ယုံကြည်မှု,ယုံကြည်မှု,ယုံကြည်၍ တာဝန်အပ်နှင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1607,審判,しんばん,N1,ဒိုင်လူကြီး,ဒိုင်လူကြီး,စီရင်ဆုံးဖြတ်ခြင်း၊ အားကစား ဒိုင်လူကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1608,神秘,しんぴ,N1,လျှို့ဝှက်ဆန်းကြယ်မှု,လျှို့ဝှက်ဆန်းကြယ်မှု,သာမန်အသိဖြင့် နားမလည်နိုင်သော ဆန်းကြယ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1609,辛抱,しんぼう,N1,စိတ်ရှည်ခြင်း,စိတ်ရှည်ခြင်း,စိတ်ရှည်သည်းခံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1610,真理,しんり,N1,အမှန်တရား,အမှန်တရား,အမြဲမှန်ကန်သော အမှန်တရား၊ သဘောတရား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1611,侵略,しんりゃく,N1,ကျူးကျော်မှု,ကျူးကျော်မှု,အခြားနိုင်ငံ သို့မဟုတ် နယ်မြေကို ကျူးကျော်တိုက်ခိုက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1612,診療,しんりょう,N1,ဆေးဘက်ဆိုင်ရာကုသမှု,ဆေးဘက်ဆိုင်ရာကုသမှု,ရောဂါစစ်ဆေး၍ ဆေးကုသခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1613,進路,しんろ,N1,သင်တန်း,သင်တန်း,ရှေ့ဆက်သွားမည့် လမ်းကြောင်း၊ အနာဂတ်ပညာရေး သို့မဟုတ် အသက်မွေးဝမ်းကျောင်း လမ်းကြောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1615,地方,じかた,N1,ဒေသ,ဒေသ,(ရှေးသုံး) ကျေးလက်ဒေသ၊ ကုန်းဘက်၊ ဂျပန်ရိုးရာ အကတွင် တီးမှုတ်သီဆိုသူဘက်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+1616,自我,じが,N1,အတ္တ,အတ္တ,မိမိကိုယ်ကို သိရှိသော အတ္တစိတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1617,磁器,じき,N1,ကြွေထည်,ကြွေထည်,ကြွေထည်ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1618,磁気,じき,N1,သံလိုက်အား,သံလိုက်အား,သံလိုက်ဓာတ်၊ သံလိုက်စွမ်းအား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1620,地形,じぎょう,N1,မြေပြင်,မြေပြင်,(ရှေးသုံး) မြေပြင်အနေအထား၊ အဆောက်အအုံ၏ မြေသားအုတ်မြစ် ပြင်ဆင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+1621,軸,じく,N1,ဝင်ရိုး,ဝင်ရိုး,ဝင်ရိုး၊ အဓိကဗဟိုချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1622,自己,じこ,N1,ကိုယ်တိုင်,ကိုယ်တိုင်,မိမိကိုယ်တိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1623,事項,じこう,N1,အရာဝတ္ထု,အရာဝတ္ထု,ကိစ္စရပ်၊ သတ်မှတ်အချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1624,時刻表,じこくひょう,N1,အချိန်ဇယား,အချိန်ဇယား,ရထား၊ ဘတ်စ်ကား စသည်၏ ထွက်ခွာဆိုက်ရောက် အချိန်ဇယား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1625,地獄,じごく,N1,ငရဲ,ငရဲ,ငရဲဘုံ၊ အလွန်ဆင်းရဲဒုက္ခရောက်သောအခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1626,時差,じさ,N1,အချိန်ကွာခြားချက်,အချိန်ကွာခြားချက်,အချိန်ဇုန် ကွာခြားမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1627,自在,じざい,N1,လွတ်လပ်စွာ,လွတ်လပ်စွာ,မိမိစိတ်တိုင်းကျ လွတ်လပ်စွာ ဆောင်ရွက်နိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1628,自主,じしゅ,N1,မိမိဆန္ဒဖြင့် ကိုယ်တိုင်ဆောင်ရွက်ခြင်း,မိမိဆန္ဒဖြင့် ကိုယ်တိုင်ဆောင်ရွက်ခြင်း,အခြားသူ၏ ထိန်းချုပ်မှုမရှိဘဲ မိမိဆုံးဖြတ်ချက်ဖြင့် ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1629,自首,じしゅ,N1,ကိုယ်တိုင်လာရောက် အဖမ်းခံခြင်း,ကိုယ်တိုင်လာရောက် အဖမ်းခံခြင်း,မိမိကျူးလွန်ခဲ့သည့် ပြစ်မှုကို အာဏာပိုင်ထံ ကိုယ်တိုင်လာရောက် ဝန်ခံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1630,自粛,じしゅく,N1,မိမိဆန္ဒဖြင့် ကိုယ့်ကိုယ်ကိုယ် ချုပ်တည်းခြင်း,မိမိဆန္ဒဖြင့် ကိုယ့်ကိုယ်ကိုယ် ချုပ်တည်းခြင်း,မိမိဆန္ဒဖြင့် လုပ်ဆောင်မှုကို ထိန်းသိမ်းကန့်သတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1631,辞職,じしょく,N1,ရာထူးမှနုတ်ထွက်ခြင်း,ရာထူးမှနုတ်ထွက်ခြင်း,တာဝန် သို့မဟုတ် ရာထူးမှ နုတ်ထွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1632,自信,じしん,N1,ယုံကြည်မှု,ယုံကြည်မှု,မိမိ၏ စွမ်းရည်အပေါ် ယုံကြည်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1633,事前,じぜん,N1,ကြိုတင်၊ မဖြစ်မီ,ကြိုတင်၊ မဖြစ်မီ,အဖြစ်အပျက် သို့မဟုတ် ဆောင်ရွက်မှု မတိုင်မီ၊ ကြိုတင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1634,自尊心,じそんしん,N1,ကိုယ့်ကိုယ်ကိုယ် လေးစားမှု,ကိုယ့်ကိုယ်ကိုယ် လေးစားမှု,မိမိဂုဏ်သိက္ခာအပေါ် လေးစားတန်ဖိုးထားသော စိတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1635,持続,じぞく,N1,ဆက်လက်တည်မြဲခြင်း,ဆက်လက်တည်မြဲခြင်း,ဆက်လက်တည်ရှိနေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1636,字体,じたい,N1,ဖောင့်,ဖောင့်,အက္ခရာ၏ ရေးသားပုံသဏ္ဍာန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1637,辞退,じたい,N1,လက်မခံဘဲ ငြင်းပယ်ခြင်း,လက်မခံဘဲ ငြင်းပယ်ခြင်း,ကမ်းလှမ်းချက်၊ ဖိတ်ခေါ်ချက် စသည်ကို ယဉ်ကျေးစွာ ငြင်းပယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1638,じっくり,じっくり,N1,ဂရုတစိုက်နဲ့,ဂရုတစိုက်နဲ့,အချိန်ယူ၍ စိတ်အေးလက်အေး သေချာစွာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1639,実権,じっけん,N1,တကယ့်စွမ်းအား,တကယ့်စွမ်းအား,လက်တွေ့ ဆုံးဖြတ်အုပ်ချုပ်နိုင်သော အာဏာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1640,実質,じっしつ,N1,လက်တွေ့မှာတော့,လက်တွေ့မှာတော့,အပြင်ပန်းမဟုတ်သော အမှန်တကယ် အနှစ်သာရ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1641,実践,じっせん,N1,လေ့ကျင့်ခန်း,လေ့ကျင့်ခန်း,အသိပညာ သို့မဟုတ် အယူအဆကို လက်တွေ့ကျင့်သုံးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1642,実態,じったい,N1,တကယ့်အခြေအနေ,တကယ့်အခြေအနေ,အမှန်တကယ် ဖြစ်နေသော အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1643,実費,じっぴ,N1,တကယ့်ကုန်ကျစရိတ်,တကယ့်ကုန်ကျစရိတ်,အမှန်တကယ် ကုန်ကျသော စရိတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1644,十分,じっぷん,N1,လုံလောက်သော,လုံလောက်သော,ဆယ်မိနစ် (じっぷん),meaning_corrected,editorial_draft_v783_not_expert_verified
+1645,実,じつ,N1,အသီး,အသီး,အမှန်တရား၊ အနှစ်သာရ၊ ရိုးသားမှု (じつ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1647,実情,じつじょう,N1,တကယ့်အခြေအနေ,တကယ့်အခြေအနေ,အမှန်တကယ် ကြုံတွေ့နေရသော အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1648,自転,じてん,N1,လည်ပတ်မှု,လည်ပတ်မှု,မိမိ၏ ဝင်ရိုးပေါ်တွင် လည်ပတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1649,自動詞,じどうし,N1,အသုံးမဝင်သော,အသုံးမဝင်သော,တိုက်ရိုက်ကံပုဒ် မလိုအပ်သော ကြိယာ (ဥပမာ ドアが開く)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+1650,地主,じぬし,N1,မြေပိုင်ရှင်,မြေပိုင်ရှင်,မြေယာပိုင်ရှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1651,耳鼻科,じびか,N1,နား၊ လည်ချောင်း ...,နား၊ လည်ချောင်း ...,နား၊ နှာခေါင်းနှင့် လည်ချောင်း အထူးကုဌာန (耳鼻咽喉科),meaning_corrected,editorial_draft_v783_not_expert_verified
+1652,地元,じもと,N1,ဒေသခံ,ဒေသခံ,မိမိနေထိုင်ရာ သို့မဟုတ် သက်ဆိုင်ရာ ဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1653,弱,じゃく,N1,အားနည်းသော,အားနည်းသော,အားနည်းမှု၊ သတ်မှတ်ကိန်းဂဏန်းထက် အနည်းငယ်လျော့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1654,若干,じゃっかん,N1,အနည်းငယ်,အနည်းငယ်,အနည်းငယ်၊ အချို့,meaning_corrected,editorial_draft_v783_not_expert_verified
+1655,砂利,じゃり,N1,ကျောက်စရစ်,ကျောက်စရစ်,ကျောက်စရစ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+1656,じゃん拳,じゃんけん,N1,ကျောက်စက္ကူကတ်ကြေး,ကျောက်စက္ကူကတ်ကြေး,ကျောက်တုံး၊ စက္ကူ၊ ကတ်ကြေး လက်ကစားနည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1657,住,じゅう,N1,နေထိုင်ရာ,နေထိုင်ရာ,နေထိုင်ခြင်း၊ နေအိမ်နှင့်သက်ဆိုင်သော ကန်ဂျိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1658,従業員,じゅうぎょういん,N1,ဝန်ထမ်း,ဝန်ထမ်း,လုပ်ငန်းတစ်ခုတွင် အလုပ်ခန့်ထားသော ဝန်ထမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1659,従事,じゅうじ,N1,စေ့စပ်ထားသည်,စေ့စပ်ထားသည်,အလုပ်တစ်ခု သို့မဟုတ် လုပ်ငန်းတစ်ခုတွင် ပါဝင်လုပ်ကိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1660,充実,じゅうじつ,N1,ပြည့်စုံခြင်း,ပြည့်စုံခြင်း,အကြောင်းအရာ ပြည့်စုံခြင်း၊ စိတ်ကျေနပ်ဖွယ် ပြည့်ဝခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1662,従属,じゅうぞく,N1,လက်အောက်ခံ,လက်အောက်ခံ,အခြားသူ၏ အုပ်ချုပ်မှု သို့မဟုတ် ထိန်းချုပ်မှုအောက်၌ ရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1663,絨毯,じゅうたん,N1,ကော်ဇော,ကော်ဇော,ကော်ဇော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+1664,柔軟,じゅうなん,N1,ပြောင်းလွယ်ပြင်လွယ်ရှိသော,ပြောင်းလွယ်ပြင်လွယ်ရှိသော,ပျော့ပျောင်း၍ ပြောင်းလွယ်ပြင်လွယ်ရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1665,柔軟な,じゅうなんな,N1,ပြောင်းလွယ်ပြင်လွယ်ရှိသော,ပြောင်းလွယ်ပြင်လွယ်ရှိသော,ပျော့ပျောင်းသော၊ အခြေအနေလိုက် ပြောင်းလဲနိုင်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1666,重複,じゅうふく,N1,မိတ္တူကူးခြင်း,မိတ္တူကူးခြင်း,တစ်ခုတည်းသောအရာ ထပ်နေခြင်း၊ ထပ်တူကျခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1667,重宝,じゅうほう,N1,အလွန်အသုံးဝင်သည်,အလွန်အသုံးဝင်သည်,အလွန်အသုံးဝင်၍ တန်ဖိုးထားခြင်း၊ အဖိုးတန်ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1668,従来,じゅうらい,N1,ရိုးရာ,ရိုးရာ,ယခင်ကတည်းက၊ ယခုအချိန်အထိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1669,塾,じゅく,N1,မူလတန်းကျောင်း,မူလတန်းကျောင်း,ကျောင်းပြင်ပ ဖြည့်စွက်သင်ကြားရေး သင်တန်းကျောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1670,受賞,じゅしょう,N1,ဆု,ဆု,ဆုရရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1671,樹木,じゅもく,N1,သစ်ပင်များ,သစ်ပင်များ,သစ်ပင်၊ ချုံပင်များ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1672,樹立,じゅりつ,N1,တည်ထောင်ခြင်း,တည်ထောင်ခြင်း,အဖွဲ့အစည်း သို့မဟုတ် စံချိန်သစ်ကို တည်ထောင်ဖော်ဆောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1673,準急,じゅんきゅう,N1,တစ်ဝက်အမြန်,တစ်ဝက်အမြန်,အမြန်ရထားထက် ဘူတာပိုရပ်သော တစ်ပိုင်းအမြန်ရထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1674,準じる,じゅんじる,N1,နှင့် ညီမျှသည်,နှင့် ညီမျှသည်,စံနှုန်း သို့မဟုတ် စည်းမျဉ်းနှင့်အညီ လိုက်နာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1675,準ずる,じゅんずる,N1,နှင့် ညီမျှသည်,နှင့် ညီမျှသည်,သတ်မှတ်စံနှုန်းနှင့် လိုက်လျောညီထွေ ဖြစ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1676,順応,じゅんのう,N1,လိုက်လျောညီထွေဖြစ်အောင်ပြုလုပ်ခြင်း,လိုက်လျောညီထွေဖြစ်အောင်ပြုလုပ်ခြင်း,ပတ်ဝန်းကျင် သို့မဟုတ် အခြေအနေအသစ်နှင့် လိုက်လျောညီထွေဖြစ်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1677,助,じょ,N1,ကူညီကြပါ,ကူညီကြပါ,ကူညီမှု၊ အကူ (じょ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1678,嬢,じょう,N1,အမျိုးသမီးငယ်,အမျိုးသမီးငယ်,အမျိုးသမီးငယ်၊ အမည်နောက်တွင် ယဉ်ကျေးစွာ ခေါ်သော အသုံးအနှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1679,尉,じょう,N1,ဒုဗိုလ်,ဒုဗိုလ်,ရှေးခေတ် အရာရှိဘွဲ့၊ စစ်ဘက်အရာရှိ ရာထူးအဆင့် (じょう),meaning_corrected,editorial_draft_v783_not_expert_verified
+1680,情,じょう,N1,ချစ်ခင်မှု,ချစ်ခင်မှု,ခံစားချက်၊ စာနာကြင်နာမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1681,状,じょう,N1,အခြေအနေ,အခြေအနေ,ပုံသဏ္ဍာန်၊ အခြေအနေ၊ စာရွက်စာတမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1682,上位,じょうい,N1,ထိပ်တန်း,ထိပ်တန်း,အဆင့်မြင့်ပိုင်း၊ အထက်အဆင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1683,上演,じょうえん,N1,စွမ်းဆောင်ရည်,စွမ်းဆောင်ရည်,ပြဇာတ် သို့မဟုတ် ဖျော်ဖြေပွဲကို စင်မြင့်ပေါ်တွင် တင်ဆက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1684,城下,じょうか,N1,ရဲတိုက်မြို့,ရဲတိုက်မြို့,ရဲတိုက်အနီး ပတ်ဝန်းကျင်ဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1686,上空,じょうくう,N1,အထက်ကောင်းကင်,အထက်ကောင်းကင်,နေရာတစ်ခု၏ အပေါ်ဘက် ကောင်းကင်ယံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1687,上司,じょうし,N1,သူဌေး,သူဌေး,လုပ်ငန်းခွင်တွင် မိမိထက် ရာထူးမြင့်သော အထက်အရာရှိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1688,情緒,じょうしょ,N1,စိတ်ခံစားမှု,စိတ်ခံစားမှု,စိတ်ခံစားမှု၊ ခံစားရသည့် အငွေ့အသက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1689,上昇,じょうしょう,N1,မြင့်တက်ခြင်း,မြင့်တက်ခြင်း,အပေါ်သို့ မြင့်တက်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1690,情勢,じょうせい,N1,အခြေအနေ,အခြေအနေ,လက်ရှိအခြေအနေ၊ အလားအလာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1691,情熱,じょうねつ,N1,စိတ်အားထက်သန်မှု,စိတ်အားထက်သန်မှု,စိတ်အားထက်သန်မှု၊ ပြင်းပြသော စိတ်အား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1692,丈夫,じょうふ,N1,တာရှည်ခံ,တာရှည်ခံ,ခွန်အားနှင့် ရဲရင့်မှုရှိသော အမျိုးသား၊ လူစွမ်းကောင်း (じょうふ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1693,譲歩,じょうほ,N1,လျှော့စျေး,အလျှော့ပေးခြင်း,အလျှော့ပေးခြင်း,legacy_meaning_retained,editorial_draft_v783_not_expert_verified
+1694,条約,じょうやく,N1,စာချုပ်,စာချုပ်,နိုင်ငံများကြား ချုပ်ဆိုသော တရားဝင် သဘောတူစာချုပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1695,上陸,じょうりく,N1,ဆင်းသက်ခြင်း,ဆင်းသက်ခြင်း,ရေယာဉ်မှ ကုန်းမြေပေါ်သို့ တက်ရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1696,蒸留,じょうりゅう,N1,ပေါင်းခံခြင်း,ပေါင်းခံခြင်း,အရည်ကို အငွေ့ပြု၍ ပြန်လည်အေးစေကာ ပေါင်းခံခွဲထုတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1697,除外,じょがい,N1,ဖယ်ထုတ်ခြင်း,ဖယ်ထုတ်ခြင်း,သတ်မှတ်အုပ်စု သို့မဟုတ် အကျုံးဝင်မှုမှ ဖယ်ထုတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1698,助言,じょげん,N1,အကြံဉာဏ်,အကြံဉာဏ်,အကြံဉာဏ်ပေးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1701,女史,じょし,N1,ဒေါ်။,ဒေါ်။,အမျိုးသမီးကို လေးစားစွာ ခေါ်ဝေါ်သော အသုံးအနှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1702,助動詞,じょどうし,N1,အရန်ကြိယာများ,အရန်ကြိယာများ,ကြိယာ သို့မဟုတ် အခြားစကားလုံးတွင် တွဲသုံး၍ သဒ္ဒါအဓိပ္ပာယ် ဖြည့်ပေးသော အကူကြိယာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1703,自立,じりつ,N1,လွတ်လပ်ရေး,လွတ်လပ်ရေး,သူတစ်ပါးအပေါ် မမှီခိုဘဲ ကိုယ်တိုင်ရပ်တည်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1704,人,じん,N1,လူတွေ,လူတွေ,လူ၊ လူမျိုး သို့မဟုတ် လူအုပ်စုကို ဖော်ပြသော နောက်ဆက် (じん),meaning_corrected,editorial_draft_v783_not_expert_verified
+1705,人格,じんかく,N1,ကိုယ်ရည်ကိုယ်သွေး,ကိုယ်ရည်ကိုယ်သွေး,လူတစ်ဦး၏ ကိုယ်ရည်ကိုယ်သွေး၊ အကျင့်စာရိတ္တ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1706,人材,じんざい,N1,လူ့အင်အားအရင်းအမြစ်,လူ့အင်အားအရင်းအမြစ်,လုပ်ငန်းတွင် အသုံးချနိုင်သော အရည်အချင်းရှိသူ၊ လူ့စွမ်းအားအရင်းအမြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1708,迅速な,じんそくな,N1,လျင်မြန်သော,လျင်မြန်သော,လျင်မြန်သွက်လက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1709,人体,じんたい,N1,လူ့ခန္ဓာကိုယ်,လူ့ခန္ဓာကိုယ်,လူ့ခန္ဓာကိုယ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+1710,人脈,じんみゃく,N1,ကွန်ရက်,ကွန်ရက်,အကျိုးရှိစွာ ဆက်သွယ်နိုင်သော လူမှုဆက်ဆံရေးကွန်ရက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1711,人民,じんみん,N1,လူတွေ,လူတွေ,ပြည်သူလူထု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1712,人目,じんもく,N1,အများပြည်သူ့ရှေ့မှာ,အများပြည်သူ့ရှေ့မှာ,အခြားသူများ၏ အမြင်၊ လူအများ၏ အာရုံစိုက်မှု (じんもく),meaning_corrected,editorial_draft_v783_not_expert_verified
+1713,水気,すいき,N1,အစိုဓာတ်,အစိုဓာတ်,အစိုဓာတ်၊ ရေငွေ့ (すいき၊ ရှေးဆေးပညာတွင် ရေဖျဉ်း),meaning_corrected,editorial_draft_v783_not_expert_verified
+1714,水源,すいげん,N1,ရေအရင်းအမြစ်,ရေအရင်းအမြစ်,မြစ်ချောင်းစတင်ရာ ရေအရင်းအမြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1715,遂行,すいこう,N1,အကောင်အထည်ဖော်ခြင်း,အကောင်အထည်ဖော်ခြင်း,တာဝန် သို့မဟုတ် အစီအစဉ်ကို အဆုံးတိုင် ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1716,推進,すいしん,N1,ရာထူးတိုးခြင်း,ရာထူးတိုးခြင်း,ရှေ့သို့ တွန်းပို့ခြင်း၊ လုပ်ငန်းတိုးတက်ရန် မြှင့်တင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1717,水洗,すいせん,N1,ရေဖြင့်ဆေးကြောခြင်း,ရေဖြင့်ဆေးကြောခြင်း,ရေဖြင့် ဆေးကြောခြင်း၊ ရေဆွဲစနစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1718,吹奏,すいそう,N1,လေတိုက်အဖွဲ့,လေတိုက်အဖွဲ့,လေမှုတ်တူရိယာ တီးမှုတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1719,推測,すいそく,N1,ထင်ကြေးပေးခြင်း,ခန့်မှန်းခြင်း,ခန့်မှန်းခြင်း,legacy_meaning_retained,editorial_draft_v783_not_expert_verified
+1720,水田,すいでん,N1,ဆန်စပါး,ဆန်စပါး,ရေသွင်းစိုက်ပျိုးသော စပါးခင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1721,推理,すいり,N1,ကျိုးကြောင်းဆင်ခြင်ခြင်း,ကျိုးကြောင်းဆင်ခြင်ခြင်း,အထောက်အထားများမှ ကျိုးကြောင်းဆင်ခြင်၍ ကောက်ချက်ချခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1722,数詞,すうし,N1,ဂဏန်း,ဂဏန်း,အရေအတွက် သို့မဟုတ် အစဉ်ကို ဖော်ပြသော စကားလုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1723,崇拝,すうはい,N1,ကိုးကွယ်မှု,ကိုးကွယ်မှု,ဘာသာရေးအရ ကိုးကွယ်ခြင်း၊ အလွန်လေးစားမြတ်နိုးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1724,据え付ける,すえつける,N1,တပ်ဆင်ပါ,တပ်ဆင်ပါ,စက်ပစ္စည်းကို သတ်မှတ်နေရာတွင် တပ်ဆင်ထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1725,据える,すえる,N1,တပ်ဆင်ပါ,တပ်ဆင်ပါ,သတ်မှတ်နေရာတွင် မြဲမြံစွာ ထားသည်၊ အခြေခံချသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1726,清々しい,すがすがしい,N1,လန်းဆန်းစေခြင်း,လန်းဆန်းစေခြင်း,လန်းဆန်း၍ ကြည်နူးဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1727,過ぎ,すぎ,N1,အတိတ်,အတိတ်,သတ်မှတ်အချိန် ကျော်လွန်ပြီး (နောက်ဆက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1728,救い,すくい,N1,ကယ်တင်ခြင်း,ကယ်တင်ခြင်း,ကယ်တင်မှု၊ သက်သာခွင့်၊ အားကိုးစရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1730,少なくとも,すくなくとも,N1,အနည်းဆုံးတော့,အနည်းဆုံးတော့,အနည်းဆုံးတော့,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+1731,直ぐ,すぐ,N1,ချက်ချင်း,ချက်ချင်း,ချက်ချင်း၊ မကြာမီ၊ အနီးကပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1732,健やか,すこやか,N1,ကျန်းမာသော,ကျန်းမာသော,ကျန်းမာသန်စွမ်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1733,健やかな,すこやかな,N1,ကျန်းမာရေးနဲ့ညီညွတ်တဲ့,ကျန်းမာရေးနဲ့ညီညွတ်တဲ့,ကျန်းမာသန်စွမ်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1734,濯ぐ,すすぐ,N1,ဆေးကြောခြင်း,ဆေးကြောခြင်း,ရေဖြင့် ဆေးချသည်၊ ရေဆေးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1735,進み,すすみ,N1,ဆက်လုပ်ပါ,ဆက်လုပ်ပါ,ရှေ့သို့ တိုးတက်မှု၊ တိုးတက်နှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1736,勧め,すすめ,N1,အကြံပြုထားသည်,အကြံပြုထားသည်,အကြံပြုတိုက်တွန်းချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1737,裾,すそ,N1,အနားသတ်,အနားသတ်,အဝတ်အစား၏ အောက်နား၊ တောင်ခြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1739,酸っぱい,すっぱい,N1,ချဉ်သော,ချဉ်သော,ချဉ်သော အရသာရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1740,素敵,すてき,N1,ကောင်းတယ်,ကောင်းတယ်,လှပနှစ်သက်ဖွယ်၊ အလွန်ကောင်းမွန်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1741,即ち,すなわち,N1,တစ်နည်းပြောရရင်တော့,တစ်နည်းပြောရရင်တော့,ဆိုလိုသည်မှာ၊ တစ်နည်းအားဖြင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1742,すばしこい,すばしこい,N1,အမြန်,အမြန်,လှုပ်ရှားမှု သွက်လက်လျင်မြန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1743,素早い,すばやい,N1,အမြန်,အမြန်,လျင်မြန်သွက်လက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1744,術,すべ,N1,နည်းပညာ,နည်းပညာ,နည်းလမ်း၊ လုပ်ဆောင်ရန် နည်းပရိယာယ် (すべ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1745,済ます,すます,N1,အပြီးသတ်,အပြီးသတ်,ကိစ္စတစ်ခုကို ပြီးစီးအောင် ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1746,澄ます,すます,N1,ရှင်းလင်းပါ,ရှင်းလင်းပါ,ရေကို ကြည်လင်စေသည်၊ မသိဟန် မထူးဟန် ပြုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1747,済まない,すまない,N1,တောင်းပန်ပါတယ်,တောင်းပန်ပါတယ်,တောင်းပန်ပါတယ်၊ အားနာပါတယ် (ရင်းနှီးသည့် အသုံး),meaning_corrected,editorial_draft_v783_not_expert_verified
+1748,済みません,すみません,N1,တောင်းပန်ပါတယ်,တောင်းပန်ပါတယ်,တောင်းပန်ပါတယ်၊ ခွင့်ပြုပါဦး၊ ကျေးဇူးတင်ပါတယ် (အခြေအနေလိုက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1749,速やかな,すみやかな,N1,လျင်မြန်သော,လျင်မြန်သော,နှောင့်နှေးမှုမရှိဘဲ လျင်မြန်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1750,天皇,すめらぎ,N1,ဧကရာဇ်,ဧကရာဇ်,ဂျပန်ဧကရာဇ် (すめらぎ၊ ရှေးဖတ်ပုံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1751,刷り,すり,N1,ပုံနှိပ်ပါ,ပုံနှိပ်ပါ,ပုံနှိပ်ခြင်း၊ ပုံနှိပ်ထားသည့်အကြိမ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1752,剃る,する,N1,မုတ်ဆိတ်ရိတ်ခြင်း,မုတ်ဆိတ်ရိတ်ခြင်း,မုတ်ဆိတ်၊ ဆံပင် စသည် ရိတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1753,擦れ違い,すれちがい,N1,လွတ်သွားသည်,လွတ်သွားသည်,တစ်ယောက်နှင့်တစ်ယောက် လွဲချော်သွားခြင်း၊ အမြင်မတူ၍ နားလည်မှုလွဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1755,擦れる,すれる,N1,ပွတ်တိုက်,ပွတ်တိုက်,ပွတ်တိုက်၍ ပွန်းစားသည်၊ အတွေ့အကြုံကြောင့် ရင့်ကျက်သွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1756,すんなり,すんなり,N1,ချောမွေ့စွာ,ချောမွေ့စွာ,အဟန့်အတားမရှိ ချောချောမွေ့မွေ့၊ သွယ်လျစွာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1757,随時,ずいじ,N1,မည်သည့်အချိန်တွင်မဆို,မည်သည့်အချိန်တွင်မဆို,လိုအပ်သည့်အခါတိုင်း၊ အချိန်မရွေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1758,図々しい,ずうずうしい,N1,ရိုင်းစိုင်းသော,ရိုင်းစိုင်းသော,ရှက်စိတ်အားနာစိတ်မရှိဘဲ အတင့်ရဲသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1759,ずばり,ずばり,N1,ရှင်းရှင်းပြောရရင်,ရှင်းရှင်းပြောရရင်,ဝေ့လည်ကြောင်ပတ်မလုပ်ဘဲ တည့်တည့်ပြတ်ပြတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1760,ずぶ濡れ,ずぶぬれ,N1,ရေစိမ်ထားသော,ရေစိမ်ထားသော,တစ်ကိုယ်လုံး ရေစိုရွှဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1761,ずらっと,ずらっと,N1,တစ်တန်းလုံး,တစ်တန်းလုံး,အများအပြား တစ်တန်းတည်း စီတန်းနေသောပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1762,ずるずる,ずるずる,N1,ချော်လဲလွယ်သော,ချော်လဲလွယ်သော,တရွတ်တိုက်ဆွဲသောပုံ၊ အဆုံးမသတ်ဘဲ ရက်ရှည်ဆွဲနေသောပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1763,ずれ,ずれ,N1,မညီမညာဖြစ်ခြင်း,မညီမညာဖြစ်ခြင်း,သတ်မှတ်နေရာမှ ရွေ့လျားမှု၊ ကွာဟမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1764,ずれる,ずれる,N1,အပြောင်းအလဲ,အပြောင်းအလဲ,သတ်မှတ်နေရာမှ လွဲရွေ့သည်၊ မကိုက်ညီတော့သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1765,制,せい,N1,စနစ်,စနစ်,စနစ်၊ ထိန်းချုပ်စည်းမျဉ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1766,生育,せいいく,N1,ကြီးထွားမှု,ကြီးထွားမှု,သက်ရှိများ ကြီးထွားဖွံ့ဖြိုးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1767,成果,せいか,N1,ရလဒ်များ,ရလဒ်များ,ကြိုးပမ်းဆောင်ရွက်မှုမှ ရရှိသော အောင်မြင်မှုရလဒ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1768,正解,せいかい,N1,မှန်ကန်သောအဖြေ,မှန်ကန်သောအဖြေ,မှန်ကန်သော အဖြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1769,正規,せいき,N1,ပုံမှန်,ပုံမှန်,တရားဝင်သတ်မှတ်ထားသော၊ စံနှုန်းနှင့်ကိုက်ညီသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1770,性急な,せいきゅうな,N1,အလျင်စလိုသော,အလျင်စလိုသော,အလျင်လိုလွန်း၍ စိတ်မရှည်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1771,正義,せいぎ,N1,တရားမျှတမှု,တရားမျှတမှု,တရားမျှတခြင်း၊ မှန်ကန်ဖြောင့်မတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1772,生計,せいけい,N1,နေထိုင်ခြင်း,နေထိုင်ခြင်း,အသက်မွေးဝမ်းကျောင်း၊ လူနေမှုစရိတ် ရရှိစေရေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1773,政権,せいけん,N1,အုပ်ချုပ်ရေး,အုပ်ချုပ်ရေး,နိုင်ငံကို အုပ်ချုပ်သော နိုင်ငံရေးအာဏာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1774,精巧,せいこう,N1,ပီပြင်စွာ,ပီပြင်စွာ,အသေးစိတ် တိကျကျ ကျွမ်းကျင်စွာ ပြုလုပ်ထားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1775,精巧な,せいこうな,N1,ပီပြင်စွာ,ပီပြင်စွာ,လက်ရာမြောက်၍ အသေးစိတ် တိကျသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1776,制裁,せいさい,N1,ပိတ်ဆို့မှုများ,ပိတ်ဆို့မှုများ,စည်းမျဉ်းဖောက်ဖျက်မှုအတွက် ပြစ်ဒဏ် သို့မဟုတ် အရေးယူပိတ်ဆို့မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1777,政策,せいさく,N1,မူဝါဒ,မူဝါဒ,အစိုးရ၊ အဖွဲ့အစည်း၏ လုပ်ဆောင်မည့် မူဝါဒ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1778,清算,せいさん,N1,ရှင်းလင်းခြင်း,ရှင်းလင်းခြင်း,ကြွေးမြီ၊ ငွေစာရင်း စသည်ကို အပြီးရှင်းလင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1779,星座,せいざ,N1,ကြယ်စု,ကြယ်စု,ကောင်းကင်ရှိ ကြယ်စုများ၏ သတ်မှတ်ပုံစံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1780,生死,せいし,N1,အသက်ရှင်ခြင်းနှင့် သေဆုံးခြင်း,အသက်ရှင်ခြင်းနှင့် သေဆုံးခြင်း,ရှင်ခြင်းနှင့် သေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1781,静止,せいし,N1,တိတ်ဆိတ်မှု,တိတ်ဆိတ်မှု,ရွေ့လျားမှုမရှိဘဲ ငြိမ်နေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1782,青春,せいしゅん,N1,လူငယ်,လူငယ်,လူငယ်ဘဝ၊ နုပျိုတက်ကြွသောကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1783,聖書,せいしょ,N1,သမ္မာကျမ်းစာ,သမ္မာကျမ်းစာ,ခရစ်ယာန် သမ္မာကျမ်းစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1784,誠実,せいじつ,N1,ရိုးသားမှု,ရိုးသားမှု,ရိုးသားဖြောင့်မတ်၍ စိတ်ရင်းမှန်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1785,成熟,せいじゅく,N1,အရွယ်ရောက်ပြီးသူ,အရွယ်ရောက်ပြီးသူ,ရင့်ကျက်ပြည့်ဝလာခြင်း၊ အသီးမှည့်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1786,清純,せいじゅん,N1,အပြစ်ကင်းစင်မှု,အပြစ်ကင်းစင်မှု,ဖြူစင်သန့်ရှင်း၍ အပြစ်ကင်းစင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1787,正常,せいじょう,N1,ပုံမှန်,ပုံမှန်,ပုံမှန်အခြေအနေ၊ မူမမှန်မှုမရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1788,制する,せいする,N1,ထိန်းချုပ်ခြင်း,ထိန်းချုပ်ခြင်း,ထိန်းချုပ်သည်၊ အနိုင်ယူသည်၊ တားဆီးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1789,整然,せいぜん,N1,စနစ်တကျ,စနစ်တကျ,အစီအစဉ်တကျ သပ်ရပ်စွာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1790,盛装,せいそう,N1,အလှဆင်ခြင်း,အလှဆင်ခြင်း,အကောင်းဆုံးဝတ်စုံဖြင့် ခမ်းနားစွာ ဝတ်စားဆင်ယင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1791,盛大,せいだい,N1,ကြီးကျယ်ခမ်းနားသော,ကြီးကျယ်ခမ်းနားသော,ကြီးကျယ်ခမ်းနားစွာ ကျင်းပခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1792,清濁,せいだく,N1,ကောင်းမှုနှင့် မကောင်းမှု,ကောင်းမှုနှင့် မကောင်းမှု,သန့်ရှင်းမှုနှင့် ညစ်နွမ်းမှု၊ အကောင်းနှင့် အဆိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1793,制定,せいてい,N1,ပြဋ္ဌာန်းချက်,ပြဋ္ဌာန်းချက်,ဥပဒေ သို့မဟုတ် စည်းမျဉ်း အသစ်ပြဋ္ဌာန်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1794,静的,せいてき,N1,တည်ငြိမ်သော,တည်ငြိမ်သော,ရွေ့လျားပြောင်းလဲမှု မရှိသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1795,製鉄,せいてつ,N1,သံမဏိပြုလုပ်ခြင်း,သံမဏိပြုလုပ်ခြင်း,သံရိုင်းမှ သံထုတ်လုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1796,晴天,せいてん,N1,ကောင်းကင်ကြည်လင်,ကောင်းကင်ကြည်လင်,မိုးကောင်းကင် ကြည်လင်သော ရာသီဥတု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1797,正当,せいとう,N1,တရားဝင်သော,တရားဝင်သော,တရားမျှတ၍ အကြောင်းပြချက်ခိုင်လုံသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1798,成年,せいねん,N1,အရွယ်ရောက်ပြီးသူ,အရွယ်ရောက်ပြီးသူ,ဥပဒေအရ အရွယ်ရောက်ပြီးသော ကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1799,制服,せいふく,N1,ယူနီဖောင်း,ယူနီဖောင်း,သတ်မှတ်ပုံစံတူ ဝတ်စုံ၊ ယူနီဖောင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1800,征服,せいふく,N1,အောင်နိုင်ခြင်း,အောင်နိုင်ခြင်း,အနိုင်ယူသိမ်းပိုက်ခြင်း၊ အခက်အခဲကို ကျော်လွှားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1801,製法,せいほう,N1,ထုတ်လုပ်မှုနည်းလမ်း,ထုတ်လုပ်မှုနည်းလမ်း,ပစ္စည်းထုတ်လုပ်သည့် နည်းလမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1802,精密,せいみつ,N1,တိကျမှု,တိကျမှု,အသေးစိတ်အထိ တိကျသေချာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1803,声明,せいめい,N1,ဖော်ပြချက်,ဖော်ပြချက်,သဘောထားကို အများသိရှိစေရန် တရားဝင် ထုတ်ပြန်ချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1804,姓名,せいめい,N1,အမည်နှင့် မျိုးရိုးနာမည်,အမည်နှင့် မျိုးရိုးနာမည်,မျိုးရိုးအမည်နှင့် ကိုယ်ပိုင်အမည်၊ အမည်အပြည့်အစုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1806,生理,せいり,N1,ရာသီလာခြင်း,ရာသီလာခြင်း,ကိုယ်ခန္ဓာ၏ ဇီဝလုပ်ဆောင်မှု၊ ရာသီလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1807,勢力,せいりょく,N1,အား,အား,ဩဇာအာဏာ၊ အင်အား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1808,整列,せいれつ,N1,တန်းစီသည်,တန်းစီသည်,အစီအစဉ်တကျ တန်းစီခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1810,伜,せがれ,N1,ယောက်ျားလေး,ယောက်ျားလေး,မိမိ၏ သားကို နှိမ့်ချခေါ်ဆိုသောစကား (せがれ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1811,責務,せきむ,N1,တာဝန်ဝတ္တရားများ,တာဝန်ဝတ္တရားများ,တာဝန်ယူ၍ မဖြစ်မနေ ဆောင်ရွက်ရမည့် ဝတ္တရား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1812,世辞,せじ,N1,ချီးမြှောက်ခြင်း,ချီးမြှောက်ခြင်း,သူတစ်ပါး စိတ်ကျေနပ်စေရန် ပြောသော ချီးမွမ်းစကား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1813,世帯,せたい,N1,အိမ်သုံး,အိမ်သုံး,အတူနေထိုင် စားဝတ်နေရေးမျှဝေသည့် အိမ်ထောင်စု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1814,世代,せだい,N1,မျိုးဆက်,မျိုးဆက်,အသက်အရွယ်နီးစပ်သော မျိုးဆက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1815,切開,せっかい,N1,ခွဲစိတ်မှု,ခွဲစိတ်မှု,အရာတစ်ခုကို ခွဲဖွင့်ခြင်း၊ ခွဲစိတ်ဖွင့်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1816,摂取,せっしゅ,N1,စားသုံးမှု,စားသုံးမှု,အစားအစာ၊ အာဟာရ စသည်ကို ခန္ဓာကိုယ်ထဲ ရယူသုံးစွဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1817,接触,せっしょく,N1,ဆက်သွယ်ရန်,ဆက်သွယ်ရန်,ထိတွေ့ခြင်း၊ အဆက်အသွယ်ရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1818,設置,せっち,N1,တပ်ဆင်ခြင်း,တပ်ဆင်ခြင်း,စက်ပစ္စည်းကို တပ်ဆင်ထားခြင်း၊ အဖွဲ့အစည်း ဖွဲ့စည်းထားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1819,折衷,せっちゅう,N1,ရောနှောထားသော,ရောနှောထားသော,မတူညီသော နည်းလမ်းများမှ သင့်လျော်သည့်အပိုင်းများ ပေါင်းစပ်ယူခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1820,設定,せってい,N1,ချိန်ညှိခြင်း,ချိန်ညှိခြင်း,အခြေအနေ၊ တန်ဖိုး သို့မဟုတ် စနစ်ကို သတ်မှတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1821,説得,せっとく,N1,စည်းရုံးသိမ်းသွင်းခြင်း,စည်းရုံးသိမ်းသွင်းခြင်း,အကြောင်းပြချက်ဖြင့် နားလည်လက်ခံလာအောင် စည်းရုံးပြောဆိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1822,節,せつ,N1,အပိုင်း,အပိုင်း,အဆစ်၊ စာပိုဒ်အပိုင်း၊ ကာလအခါသမယ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1823,切実,せつじつ,N1,အရေးတကြီးဖြစ်သော၊ အလွန်လိုအပ်သော,အရေးတကြီးဖြစ်သော၊ အလွန်လိုအပ်သော,အလွန်အရေးတကြီး လိုအပ်မှု၊ နက်နက်ရှိုင်းရှိုင်း ခံစားရမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1824,切実な,せつじつな,N1,အလွန်အရေးတကြီးဖြစ်သော၊ အလွန်လိုအပ်သော,အလွန်အရေးတကြီးဖြစ်သော၊ အလွန်လိုအပ်သော,အလွန်အရေးတကြီး လိုအပ်သော၊ လေးနက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1825,接続詞,せつぞくし,N1,ဆက်စပ်မှု,ဆက်စပ်မှု,စကားလုံး သို့မဟုတ် စာကြောင်းများကို ဆက်စပ်ပေးသော သမ္ဗန္ဓ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1826,切ない,せつない,N1,နာကျင်စရာ,နာကျင်စရာ,ရင်ထဲတွင် ပူဆွေးဝမ်းနည်း၍ နာကျင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1827,設立,せつりつ,N1,တည်ထောင်ခြင်း,တည်ထောင်ခြင်း,ကုမ္ပဏီ သို့မဟုတ် အဖွဲ့အစည်း တည်ထောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1828,攻め,せめ,N1,တိုက်ခိုက်ပါ,တိုက်ခိုက်ပါ,တိုက်ခိုက်မှု၊ အားကစားတွင် ထိုးစစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1829,世論,せろん,N1,အများပြည်သူ့အမြင်,အများပြည်သူ့အမြင်,လူထုသဘောထားအမြင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1830,仙,せん,N1,မသေနိုင်သော,မသေနိုင်သော,တရားကျင့်ကြံ၍ သာမန်လူထက် ထူးကဲသည်ဟု ယူဆသော ရသေ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+1831,前,せん,N1,မတိုင်မီ,မတိုင်မီ,ယခင်၊ အရင် (せん၊ ရှေ့ဆက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1832,繊維,せんい,N1,အမျှင်ဓာတ်,အမျှင်ဓာတ်,အမျှင်၊ အထည်အလိပ်ပြုလုပ်ရာ အမျှင်ပစ္စည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1833,選挙,せんきょ,N1,ရွေးကောက်ပွဲ,ရွေးကောက်ပွဲ,မဲပေး၍ ကိုယ်စားလှယ် ရွေးချယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1834,宣教,せんきょう,N1,သာသနာပြု,သာသနာပြု,ဘာသာရေးအယူဝါဒကို ဟောပြောဖြန့်ဝေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1835,宣言,せんげん,N1,ကြေငြာချက်,ကြေငြာချက်,အများသိစေရန် တရားဝင် ကြေညာချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1836,先行,せんこう,N1,ခဲ,ခဲ,အခြားအရာထက် အရင်စတင်ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1837,選考,せんこう,N1,ရွေးချယ်ခြင်း,ရွေးချယ်ခြင်း,လျှောက်ထားသူ စသည်ကို စိစစ်ရွေးချယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1838,戦災,せんさい,N1,စစ်ပွဲကြောင့် ပျက်စီးဆုံးရှုံးမှု,စစ်ပွဲကြောင့် ပျက်စီးဆုံးရှုံးမှု,စစ်ပွဲကြောင့် ဖြစ်ပေါ်သော ပျက်စီးဆုံးရှုံးမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1839,繊細な,せんさいな,N1,နူးညံ့သိမ်မွေ့သော,နူးညံ့သိမ်မွေ့သော,အသေးစိတ် သိမ်မွေ့နူးညံ့သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1840,専修,せんしゅう,N1,သီးသန့်အထူးပြုသင်ယူခြင်း,သီးသန့်အထူးပြုသင်ယူခြင်း,ဘာသာရပ်တစ်ခုကို အထူးပြု သင်ယူခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1841,選出,せんしゅつ,N1,ရွေးကောက်ပွဲ,ရွေးကောက်ပွဲ,ရွေးချယ်၍ ကိုယ်စားလှယ် သို့မဟုတ် အဖွဲ့ဝင်အဖြစ် သတ်မှတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1842,戦術,せんじゅつ,N1,နည်းဗျူဟာများ,နည်းဗျူဟာများ,စစ်ပွဲ သို့မဟုတ် ယှဉ်ပြိုင်မှုတွင် အသုံးပြုသည့် နည်းဗျူဟာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1843,潜水,せんすい,N1,ရေငုပ်ခြင်း,ရေငုပ်ခြင်း,ရေအောက်သို့ ငုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1844,先先月,せんせんげつ,N1,ပြီးခဲ့တဲ့လက,ပြီးခဲ့တဲ့လက,ပြီးခဲ့သည့်လ၏ ရှေ့တစ်လ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1845,先先週,せんせんしゅう,N1,ပြီးခဲ့သောအပတ်က,ပြီးခဲ့သောအပတ်က,ပြီးခဲ့သည့်အပတ်၏ ရှေ့တစ်ပတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1846,先代,せんだい,N1,ယခင်မျိုးဆက်,ယခင်မျိုးဆက်,ယခင်မျိုးဆက်၊ ယခင်အုပ်ချုပ်သူ သို့မဟုတ် တာဝန်ခံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1847,先だって,せんだって,N1,ယခင်က,ယခင်က,မကြာသေးမီက၊ ဟိုတစ်နေ့က,meaning_corrected,editorial_draft_v783_not_expert_verified
+1848,先着,せんちゃく,N1,စောရောက်သူဦးစားပေး,စောရောက်သူဦးစားပေး,အခြားသူများထက် အရင်ဆုံး ရောက်ရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1849,先天的,せんてんてき,N1,မွေးရာပါ,မွေးရာပါ,မွေးကတည်းက ပါလာသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1850,戦闘,せんとう,N1,တိုက်ပွဲ,တိုက်ပွဲ,တိုက်ပွဲ၊ တိုက်ခိုက်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1851,潜入,せんにゅう,N1,ထိုးဖောက်ဝင်ရောက်မှု,ထိုးဖောက်ဝင်ရောက်မှု,သတိမပြုမိစေရန် လျှို့ဝှက်ဝင်ရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1852,船舶,せんぱく,N1,သင်္ဘော,သင်္ဘော,ရေယာဉ်၊ သင်္ဘောများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1853,先方,せんぽう,N1,တစ်ဖက်ပါတီ,တစ်ဖက်ပါတီ,တစ်ဖက်မှသူ၊ ဆက်ဆံနေသော အခြားအဖွဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+1854,専用,せんよう,N1,သီးသန့်,သီးသန့်,သီးသန့်အသုံးပြုရန် သတ်မှတ်ထားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1855,占領,せんりょう,N1,သိမ်းပိုက်ခြင်း,သိမ်းပိုက်ခြင်း,နယ်မြေ သို့မဟုတ် နေရာကို သိမ်းပိုက်ထိန်းချုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1856,戦力,せんりょく,N1,စစ်ရေးအင်အား,စစ်ရေးအင်အား,တိုက်ခိုက်နိုင်စွမ်း၊ အဖွဲ့၏ ယှဉ်ပြိုင်နိုင်သော အင်အား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1857,税務署,ぜいむしょ,N1,အခွန်ရုံး,အခွန်ရုံး,အခွန်ကိစ္စ ဆောင်ရွက်သည့် အစိုးရရုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1858,是正,ぜせい,N1,ပြင်ဆင်ချက်,ပြင်ဆင်ချက်,မမှန်ကန်သော အခြေအနေကို မှန်ကန်အောင် ပြုပြင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1859,絶版,ぜっぱん,N1,ပုံနှိပ်မထုတ်တော့ပါ,ပုံနှိပ်မထုတ်တော့ပါ,စာအုပ်ကို ထပ်မံမထုတ်ဝေတော့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1860,絶望,ぜつぼう,N1,စိတ်ပျက်အားငယ်မှု,စိတ်ပျက်အားငယ်မှု,မျှော်လင့်ချက် လုံးဝဆုံးရှုံး၍ စိတ်ပျက်အားငယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1861,是非とも,ぜひとも,N1,ဘယ်လိုပဲဖြစ်ဖြစ်,ဘယ်လိုပဲဖြစ်ဖြစ်,မဖြစ်မနေ၊ မည်သို့ပင်ဖြစ်စေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1862,禅,ぜん,N1,ဇင်,ဇင်,ဇင်ဗုဒ္ဓဘာသာ၊ တရားထိုင်ကျင့်စဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1863,膳,ぜん,N1,ညစာ,ညစာ,အစားအစာ ထည့်တင်သော ဗန်း၊ ခြေထောက်ပါ ထမင်းဗန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1864,全快,ぜんかい,N1,အပြည့်အဝ ပြန်လည်ကောင်းမွန်လာခြင်း,အပြည့်အဝ ပြန်လည်ကောင်းမွန်လာခြင်း,နာမကျန်းမှုမှ အပြည့်အဝ ပြန်လည်ကျန်းမာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1865,全盛,ぜんせい,N1,၎င်း၏ အထွတ်အထိပ်တွင်,၎င်း၏ အထွတ်အထိပ်တွင်,အမြင့်ဆုံးအောင်မြင်မှု၊ အထွတ်အထိပ်ကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1866,前提,ぜんてい,N1,အခြေခံမူ,အခြေခံမူ,ဆွေးနွေးမှု သို့မဟုတ် ဆုံးဖြတ်မှုအတွက် အခြေခံထားသော အချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1867,前途,ぜんと,N1,ရှေ့က အနာဂတ်ကို,ရှေ့က အနာဂတ်ကို,ရှေ့ဆက်မည့် ဘဝလမ်းကြောင်း၊ အနာဂတ်အလားအလာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1868,全滅,ぜんめつ,N1,ဖျက်ဆီးခြင်း,ဖျက်ဆီးခြင်း,အားလုံး ပျက်စီးဆုံးရှုံးခြင်း၊ လုံးဝရှင်းလင်းပျောက်ကွယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1869,善良,ぜんりょう,N1,ကောင်းမြတ်ခြင်း,ကောင်းမြတ်ခြင်း,စိတ်နေသဘောထား ကောင်းမွန်ဖြောင့်မတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1870,前例,ぜんれい,N1,ရှေ့ပြေးနိမိတ်,ရှေ့ပြေးနိမိတ်,ယခင်က ဖြစ်ပျက်ခဲ့သော နမူနာဖြစ်ရပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1871,僧,そう,N1,ရဟန်း,ရဟန်း,ဗုဒ္ဓဘာသာ ရဟန်းတော်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1872,沿う,そう,N1,တစ်လျှောက်,တစ်လျှောက်,လမ်း၊ မြစ် စသည်တစ်လျှောက် လိုက်သွားသည်၊ အခြေခံမူနှင့်အညီ လိုက်နာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1873,添う,そう,N1,နှင့်အတူလိုက်ပါသည်,နှင့်အတူလိုက်ပါသည်,အနီးကပ်အတူရှိသည်၊ ဆန္ဒနှင့်ကိုက်ညီသည်၊ အိမ်ထောင်ဖက်ဖြစ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1874,総,そう,N1,စုစုပေါင်း,စုစုပေါင်း,အားလုံး၊ စုစုပေါင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1875,相応,そうおう,N1,သင့်လျော်သော,သင့်လျော်သော,အခြေအနေ၊ အရည်အချင်းနှင့် ကိုက်ညီသင့်လျော်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1876,総会,そうかい,N1,အထွေထွေအစည်းအဝေး,အထွေထွေအစည်းအဝေး,အဖွဲ့ဝင်အားလုံး ပါဝင်သော အထွေထွေအစည်းအဝေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1877,創刊,そうかん,N1,ဖွင့်ပွဲထုတ်ဝေမှု,ဖွင့်ပွဲထုတ်ဝေမှု,သတင်းစာ၊ မဂ္ဂဇင်း စသည်၏ ပထမစာစောင် စတင်ထုတ်ဝေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1878,送金,そうきん,N1,ငွေလွှဲခြင်း,ငွေလွှဲခြင်း,အခြားသူ သို့မဟုတ် အကောင့်သို့ ငွေလွှဲပို့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1880,総合,そうごう,N1,အလုံးစုံ,အလုံးစုံ,အပိုင်းအမျိုးမျိုးကို စုစည်းပေါင်းစပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1881,捜査,そうさ,N1,စုံစမ်းစစ်ဆေးမှု,စုံစမ်းစစ်ဆေးမှု,ရာဇဝတ်မှုနှင့်ဆိုင်သော စုံစမ်းစစ်ဆေးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1882,捜索,そうさく,N1,ရှာဖွေမှု,ရှာဖွေမှု,ပျောက်ဆုံးနေသူ သို့မဟုတ် ပစ္စည်းကို ရှာဖွေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1883,然うして,そうして,N1,ဆိုတော့,ဆိုတော့,ထို့နောက်၊ ထိုသို့လုပ်ပြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1884,装飾,そうしょく,N1,အလှဆင်ခြင်း,အလှဆင်ခြင်း,အလှဆင်ခြင်း၊ အဆင်တန်ဆာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1885,総じて,そうじて,N1,အလုံးစုံ,အလုံးစုံ,ခြုံငုံအားဖြင့်၊ ယေဘုယျအားဖြင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1886,操縦,そうじゅう,N1,လေယာဉ်မှူးလုပ်ခြင်း,လေယာဉ်မှူးလုပ်ခြင်း,ယာဉ်၊ လေယာဉ် သို့မဟုတ် စက်ကို မောင်းနှင်ထိန်းချုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1887,創造,そうぞう,N1,ဖန်တီးမှု,ဖန်တီးမှု,အသစ်အဆန်းတစ်ခု ဖန်တီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1888,壮大,そうだい,N1,ခမ်းနားထည်ဝါသော,ခမ်းနားထည်ဝါသော,အတိုင်းအတာ ကြီးမားခမ်းနားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1889,騒動,そうどう,N1,ရှုပ်ထွေးမှု,ရှုပ်ထွေးမှု,လူအများ ရုတ်ရုတ်သဲသဲဖြစ်သော ဖြစ်ရပ်၊ အငြင်းပွားမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1891,相場,そうば,N1,ဈေးကွက်ဈေးနှုန်း,ဈေးကွက်ဈေးနှုန်း,ဈေးကွက်ပေါက်ဈေး၊ ယေဘုယျတန်ဖိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1892,装備,そうび,N1,ပစ္စည်းကိရိယာများ,ပစ္စည်းကိရိယာများ,လိုအပ်သော ကိရိယာပစ္စည်းများ တပ်ဆင်ပြင်ဆင်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1893,創立,そうりつ,N1,တည်ထောင်ခြင်း,တည်ထောင်ခြင်း,ကျောင်း၊ ကုမ္ပဏီ စသည် စတင်တည်ထောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1894,添える,そえる,N1,နှင့်အတူ တာဝန်ထမ်းဆောင်ရန်,နှင့်အတူ တာဝန်ထမ်းဆောင်ရန်,အခြားအရာနှင့်အတူ ထပ်ဖြည့်ပေးသည်၊ တွဲဖက်ထည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1895,即座に,そくざに,N1,ချက်ချင်းပဲ,ချက်ချင်းပဲ,ချက်ချင်း လက်ငင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1898,束縛,そくばく,N1,ကျွန်ခံခြင်း,ကျွန်ခံခြင်း,လွတ်လပ်မှုကို ချုပ်ချယ်ကန့်သတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1899,側面,そくめん,N1,ဘေး,ဘေး,ဘေးဘက်မျက်နှာပြင်၊ အကြောင်းအရာတစ်ခု၏ ရှုထောင့်တစ်ဖက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1900,其処,そこ,N1,ဟိုမှာ,ဟိုမှာ,အဲဒီနေရာ၊ ထိုနေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1901,其処で,そこで,N1,ဒါကြောင့်,ဒါကြောင့်,ထို့ကြောင့်၊ ထိုအခြေအနေတွင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1902,損なう,そこなう,N1,ပျက်စီးမှု,ပျက်စီးမှု,ပျက်စီးထိခိုက်စေသည်၊ လုပ်ဆောင်ရန် ပျက်ကွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1903,其処ら,そこら,N1,အဲဒီနားတဝိုက်မှာ,အဲဒီနားတဝိုက်မှာ,ထိုနေရာအနီးတစ်ဝိုက်၊ ထိုမျှခန့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1904,素材,そざい,N1,ပစ္စည်း,ပစ္စည်း,ကုန်ကြမ်းပစ္စည်း၊ ဖန်တီးရေးအတွက် အခြေခံအကြောင်းအရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1905,阻止,そし,N1,ကြိုတင်ကာကွယ်ခြင်း,ကြိုတင်ကာကွယ်ခြင်း,ဆက်လက်ဖြစ်ပေါ်မလာစေရန် တားဆီးပိတ်ပင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1906,然して,そして,N1,သို့သော်,သို့သော်,ထို့နောက်၊ ထို့အပြင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1907,訴訟,そしょう,N1,တရားစွဲဆိုမှု,တရားစွဲဆိုမှု,တရားစွဲဆိုမှု,legacy_meaning_retained,editorial_draft_v783_not_expert_verified
+1908,育ち,そだち,N1,ကြီးပြင်းလာခြင်း,ကြီးပြင်းလာခြင်း,ကြီးပြင်းလာပုံ၊ မိသားစုပြုစုပျိုးထောင်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1910,其方,そちら,N1,တစ်ဖက်က,တစ်ဖက်က,ထိုဘက်၊ ထိုနေရာ၊ တစ်ဖက်မှသူ (ယဉ်ကျေးပုံစံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1911,素っ気ない,そっけない,N1,တိုတိုတုတ်တုတ်,တိုတိုတုတ်တုတ်,နွေးထွေးမှုမရှိဘဲ အေးစက်စွာ ဆက်ဆံသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1912,即刻,そっこく,N1,ချက်ချင်းပဲ,ချက်ချင်းပဲ,ချက်ချင်းလက်ငင်း၊ နှောင့်နှေးမှုမရှိဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1913,率直,そっちょく,N1,ဖရန့်ခ်,ဖရန့်ခ်,ဟန်ဆောင်ဖုံးကွယ်မှုမရှိဘဲ ပွင့်လင်းရိုးသားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1914,外方,そっぽ,N1,အပြင်ပိုင်း,အပြင်ပိုင်း,တခြားဘက်၊ မျက်နှာလွှဲထားရာဘက် (そっぽ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1915,備え付ける,そなえつける,N1,တပ်ဆင်ပါ,တပ်ဆင်ပါ,လိုအပ်သည့်နေရာတွင် အသင့်တပ်ဆင်ထားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1916,備わる,そなわる,N1,တပ်ဆင်ထားသော,တပ်ဆင်ထားသော,လိုအပ်သည့် ပစ္စည်း သို့မဟုတ် အရည်အချင်း ပါရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1917,園,その,N1,ဥယျာဉ်,ဥယျာဉ်,ဥယျာဉ်၊ စိုက်ခင်း၊ သတ်မှတ်ထားသော နေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1918,その上,そのうえ,N1,အဲဒီအပေါ်မှာ,အဲဒီအပေါ်မှာ,ထို့အပြင်၊ ထပ်မံ၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+1919,その内,そのうち,N1,နောက်ဆုံးတော့,နောက်ဆုံးတော့,မကြာမီ၊ တစ်ချိန်ချိန်တွင်၊ ထိုအရာများထဲမှ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1920,その為,そのため,N1,ထို့ကြောင့်,ထို့ကြောင့်,ထိုအကြောင်းကြောင့်၊ ထိုရည်ရွယ်ချက်အတွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1921,その外,そのほか,N1,အခြား,အခြား,ထို့အပြင် အခြားအရာများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1922,其の儘,そのまま,N1,ဖြစ်တည်နေကျအတိုင်းပါပဲ,ဖြစ်တည်နေကျအတိုင်းပါပဲ,အပြောင်းအလဲမရှိဘဲ ရှိနေသည့်အတိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1923,聳える,そびえる,N1,မြင့်မားသော,မြင့်မားသော,မားမားမတ်မတ် မြင့်တက်တည်ရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1924,素振り,そぶり,N1,လွှဲလေ့ကျင့်ခန်းများ,လွှဲလေ့ကျင့်ခန်းများ,အပြုအမူ၊ စိတ်နေသဘောထား ပေါ်လွင်သည့် ဟန်အမူအရာ (そぶり),meaning_corrected,editorial_draft_v783_not_expert_verified
+1925,素朴,そぼく,N1,ရိုးရှင်းသော,ရိုးရှင်းသော,အဆင်တန်ဆာမပါဘဲ သဘာဝကျရိုးရှင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1926,染まる,そまる,N1,ဆေးဆိုးထားသော,ဆေးဆိုးထားသော,အရောင်စွဲလာသည်၊ အတွေးအခေါ်တစ်ခု၏ လွှမ်းမိုးမှုခံရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1927,背く,そむく,N1,စိန်ခေါ်ရန်,စိန်ခေါ်ရန်,အမိန့်၊ စည်းမျဉ်း သို့မဟုတ် မျှော်လင့်ချက်ကို ဆန့်ကျင်ဖောက်ဖျက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1928,染める,そめる,N1,ဆိုးဆေး,ဆိုးဆေး,အရောင်ဆိုးသည်၊ အရောင်စွဲစေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1929,逸らす,そらす,N1,လမ်းကြောင်းပြောင်းပါ,လမ်းကြောင်းပြောင်းပါ,မျက်လုံး၊ အာရုံ သို့မဟုတ် လမ်းကြောင်းကို အခြားဘက်သို့ လွှဲသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1930,反り,そり,N1,လိမ်ကောက်ခြင်း,လိမ်ကောက်ခြင်း,ကွေးညွတ်နေသော ပုံစံ၊ အကွေးအညွတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1931,其れ,それ,N1,၎င်း,၎င်း,အဲဒါ၊ ထိုအရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1932,其れから,それから,N1,ထို့နောက်,ထို့နောက်,ထို့နောက်၊ အဲဒီနောက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1933,各々,それぞれ,N1,တစ်ခုချင်းစီ,တစ်ခုချင်းစီ,အသီးသီး၊ တစ်ဦးချင်းစီ၊ တစ်ခုချင်းစီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1934,其れで,それで,N1,ဒါကြောင့်,ဒါကြောင့်,အဲဒီအကြောင်းကြောင့်၊ ထို့ကြောင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1935,其れでは,それでは,N1,ဒါကြောင့်,ဒါကြောင့်,ဒါဆိုရင်၊ ဒါဆို,meaning_corrected,editorial_draft_v783_not_expert_verified
+1936,其れでも,それでも,N1,သော်ငြားလည်း,သော်ငြားလည်း,ဒါတောင်မှ၊ သို့တိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1937,其れ共,それとも,N1,နှစ်ခုစလုံး,နှစ်ခုစလုံး,သို့မဟုတ်၊ ဒါမှမဟုတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1938,其れに,それに,N1,ထို့အပြင်,ထို့အပြင်,ထို့အပြင်၊ အဲဒီအပြင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1939,其れ程,それほど,N1,အဲဒီလောက်,အဲဒီလောက်,ထိုမျှလောက်၊ ထိုအတိုင်းအတာအထိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1940,其れ故,それゆえ,N1,ထို့ကြောင့်,ထို့ကြောင့်,ထိုအကြောင်းကြောင့်၊ ထို့ကြောင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1941,揃い,そろい,N1,ကိုက်ညီမှု,ကိုက်ညီမှု,စုံလင်သော အတွဲအစပ်၊ တူညီပုံစံရှိမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1942,徐々,そろそろ,N1,တဖြည်းဖြည်း,တဖြည်းဖြည်း,(ရှားပါးစာရေးပုံ၊ ပုံမှန် そろそろ) ဖြည်းဖြည်းချင်း၊ အချိန်ကျရောက်ခါနီး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+1943,損失,そんしつ,N1,ဆုံးရှုံးမှု,ဆုံးရှုံးမှု,ငွေကြေး သို့မဟုတ် ပစ္စည်း ဆုံးရှုံးနစ်နာမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1944,存続,そんぞく,N1,ရှင်သန်မှု,ရှင်သန်မှု,မပျောက်ကွယ်ဘဲ ဆက်လက်တည်ရှိခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1945,沿い,ぞい,N1,တစ်လျှောက်,တစ်လျှောက်,လမ်း၊ မြစ် စသည်၏ တစ်လျှောက်တွင် (နောက်ဆက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1946,像,ぞう,N1,ရုပ်ပုံ,ရုပ်ပုံ,ရုပ်တု၊ ရုပ်ပုံ၊ ပုံရိပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1947,増強,ぞうきょう,N1,မြှင့်တင်ခြင်း,မြှင့်တင်ခြင်း,အရေအတွက်နှင့် အင်အားကို တိုးမြှင့်ခိုင်မာစေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1948,蔵相,ぞうしょう,N1,ဘဏ္ဍာရေးဝန်ကြီး,ဘဏ္ဍာရေးဝန်ကြီး,ဘဏ္ဍာရေးဝန်ကြီး (ဂျပန် ရှေးရာထူးအမည်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1950,ぞんざい,ぞんざい,N1,ဂရုမစိုက်သော,ဂရုမစိုက်သော,လေးစားဂရုစိုက်မှုမရှိဘဲ ပေါ့ပေါ့ဆဆ ပြုမူသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1951,他意,たい,N1,အခြားရည်ရွယ်ချက်များ,အခြားရည်ရွယ်ချက်များ,ပြောဆိုထားသည့် ရည်ရွယ်ချက်အပြင် အခြားဖုံးကွယ်ထားသော ရည်ရွယ်ချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1952,対応,たいおう,N1,စာပေးစာယူ,တုံ့ပြန်ဆောင်ရွက်ခြင်း,တုံ့ပြန်ဆောင်ရွက်ခြင်း,legacy_meaning_retained,editorial_draft_v783_not_expert_verified
+1953,大家,たいか,N1,အိမ်ရှင်,အိမ်ရှင်,နယ်ပယ်တစ်ခုတွင် ထူးချွန်ကျော်ကြားသော ပညာရှင်ကြီး (たいか),meaning_corrected,editorial_draft_v783_not_expert_verified
+1954,退化,たいか,N1,ယိုယွင်းပျက်စီးခြင်း,ယိုယွင်းပျက်စီးခြင်း,ယခင်ထက် ဖွံ့ဖြိုးမှု လျော့နည်းယိုယွင်းလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1955,体格,たいかく,N1,ကိုယ်ကာယ,ကိုယ်ကာယ,ခန္ဓာကိုယ် ဖွဲ့စည်းပုံ၊ ကိုယ်လုံးကိုယ်ပေါက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1956,大概,たいがい,N1,ခန့်မှန်းခြေအားဖြင့်,ခန့်မှန်းခြေအားဖြင့်,ယေဘုယျအားဖြင့်၊ အများအားဖြင့်၊ အကြမ်းဖျင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1957,退学,たいがく,N1,ကျောင်းထွက်ခဲ့ရ,ကျောင်းထွက်ခဲ့ရ,ကျောင်းမှ နုတ်ထွက်ခြင်း၊ ကျောင်းထွက်ရခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1958,大金,たいきん,N1,ငွေပမာဏများစွာ,ငွေပမာဏများစွာ,ငွေပမာဏ အများအပြား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1959,待遇,たいぐう,N1,ကုသမှု,ကုသမှု,လူတစ်ဦးအပေါ် ဆက်ဆံပုံ၊ လစာနှင့် အလုပ်အကိုင်ခံစားခွင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1960,対決,たいけつ,N1,ရင်ဆိုင်ခြင်း,ရင်ဆိုင်ခြင်း,ဆန့်ကျင်ဘက်နှစ်ဖက် ထိပ်တိုက်ရင်ဆိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1961,体験,たいけん,N1,အတွေ့အကြုံ,အတွေ့အကြုံ,ကိုယ်တိုင် လက်တွေ့ကြုံတွေ့ခံစားရသော အတွေ့အကြုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1962,対抗,たいこう,N1,အတိုက်အခံ,အတိုက်အခံ,တစ်ဖက်ကို ယှဉ်၍ တုံ့ပြန်ယှဉ်ပြိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1963,対して,たいして,N1,မတူတာကတော့,မတူတာကတော့,အပေါ်၊ နှင့်ဆန့်ကျင်၍၊ နှုန်းထားတစ်ခုလျှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1964,大衆,たいしゅう,N1,လူအုပ်ကြီး,လူအုပ်ကြီး,သာမန်ပြည်သူအများ၊ လူထု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1965,対処,たいしょ,N1,လက်ကိုင်,လက်ကိုင်,ပြဿနာ သို့မဟုတ် အခြေအနေကို လိုက်လျောညီထွေ ကိုင်တွယ်ဖြေရှင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1966,退職,たいしょく,N1,အနားယူခြင်း,အနားယူခြင်း,အလုပ်မှ ထွက်ခြင်း၊ အငြိမ်းစားယူခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1967,退治,たいじ,N1,မျိုးဖြုတ်ခြင်း,မျိုးဖြုတ်ခြင်း,အန္တရာယ်ရှိသူ သို့မဟုတ် ဖျက်ဆီးပိုးမွှားကို နှိမ်နင်းဖယ်ရှားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1968,態勢,たいせい,N1,ကိုယ်ဟန်အနေအထား,ကိုယ်ဟန်အနေအထား,လုပ်ဆောင်ရန် ပြင်ဆင်အသင့်ဖြစ်နေသော အနေအထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+1969,対談,たいだん,N1,ဆွေးနွေးချက်,ဆွေးနွေးချက်,လူနှစ်ဦး မျက်နှာချင်းဆိုင် ဆွေးနွေးပြောဆိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1970,対等,たいとう,N1,ညီမျှသော,ညီမျှသော,နှစ်ဖက် အဆင့်အတန်း တန်းတူညီမျှခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1971,滞納,たいのう,N1,ပေးဆပ်ရန် ပျက်ကွက်မှုများ,ပေးဆပ်ရန် ပျက်ကွက်မှုများ,သတ်မှတ်ရက်အမီ ပေးရမည့်ငွေ မပေးဘဲ နောက်ကျနေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1972,対比,たいひ,N1,ဆန့်ကျင်ဘက်အရောင်,ဆန့်ကျင်ဘက်အရောင်,ကွာခြားချက် ထင်ရှားစေရန် နှိုင်းယှဉ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1973,大部,たいぶ,N1,အများစု,အများစု,ပမာဏကြီးမားခြင်း၊ အစိတ်အပိုင်း အများစု၊ အတွဲကြီးပါ စာအုပ် (たいぶ),meaning_corrected,editorial_draft_v783_not_expert_verified
+1974,対辺,たいへん,N1,ဆန့်ကျင်ဘက်များ,ဆန့်ကျင်ဘက်များ,ဂျီဩမေတြီတွင် မျက်နှာချင်းဆိုင်ဘက်ခြမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1975,待望,たいぼう,N1,ကြာမြင့်စွာ စောင့်မျှော်ခဲ့ရသော,ကြာမြင့်စွာ စောင့်မျှော်ခဲ့ရသော,အချိန်ကြာမြင့်စွာ စောင့်မျှော်တောင့်တခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1976,怠慢,たいまん,N1,ပျင်းရိမှု၊ တာဝန်ပေါ့ဆမှု,ပျင်းရိမှု၊ တာဝန်ပေါ့ဆမှု,မိမိ၏ တာဝန်ကို ပျင်းရိပေါ့ဆခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1977,対面,たいめん,N1,မျက်နှာချင်းဆိုင်,မျက်နှာချင်းဆိုင်,မျက်နှာချင်းဆိုင် တွေ့ဆုံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1978,対立,たいりつ,N1,ပဋိပက္ခ,ပဋိပက္ခ,အမြင် သို့မဟုတ် အကျိုးစီးပွား မတူညီ၍ ထိပ်တိုက်ဆန့်ကျင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1979,体力,たいりょく,N1,ရုပ်ပိုင်းဆိုင်ရာ ခွန်အား,ရုပ်ပိုင်းဆိုင်ရာ ခွန်အား,ရုပ်ပိုင်းဆိုင်ရာ ခွန်အားနှင့် ခံနိုင်ရည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1980,対話,たいわ,N1,ဆွေးနွေးချက်,ဆွေးနွေးချက်,အပြန်အလှန် ဆွေးနွေးပြောဆိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1981,堪える,たえる,N1,ဝက်ဝံ,ဝက်ဝံ,သည်းခံနိုင်သည်၊ ခံနိုင်ရည်ရှိသည်၊ ထိုက်တန်သည် (たえる),meaning_corrected,editorial_draft_v783_not_expert_verified
+1982,絶える,たえる,N1,ရပ်တန့်ရန်,ရပ်တန့်ရန်,အဆက်ပြတ်သွားသည်၊ ပျောက်ကွယ်သွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1983,耐える,たえる,N1,ခံနိုင်ရည်ရှိပါစေ,ခံနိုင်ရည်ရှိပါစေ,နာကျင်မှု သို့မဟုတ် ဖိအားကို သည်းခံကြံ့ကြံ့ခံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1984,高,たか,N1,မြင့်မားသော,မြင့်မားသော,ပမာဏ၊ အရေအတွက်၊ ငွေကြေးတန်ဖိုး (残高 စသည်),meaning_corrected,editorial_draft_v783_not_expert_verified
+1985,高まる,たかまる,N1,မြင့်တက်လာခြင်း,မြင့်တက်လာခြင်း,အဆင့်၊ ပြင်းထန်မှု သို့မဟုတ် စိတ်ဝင်စားမှု မြင့်တက်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1986,多岐,たき,N1,ကွဲပြားသော,ကွဲပြားသော,အကိုင်းအခက်များသကဲ့သို့ နယ်ပယ်အမျိုးမျိုးသို့ ကျယ်ပြန့်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1987,焚火,たきび,N1,မီးပုံ,မီးပုံ,အပြင်ဘက်တွင် ထင်းမီးဖိုထားသော မီးပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1988,沢山,たくさん,N1,အများအပြား,အများအပြား,အများအပြား၊ အများကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1989,託す,たくす,N1,အပ်နှံခြင်း,အပ်နှံခြင်း,လူတစ်ဦးအား အပ်နှံသည်၊ တာဝန်လွှဲပေးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1990,逞しい,たくましい,N1,ခိုင်မာသော,ခိုင်မာသော,ခန္ဓာကိုယ် သို့မဟုတ် စိတ်ဓာတ် ကြံ့ခိုင်သန်မာသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1991,巧み,たくみ,N1,ကျွမ်းကျင်သော,ကျွမ်းကျင်သော,ကျွမ်းကျင်လိမ္မာစွာ ပြုလုပ်နိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1992,巧みな,たくみな,N1,ကျွမ်းကျင်သော,ကျွမ်းကျင်သော,ကျွမ်းကျင်လိမ္မာသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+1993,類,たぐい,N1,ကြင်နာမှု,ကြင်နာမှု,အမျိုးအစား၊ အမျိုးတူအုပ်စု (たぐい),meaning_corrected,editorial_draft_v783_not_expert_verified
+1994,丈,たけ,N1,အမြင့်,အမြင့်,အမြင့်၊ အဝတ်အစား၏ အရှည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1995,足し算,たしざん,N1,ပေါင်းခြင်း,ပေါင်းခြင်း,ပေါင်းတွက်ခြင်း၊ ပေါင်းဂဏန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1996,多数決,たすうけつ,N1,အများစုမဲ,အများစုမဲ,မဲအများစုဖြင့် ဆုံးဖြတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1997,助け,たすけ,N1,ကူညီကြပါ,ကူညီကြပါ,အကူအညီ၊ ကူညီကယ်ဆယ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+1998,携わる,たずさわる,N1,ပါဝင်ပတ်သက်ရန်,ပါဝင်ပတ်သက်ရန်,လုပ်ငန်း သို့မဟုတ် ကိစ္စတစ်ခုတွင် ပါဝင်ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1999,漂う,ただよう,N1,လွင့်မျောခြင်း,လွင့်မျောခြင်း,ရေ သို့မဟုတ် လေထဲတွင် လွင့်မျောသည်၊ အနံ့အသက် ပျံ့နှံ့သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2000,館,たち,N1,ခန်းမ,ခန်းမ,ရှေးခေတ် အုပ်စိုးသူ၏ နေအိမ်၊ ခံတပ်ငယ် (たち),meaning_corrected,editorial_draft_v783_not_expert_verified
+2001,立方,たちかた,N1,ကုဗ,ကုဗ,ဂျပန်ရိုးရာ ဖျော်ဖြေပွဲတွင် အကတင်ဆက်သူ (たちかた),meaning_corrected,editorial_draft_v783_not_expert_verified
+2002,忽ち,たちまち,N1,ချက်ချင်း,ချက်ချင်း,ရုတ်တရက်၊ တစ်ခဏအတွင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2003,立ち寄る,たちよる,N1,ရပ်တန့်ပါ,ရပ်တန့်ပါ,သွားရာလမ်းတွင် နေရာတစ်ခုသို့ ခေတ္တဝင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2004,達者,たっしゃ,N1,ကျွမ်းကျင်သော,ကျွမ်းကျင်သော,ကျွမ်းကျင်လိမ္မာခြင်း၊ ကျန်းမာသန်စွမ်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2005,達成,たっせい,N1,အောင်မြင်မှု,အောင်မြင်မှု,ရည်မှန်းချက်ကို ပြည့်မီအောင် ဆောင်ရွက်နိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2006,たった,たった,N1,သာ,သာ,သာလျှင်၊ ... လေးပဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2007,尊い,たっとい,N1,အဖိုးတန်သော,အဖိုးတန်သော,အလွန်တန်ဖိုးရှိသော၊ မြင့်မြတ်လေးစားဖွယ်ကောင်းသော (たっとい),meaning_corrected,editorial_draft_v783_not_expert_verified
+2008,貴い,たっとい,N1,အဖိုးတန်သော,အဖိုးတန်သော,တန်ဖိုးကြီးမြတ်သော၊ မြင့်မြတ်သော (たっとい),meaning_corrected,editorial_draft_v783_not_expert_verified
+2009,尊ぶ,たっとぶ,N1,လေးစားမှု,လေးစားမှု,လေးစားတန်ဖိုးထားသည် (たっとぶ),meaning_corrected,editorial_draft_v783_not_expert_verified
+2010,絶つ,たつ,N1,ဖြတ်တောက်သည်,ဖြတ်တောက်သည်,အဆက်အသွယ် သို့မဟုတ် အလေ့အထကို ဖြတ်တောက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2011,盾,たて,N1,ဒိုင်း,ဒိုင်း,တိုက်ခိုက်မှုမှ ကာကွယ်သည့် ဒိုင်း၊ အကာအကွယ်အဖြစ် အသုံးချသည့်အရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2012,立て替える,たてかえる,N1,ကြိုတင်ပေးချေရန်,ကြိုတင်ပေးချေရန်,အခြားသူကိုယ်စား ငွေကြိုတင်ပေးချေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2013,建前,たてまえ,N1,ဟန်ဆောင်မှု,ဟန်ဆောင်မှု,လူအများရှေ့တွင် ဖော်ပြသည့် တရားဝင်သဘောထား (本音 နှင့် ဆန့်ကျင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+2014,奉る,たてまつる,N1,ကမ်းလှမ်းရန်,ကမ်းလှမ်းရန်,လေးမြတ်စွာ ပူဇော်ပေးအပ်သည်၊ ရိုသေစွာ ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2015,仮令,たとえ,N1,အကယ်၍,အကယ်၍,မည်သို့ပင်ဖြစ်စေ၊ အကယ်၍ (たとえ),meaning_corrected,editorial_draft_v783_not_expert_verified
+2016,例え,たとえ,N1,ဥပမာ,ဥပမာ,ဥပမာ၊ နှိုင်းယှဉ်ဖော်ပြချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2017,他動詞,たどうし,N1,အကူးအပြောင်းကြိယာ,အကူးအပြောင်းကြိယာ,တိုက်ရိုက်ကံပုဒ် လိုအပ်သော ကြိယာ (ဥပမာ ドアを開ける)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2018,辿り着く,たどりつく,N1,ရောက်ရှိရန်,ရောက်ရှိရန်,အခက်အခဲများကို ကျော်ဖြတ်၍ နောက်ဆုံးတွင် ရောက်ရှိသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2020,掌,たなごころ,N1,ထန်းပင်,ထန်းပင်,လက်ဖဝါး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2021,楽しむ,たのしむ,N1,ပျော်ရွှင်စွာ,ပျော်ရွှင်စွာ,ပျော်ရွှင်စွာ ခံစားသည်၊ နှစ်သက်ပျော်မွေ့သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2022,頼み,たのみ,N1,တောင်းဆိုချက်,တောင်းဆိုချက်,တောင်းဆိုချက်၊ အကူအညီတောင်းခြင်း၊ အားကိုးရာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2023,煙草,たばこ,N1,ဆေးရွက်ကြီး,ဆေးရွက်ကြီး,ဆေးရွက်ကြီး၊ ဆေးလိပ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2024,度々,たびたび,N1,မကြာခဏ,မကြာခဏ,မကြာခဏ၊ အကြိမ်ကြိမ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2025,他方,たほう,N1,သို့သော်ငြားလည်း,သို့သော်ငြားလည်း,အခြားဘက်၊ အခြားတစ်ဖက်တွင်မူ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2027,給う,たまう,N1,ပေးပါ,ပေးပါ,(ရှေးသုံး၊ ရိုသေသုံး) ပေးသနားတော်မူသည်၊ ကြိယာနောက်တွင် ရိုသေမှုဖော်ပြသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2028,魂,たましい,N1,ဝိညာဉ်,ဝိညာဉ်,ဝိညာဉ်၊ စိတ်ဓာတ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2029,偶に,たまに,N1,တစ်ခါတစ်ရံ,တစ်ခါတစ်ရံ,တစ်ခါတစ်ရံ၊ ရံဖန်ရံခါ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2030,堪らない,たまらない,N1,မခံနိုင်လောက်အောင်,မခံနိုင်လောက်အောင်,မခံနိုင်လောက်အောင် ဖြစ်သည်၊ အလွန်အမင်း ခံစားရသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2031,溜まり,たまり,N1,စုဆောင်းခြင်း,စုဆောင်းခြင်း,စုဝေးရာ၊ စုပုံနေသည့်အရာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2032,賜る,たまわる,N1,ပေးအပ်ထားသော,ပေးအပ်ထားသော,(ရိုသေသုံး) လက်ခံရရှိသည်၊ ပေးအပ်တော်မူသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2033,例,ためし,N1,ဥပမာ,ဥပမာ,သာဓက၊ ဖြစ်ခဲ့ဖူးသည့်အမှု၊ ထုံးစံ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2034,躊躇う,ためらう,N1,တွန့်ဆုတ်,တွန့်ဆုတ်,တွန့်ဆုတ်သည်၊ ဆုံးဖြတ်ရန် ဝေခွဲမရဖြစ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2036,容易い,たやすい,N1,လွယ်ကူသော,လွယ်ကူသော,လွယ်ကူသည်၊ မခက်ခဲသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2037,多様,たよう,N1,ကွဲပြားသော,ကွဲပြားသော,အမျိုးအစားစုံလင်သော၊ အမျိုးမျိုးကွဲပြားသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2038,弛み,たるみ,N1,လျော့ရဲခြင်း,လျော့ရဲခြင်း,လျော့ရဲနေခြင်း၊ တင်းရင်းမှု လျော့နည်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2039,弛む,たるむ,N1,ဖြေလျှော့ပါ,ဖြေလျှော့ပါ,လျော့ရဲလာသည်၊ စိတ်လျော့သွားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2040,誰,たれ,N1,ကမ္ဘာ့ကျန်းမာရေးအဖွဲ့,ကမ္ဘာ့ကျန်းမာရေးအဖွဲ့,(ရှေးသုံး) ဘယ်သူ၊ မည်သူ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2041,垂れる,たれる,N1,ညှိုးငယ်ခြင်း,ညှိုးငယ်ခြင်း,တွဲလောင်းကျသည်၊ အရည်တစက်စက် ကျသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2042,反,たん,N1,ဆန့်ကျင်ဘက်,ဆန့်ကျင်ဘက်,ဂျပန်ရိုးရာ အထည်အလျား သို့မဟုတ် မြေဧရိယာတိုင်းတာယူနစ် (မြေ ၁反 ≈ ၉၉၂ စတုရန်းမီတာ)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2043,歎,たん,N1,ဝမ်းနည်းပူဆွေးမှု,ဝမ်းနည်းပူဆွေးမှု,ဝမ်းနည်းမြည်တမ်းခြင်း၊ သက်ပြင်းချခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2044,単一,たんいつ,N1,တစ်ကိုယ်တည်း,တစ်ကိုယ်တည်း,တစ်မျိုးတည်း၊ တစ်ခုတည်းဖြစ်သော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2045,担架,たんか,N1,ထမ်းစင်,ထမ်းစင်,လူနာသယ်ဆောင်သည့် ထမ်းစင်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2046,短歌,たんか,N1,တန်ကာ,တန်ကာ,၅-၇-၅-၇-၇ အသံစုဖြင့် ဖွဲ့စည်းသည့် ဂျပန်ရိုးရာ ကဗျာတို။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2047,短気,たんき,N1,စိတ်တိုခြင်း,စိတ်တိုခြင်း,စိတ်တိုလွယ်ခြင်း၊ စိတ်မရှည်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2048,探検,たんけん,N1,စူးစမ်းလေ့လာရေးခရီး,စူးစမ်းလေ့လာရေးခရီး,မသိသေးသော နေရာများကို စူးစမ်းရှာဖွေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2049,短縮,たんしゅく,N1,တိုစေခြင်း,တိုစေခြင်း,အချိန်၊ အလျား စသည်ကို တိုတောင်းစေခြင်း၊ လျှော့ချခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2050,箪笥,たんす,N1,ဗီရို,ဗီရို,အဝတ်အစားသိမ်းရန် အံဆွဲပါ ဗီရို။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2051,炭素,たんそ,N1,ကာဗွန်,ကာဗွန်,ကာဗွန် ဒြပ်စင် (C)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2052,短大,たんだい,N1,ဂျူနီယာကောလိပ်,ဂျူနီယာကောလိပ်,ကာလတို တက္ကသိုလ် (ပုံမှန်အားဖြင့် ၂ နှစ်)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2053,探知,たんち,N1,ထောက်လှမ်းခြင်း,ထောက်လှမ်းခြင်း,အရာတစ်ခု၏ တည်ရှိမှု၊ တည်နေရာကို စုံစမ်းထောက်လှမ်း သိရှိခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2054,単調,たんちょう,N1,ပျင်းစရာကောင်းသော,ပျင်းစရာကောင်းသော,အပြောင်းအလဲမရှိဘဲ တစ်ပုံစံတည်း ဖြစ်နေသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2055,単独,たんどく,N1,တစ်ကိုယ်တော်,တစ်ကိုယ်တော်,တစ်ဦးတည်း၊ သီးခြား လုပ်ဆောင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2056,丹念な,たんねんな,N1,စေ့စပ်သေချာသော,စေ့စပ်သေချာသော,စေ့စပ်သေချာပြီး ဂရုတစိုက် လုပ်ဆောင်သော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2057,短波,たんぱ,N1,လှိုင်းတို,လှိုင်းတို,လှိုင်းတို ရေဒီယိုလှိုင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2058,蛋白質,たんぱくしつ,N1,ပရိုတင်း,ပရိုတင်း,ပရိုတင်းဓာတ်၊ အသားဓာတ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2059,第,だい,N1,ထို,ထို,အစဉ်နံပါတ် ဖော်ပြသည့် ရှေ့ဆက်စကားလုံး (ဥပမာ 第三：တတိယ)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2060,大胆,だいたん,N1,ရဲရင့်သော,ရဲရင့်သော,ရဲရင့်သော၊ ရဲရဲဝံ့ဝံ့ ပြုမူသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2061,台無し,だいなし,N1,ပျက်စီးခြင်း,ပျက်စီးခြင်း,ပျက်စီးသွားခြင်း၊ ကြိုးစားထားသမျှ အချည်းနှီးဖြစ်သွားခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2062,代弁,だいべん,N1,သူတစ်ပါးကိုယ်စား ပြောဆိုခြင်း,သူတစ်ပါးကိုယ်စား ပြောဆိုခြင်း,သူတစ်ပါးကိုယ်စား ပြောဆိုပေးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2063,大便,だいべん,N1,ထိုင်ခုံ,ထိုင်ခုံ,မစင်၊ ဝမ်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2064,台本,だいほん,N1,ဇာတ်ညွှန်း,ဇာတ်ညွှန်း,ဇာတ်ညွှန်း၊ ပြောဆိုရမည့် စကားများပါသော စာသား။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2065,代用,だいよう,N1,အစားထိုး,အစားထိုး,အစားထိုးအသုံးပြုခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2066,打開,だかい,N1,အောင်မြင်မှု,အောင်မြင်မှု,အခက်အခဲ သို့မဟုတ် ပိတ်ဆို့နေသော အခြေအနေကို ဖြေရှင်းကျော်လွှားခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2067,妥協,だきょう,N1,ညှိနှိုင်းမှု,ညှိနှိုင်းမှု,နှစ်ဖက် အလျှော့ပေး၍ သဘောတူညီခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2068,丈,だけ,N1,အမြင့်,အမြင့်,သာ၊ သလောက်၊ အတိုင်းအတာအထိ (ပုံမှန်စာရေးပုံ だけ)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2069,妥結,だけつ,N1,အခြေချနေထိုင်မှု,အခြေချနေထိုင်မှု,ညှိနှိုင်းဆွေးနွေးပြီး သဘောတူညီချက်ရရှိခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2070,打撃,だげき,N1,ရိုက်ခြင်း,ရိုက်ခြင်း,ထိခိုက်နစ်နာမှု၊ ပြင်းထန်သော ထိုးနှက်ချက်၊ ဘေ့စ်ဘောရိုက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2071,駄作,ださく,N1,မကောင်းတဲ့အလုပ်,မကောင်းတဲ့အလုပ်,အရည်အသွေးနိမ့်သော ဖန်တီးလက်ရာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2072,脱出,だっしゅつ,N1,လွတ်မြောက်ရာ,လွတ်မြောက်ရာ,အန္တရာယ်ရှိသော နေရာမှ ထွက်ပြေးလွတ်မြောက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2073,脱する,だっする,N1,လွတ်မြောက်ရာ,လွတ်မြောက်ရာ,အန္တရာယ်၊ အခြေအနေတစ်ခုမှ လွတ်မြောက်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2074,脱退,だったい,N1,ငွေထုတ်ယူခြင်း,ငွေထုတ်ယူခြင်း,အဖွဲ့အစည်းမှ နုတ်ထွက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2075,だぶだぶ,だぶだぶ,N1,အိတ်ကြီး,အိတ်ကြီး,အဝတ်အစား စသည် ကျယ်လွန်း၍ ပွယောင်းနေသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2076,騙す,だます,N1,လှည့်စား,လှည့်စား,လိမ်လည်လှည့်ဖြားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2077,だらけ,だらけ,N1,အပြည့်,အပြည့်,မကောင်းသောအရာများဖြင့် ပြည့်နှက်နေခြင်း (ဥပမာ 間違いだらけ)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2078,怠い,だるい,N1,ပျင်းရိငြီးငွေ့ခြင်း,ပျင်းရိငြီးငွေ့ခြင်း,ကိုယ်လက်လေးလံ နုံးချည့်နေသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2079,壇,だん,N1,ယဇ်ပလ္လင်,ယဇ်ပလ္လင်,မြင့်တင်ထားသော စင်မြင့်၊ ဟောပြောစင်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2080,団結,だんけつ,N1,စည်းလုံးညီညွတ်မှု,စည်းလုံးညီညွတ်မှု,စည်းလုံးညီညွတ်စွာ ပူးပေါင်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2081,断言,だんげん,N1,အခိုင်အမာပြောဆိုသော,အခိုင်အမာပြောဆိုသော,သေချာပြတ်သားစွာ အခိုင်အမာ ပြောဆိုခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2082,断然,だんぜん,N1,သေချာပေါက်,သေချာပေါက်,ပြတ်ပြတ်သားသား၊ သိသိသာသာ သာလွန်စွာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2083,段々,だんだん,N1,တဖြည်းဖြည်းနဲ့,တဖြည်းဖြည်းနဲ့,တဖြည်းဖြည်း၊ အဆင့်ဆင့်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2084,旦那,だんな,N1,ခင်ပွန်း,ခင်ပွန်း,ခင်ပွန်း၊ အိမ်ရှင် သို့မဟုတ် သခင် (စကားပြောသုံး)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2085,断念,だんねん,N1,လက်လျှော့ခြင်း,လက်လျှော့ခြင်း,မျှော်လင့်ချက်၊ အကြံအစည်ကို စွန့်လွှတ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2086,断面,だんめん,N1,ထောင်လိုက်ဖြတ်ပိုင်းပုံ,ထောင်လိုက်ဖြတ်ပိုင်းပုံ,ဖြတ်ထားသော မျက်နှာပြင်၊ ဖြတ်ပိုင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2087,弾力,だんりょく,N1,ပျော့ပြောင်းမှု,ပျော့ပြောင်းမှု,ဖိအားပျောက်လျှင် ပြန်ကန်နိုင်စွမ်း၊ အခြေအနေနှင့်အညီ ပြောင်းလဲနိုင်စွမ်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2088,治安,ちあん,N1,အများပြည်သူ ငြိမ်ဝပ်ပိပြားရေး,အများပြည်သူ ငြိမ်ဝပ်ပိပြားရေး,အများပြည်သူ လုံခြုံရေးနှင့် ရပ်ရွာငြိမ်ဝပ်ပိပြားမှု။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2089,近付く,ちかづく,N1,ချဉ်းကပ်မှု,ချဉ်းကပ်မှု,နီးကပ်လာသည်၊ ရင်းနှီးလာသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2091,違える,ちがえる,N1,ကွဲပြားဖို့,ကွဲပြားဖို့,မှားယွင်းစေသည်၊ မတူအောင် ပြုလုပ်သည်၊ ကတိဖျက်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2092,契る,ちぎる,N1,ကတိ,ကတိ,သစ္စာကတိပြုသည်၊ ချစ်ရေးနှောင်ကြိုးဖွဲ့သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2093,畜産,ちくさん,N1,မွေးမြူရေးတိရစ္ဆာန်များ,မွေးမြူရေးတိရစ္ဆာန်များ,တိရစ္ဆာန်မွေးမြူရေးလုပ်ငန်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2094,畜生,ちくしょう,N1,တိရစ္ဆာန်၊ (ဆဲဆိုသံ) သောက်ကျိုးနည်း,တိရစ္ဆာန်၊ (ဆဲဆိုသံ) သောက်ကျိုးနည်း,တိရစ္ဆာန်၊ (ဆဲဆိုသံ) သောက်ကျိုးနည်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2095,蓄積,ちくせき,N1,စုဆောင်းခြင်း,စုဆောင်းခြင်း,အရာဝတ္ထု၊ အတွေ့အကြုံ၊ အသိပညာ စသည် တဖြည်းဖြည်း စုဆောင်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2096,知性,ちせい,N1,ဉာဏ်ရည်,ဉာဏ်ရည်,အသိဉာဏ်ဖြင့် စဉ်းစားဆင်ခြင်နိုင်စွမ်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2097,乳,ちち,N1,နို့,နို့,နို့၊ ရင်သား။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2098,父母,ちちはは,N1,မိဘ,မိဘ,အဖေနှင့် အမေ၊ မိဘ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2099,縮まる,ちぢまる,N1,ကျုံ့သွားခြင်း,ကျုံ့သွားခြင်း,ကျုံ့သွားသည်၊ အကွာအဝေး သို့မဟုတ် ကွာဟချက် လျော့နည်းလာသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2100,窒息,ちっそく,N1,အသက်ရှူကြပ်ခြင်း,အသက်ရှူကြပ်ခြင်း,အသက်ရှူမရဘဲ အသက်ရှူကျပ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2101,些とも,ちっとも,N1,နည်းနည်းလေးတောင် မဟုတ်ဘူး,နည်းနည်းလေးတောင် မဟုတ်ဘူး,နည်းနည်းလေးမျှပင် မ… (အငြင်းကြိယာနှင့် တွဲသုံး)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2103,知的,ちてき,N1,ဉာဏ်ရည်ဉာဏ်သွေး,ဉာဏ်ရည်ဉာဏ်သွေး,အသိဉာဏ်ဆိုင်ရာ၊ အသိဉာဏ်ကြွယ်ဝသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2104,着,ちゃく,N1,ရောက်ရှိခြင်း,ရောက်ရှိခြင်း,ရောက်ရှိမှု၊ ဝတ်စုံရေတွက်ရာ သို့မဟုတ် ပြိုင်ပွဲအဆင့် ဖော်ပြရာတွင် သုံးသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2105,著,ちゃく,N1,စာရေးသူ,စာရေးသူ,着 ၏ ရှေးသုံးစာရေးပုံ၊ ရောက်ရှိမှု၊ ဝတ်ဆင်မှုဆိုင်ရာ ရေတွက်ပုံ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2106,着手,ちゃくしゅ,N1,စတင်ပါ,စတင်ပါ,အလုပ်တစ်ခုကို စတင်ကိုင်တွယ် လုပ်ဆောင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2107,着色,ちゃくしょく,N1,အရောင်ခြယ်ခြင်း,အရောင်ခြယ်ခြင်း,အရောင်ထည့်ခြင်း၊ အရောင်ခြယ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2108,着席,ちゃくせき,N1,ထိုင်ပြီး,ထိုင်ပြီး,မိမိထိုင်ခုံတွင် ဝင်ထိုင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2109,着目,ちゃくもく,N1,အာရုံစူးစိုက်မှု,အာရုံစူးစိုက်မှု,အချက်တစ်ခုကို အထူးအာရုံစိုက် သတိပြုခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2110,着陸,ちゃくりく,N1,ဆင်းသက်ခြင်း,ဆင်းသက်ခြင်း,လေယာဉ် စသည် မြေပြင်ပေါ်သို့ ဆင်းသက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2111,着工,ちゃっこう,N1,ဆောက်လုပ်ရေးစတင်ခဲ့သည်,ဆောက်လုပ်ရေးစတင်ခဲ့သည်,ဆောက်လုပ်ရေးလုပ်ငန်း စတင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2112,茶の間,ちゃのま,N1,ဧည့်ခန်း,ဧည့်ခန်း,မိသားစု အတူထိုင်စားသောက်၍ အနားယူသည့် ဂျပန်အိမ်တွင်းခန်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2113,茶の湯,ちゃのゆ,N1,လက်ဖက်ရည်ပွဲ,လက်ဖက်ရည်ပွဲ,ဂျပန်ရိုးရာ လက်ဖက်ရည်ဖျော်ဧည့်ခံသည့် အနုပညာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2114,ちやほや,ちやほや,N1,ချော့မော့ခြင်း,ချော့မော့ခြင်း,အလွန်အမင်း ချော့မော့အလိုလိုက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2115,昼間,ちゅうかん,N1,နေ့ခင်းဘက်,နေ့ခင်းဘက်,နေ့ခင်းဘက်၊ နေ့အချိန်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2116,宙返り,ちゅうがえり,N1,ကျွမ်းထိုးခြင်း,ကျွမ်းထိုးခြင်း,လေထဲတွင် ခန္ဓာကိုယ်တစ်ပတ် လည်၍ ကျွမ်းထိုးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2117,中継,ちゅうけい,N1,ရီလေး,ရီလေး,တစ်ဆင့်လွှင့်ခြင်း၊ ကြားမှ ချိတ်ဆက်ပေးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2118,忠告,ちゅうこく,N1,အကြံဉာဏ်,အကြံဉာဏ်,အမှားမဖြစ်စေရန် သတိပေး အကြံပေးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2119,中指,ちゅうし,N1,လက်ခလယ်,လက်ခလယ်,လက်ခလယ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2120,中傷,ちゅうしょう,N1,အသရေဖျက်မှု,အသရေဖျက်မှု,မကောင်းပြောဆို၍ သူတစ်ပါး၏ ဂုဏ်သိက္ခာကို ထိခိုက်စေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2121,忠実,ちゅうじつ,N1,သစ္စာရှိ,သစ္စာရှိ,သစ္စာရှိသော၊ မူရင်းအတိုင်း တိကျစွာ လိုက်နာသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2122,中枢,ちゅうすう,N1,အလယ်ဗဟို,အလယ်ဗဟို,ဗဟိုချက်၊ အဓိက ထိန်းချုပ်ရာ အစိတ်အပိုင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2123,抽選,ちゅうせん,N1,ထီ,ထီ,မဲနှိုက်ရွေးချယ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2124,中断,ちゅうだん,N1,အနှောင့်အယှက်,အနှောင့်အယှက်,လုပ်ဆောင်နေသည့်အရာကို လမ်းခုလတ်တွင် ခေတ္တရပ်ဆိုင်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2125,中腹,ちゅうっぱら,N1,အလယ်အလတ် ဆင်ခြေလျှော,အလယ်အလတ် ဆင်ခြေလျှော,(ရှေးသုံး) စိတ်တိုဒေါသထွက်နေခြင်း (အများသုံးစာရေးပုံ 中っ腹)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2126,中毒,ちゅうどく,N1,စွဲလမ်းမှု,စွဲလမ်းမှု,အဆိပ်သင့်ခြင်း၊ ဆေးဝါး သို့မဟုတ် အလေ့အထတစ်ခုကို စွဲလမ်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2127,仲人,ちゅうにん,N1,အောင်သွယ်ပေးသူ,အောင်သွယ်ပေးသူ,အိမ်ထောင်ရေး အောင်သွယ်ပေးသူ (ပုံမှန်ဖတ်ပုံ なこうど)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2128,昼飯,ちゅうはん,N1,နေ့လည်စာ,နေ့လည်စာ,နေ့လယ်စာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2129,中立,ちゅうりつ,N1,ကြားနေ,ကြားနေ,မည်သည့်ဘက်မှ မလိုက်ဘဲ ကြားနေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2130,中和,ちゅうわ,N1,ကြားနေအောင်ပြုလုပ်ခြင်း,ကြားနေအောင်ပြုလုပ်ခြင်း,အက်ဆစ်နှင့် ဘေ့စ်တို့၏ ဓာတ်ပြယ်ခြင်း၊ ဆန့်ကျင်ဘက်သက်ရောက်မှုများကို ပြေပျောက်စေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2131,庁,ちょう,N1,အေဂျင်စီ,အေဂျင်စီ,အစိုးရဌာန၊ အုပ်ချုပ်ရေးအဖွဲ့အစည်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2132,腸,ちょう,N1,အူလမ်းကြောင်း,အူလမ်းကြောင်း,အူ၊ အူလမ်းကြောင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2133,蝶,ちょう,N1,လိပ်ပြာ,လိပ်ပြာ,လိပ်ပြာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2134,超,ちょう,N1,စူပါ,စူပါ,သတ်မှတ်ထားသည်ထက် ကျော်လွန်သော၊ အလွန်အမင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2135,調印,ちょういん,N1,လက်မှတ်ထိုးခြင်း,လက်မှတ်ထိုးခြင်း,သဘောတူစာချုပ် စသည်တွင် တရားဝင် လက်မှတ်ရေးထိုးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2136,聴覚,ちょうかく,N1,ကြားနာခြင်း,ကြားနာခြင်း,အသံကြားနိုင်သည့် အာရုံ၊ အကြားအာရုံ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2137,長官,ちょうかん,N1,ဒါရိုက်တာ,ဒါရိုက်တာ,အစိုးရဌာနကြီး၏ အကြီးအကဲ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2138,聴講,ちょうこう,N1,ဟောပြောပွဲများတက်ရောက်ခြင်း,ဟောပြောပွဲများတက်ရောက်ခြင်း,သင်ခန်းစာ၊ ဟောပြောချက်ကို တက်ရောက်နားထောင်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2140,聴診器,ちょうしんき,N1,နားကြပ်,နားကြပ်,နှလုံးခုန်သံနှင့် အဆုတ်အသံ စသည်ကို နားထောင်စစ်ဆေးသည့် ဆရာဝန်သုံး ကိရိယာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2141,挑戦,ちょうせん,N1,စိန်ခေါ်မှု,စိန်ခေါ်မှု,စိန်ခေါ်ခြင်း၊ ခက်ခဲသည့်အရာကို စမ်းသပ်ကြိုးစားခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2142,長大,ちょうだい,N1,အရွယ်အစားရှည်,အရွယ်အစားရှည်,အလွန်ရှည်လျားကြီးမားသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2143,調停,ちょうてい,N1,ခုံသမာဓိဖြင့် စီရင်ဆုံးဖြတ်ခြင်း,ခုံသမာဓိဖြင့် စီရင်ဆုံးဖြတ်ခြင်း,အငြင်းပွားနေသော နှစ်ဖက်ကြား ဝင်ရောက်ညှိနှိုင်းပေးခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2144,恰度,ちょうど,N1,တရားဝင်မှု,တရားဝင်မှု,အတိအကျ၊ ကွက်တိ၊ သင့်တော်ရုံ (ပုံမှန်စာရေးပုံ ちょうど)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2145,長編,ちょうへん,N1,ဇာတ်ကားကြီး,ဇာတ်ကားကြီး,ရှည်လျားသော ဝတ္ထု၊ ရုပ်ရှင် စသည့် လက်ရာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2146,重宝,ちょうほう,N1,အလွန်အသုံးဝင်သည်,အလွန်အသုံးဝင်သည်,အလွန်အသုံးဝင်၍ တန်ဖိုးထားအသုံးပြုခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2147,丁目,ちょうめ,N1,ပိတ်ဆို့,ပိတ်ဆို့,ဂျပန်လိပ်စာတွင် မြို့ရပ်ကွက်၏ အပိုင်းခွဲကို ဖော်ပြသည့် ယူနစ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2148,調理,ちょうり,N1,ချက်ပြုတ်ခြင်း,ချက်ပြုတ်ခြင်း,အစားအသောက် ပြင်ဆင်ချက်ပြုတ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2149,調和,ちょうわ,N1,သဟဇာတဖြစ်မှု,သဟဇာတဖြစ်မှု,အစိတ်အပိုင်းများ လိုက်ဖက်ညီညာခြင်း၊ သဟဇာတဖြစ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2150,ちょくちょく,ちょくちょく,N1,မကြာခဏ,မကြာခဏ,ခဏခဏ၊ မကြာခဏ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2151,直面,ちょくめん,N1,မျက်နှာ,မျက်နှာ,ပြဿနာ သို့မဟုတ် အခြေအနေတစ်ခုနှင့် တိုက်ရိုက်ရင်ဆိုင်ရခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2152,著書,ちょしょ,N1,စာအုပ်,စာအုပ်,စာရေးသူ ရေးသားထုတ်ဝေထားသော စာအုပ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2153,貯蓄,ちょちく,N1,ငွေစုခြင်း,ငွေစုခြင်း,ငွေကြေး၊ ပိုင်ဆိုင်မှုများ စုဆောင်းထားခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2154,直感,ちょっかん,N1,အာရုံခံစားမှု,အာရုံခံစားမှု,အကြောင်းပြချက် မစဉ်းစားမီ ပင်ကိုအာရုံဖြင့် ခံစားသိရှိခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2155,一寸,ちょっと,N1,တစ်လက်မ,တစ်လက်မ,နည်းနည်း၊ ခဏလေး၊ အနည်းငယ် (ပုံမှန်စာရေးပုံ ちょっと)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2158,塵取り,ちりとり,N1,ဖုန်စုပ်ခွက်,ဖုန်စုပ်ခွက်,လှည်းထားသော အမှိုက်များကို ခပ်ယူသည့် ခွက်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2159,治療,ちりょう,N1,ကုသမှု,ကုသမှု,ရောဂါ၊ ဒဏ်ရာကို ကုသခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2160,賃金,ちんぎん,N1,လုပ်ခလစာ,လုပ်ခလစာ,လုပ်အားအတွက် ရရှိသည့် လုပ်ခလစာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2161,沈殿,ちんでん,N1,မိုးရွာသွန်းမှု,မိုးရွာသွန်းမှု,အရည်ထဲရှိ အမှုန်များ အောက်ခြေ၌ အနည်ထိုင်ခြင်း၊ အနည်ကျခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2162,沈没,ちんぼつ,N1,နစ်မြုပ်ခြင်း,နစ်မြုပ်ခြင်း,သင်္ဘော စသည် ရေထဲ နစ်မြုပ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2163,沈黙,ちんもく,N1,တိတ်ဆိတ်ခြင်း,တိတ်ဆိတ်ခြင်း,စကားမပြောဘဲ တိတ်ဆိတ်နေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2164,陳列,ちんれつ,N1,ပြသမှု,ပြသမှု,ပစ္စည်းများကို စီတန်းခင်းကျင်း ပြသခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2165,追及,ついきゅう,N1,လိုက်လံရှာဖွေခြင်း,လိုက်လံရှာဖွေခြင်း,အမှား၊ တာဝန်၊ အပြစ် စသည်ကို နောက်ဆုံးအထိ စုံစမ်းဖော်ထုတ် မေးမြန်းခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2166,追跡,ついせき,N1,ခြေရာခံခြင်း,ခြေရာခံခြင်း,နောက်ယောင်ခံလိုက်ခြင်း၊ ခြေရာခံခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2167,次いで,ついで,N1,နောက်တစ်ခု,နောက်တစ်ခု,ထို့နောက်၊ ဆက်လက်၍၊ နောက်တစ်ဆင့်အနေဖြင့်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2168,追放,ついほう,N1,ပြည်နှင်ဒဏ်ပေးခြင်း,ပြည်နှင်ဒဏ်ပေးခြင်း,နေရာ၊ အဖွဲ့အစည်း သို့မဟုတ် နိုင်ငံမှ နှင်ထုတ်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2169,費やす,ついやす,N1,သုံးစွဲ,သုံးစွဲ,ငွေ၊ အချိန်၊ အားထုတ်မှုတို့ကို သုံးစွဲသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2170,墜落,ついらく,N1,ပျက်ကျမှု,ပျက်ကျမှု,မြင့်သောနေရာမှ ပြုတ်ကျခြင်း၊ လေယာဉ် ပျက်ကျခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2171,通,つう,N1,အထွေထွေ,အထွေထွေ,နယ်ပယ်တစ်ခုတွင် ကျွမ်းကျင်သိနားလည်သူ၊ စာနှင့် စာရွက်စာတမ်း ရေတွက်ရာ သုံးသည့်စကားလုံး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2172,痛感,つうかん,N1,လေးလေးနက်နက် ခံစားမိတယ်,လေးလေးနက်နက် ခံစားမိတယ်,လေးလေးနက်နက် ခံစားသဘောပေါက်ခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2173,通常,つうじょう,N1,ပုံမှန်အားဖြင့်,ပုံမှန်အားဖြင့်,ပုံမှန်၊ အစဉ်အလာအားဖြင့်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2174,痛切,つうせつ,N1,နာကျင်စရာ,နာကျင်စရာ,ပြင်းပြင်းထန်ထန်၊ စိတ်နှလုံးထိအောင် ခံစားရသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2176,遣い,つかい,N1,အသုံးပြုပါ,အသုံးပြုပါ,စေလွှတ်လုပ်ကိုင်စေခြင်း၊ အသုံးပြုပုံ (စကားလုံးပေါင်းစပ်ရာတွင်)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2177,使い道,つかいみち,N1,အသုံးပြု,အသုံးပြု,ပစ္စည်း၊ ငွေ စသည်၏ အသုံးဝင်သည့်နည်းလမ်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2178,仕える,つかえる,N1,ကျွေးမွေး,ကျွေးမွေး,အထက်လူကြီး သို့မဟုတ် အဖွဲ့အစည်းအတွက် အမှုထမ်းသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2179,司る,つかさどる,N1,အုပ်ချုပ်ရန်,အုပ်ချုပ်ရန်,တာဝန်ယူကြီးကြပ်သည်၊ စီမံကွပ်ကဲသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2180,束の間,つかのま,N1,ခဏတာလေးအတွက်,ခဏတာလေးအတွက်,အလွန်တိုတောင်းသော ခဏတာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2181,付き,つき,N1,ပူးတွဲထားသည်,ပူးတွဲထားသည်,ပူးတွဲပါရှိခြင်း၊ ပါဝင်သော (ဥပမာ 朝食付き)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2182,付き合う,つきあう,N1,အဖော်ပြုပါ,အဖော်ပြုပါ,ပေါင်းသင်းဆက်ဆံသည်၊ အဖော်ပြုသည်၊ ချစ်သူအဖြစ် တွဲသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2183,突き止める,つきとめる,N1,ရှာဖွေပါ,ရှာဖွေပါ,စုံစမ်း၍ အကြောင်းရင်း သို့မဟုတ် အမှန်တရားကို ရှာဖွေသိရှိသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2184,月並み,つきなみ,N1,အဖြစ်များသော,အဖြစ်များသော,သာမန်ဖြစ်ပြီး ထူးခြားဆန်းသစ်မှု မရှိသော။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2185,尽きる,つきる,N1,ကုန်သွားသည်,ကုန်သွားသည်,ကုန်ဆုံးသည်၊ အကုန်အစင် ကုန်သွားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2186,継ぎ目,つぎめ,N1,ချုပ်ရိုးများ,ချုပ်ရိုးများ,အစိတ်အပိုင်းနှစ်ခု ဆက်ထားသည့် ဆက်ရာအမှတ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2187,吐く,つく,N1,အန်ခြင်း,အန်ခြင်း,လေထုတ်သည်၊ သက်ပြင်းချသည်၊ မုသားစကား ပြောသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2188,尽くす,つくす,N1,ဝန်ဆောင်မှုပေးရန်,ဝန်ဆောင်မှုပေးရန်,အကုန်အစင် အသုံးပြုသည်၊ တစ်စုံတစ်ရာအတွက် အစွမ်းကုန် ကြိုးစားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2189,作り,つくり,N1,ပြုလုပ်ခြင်း,ပြုလုပ်ခြင်း,ပြုလုပ်ပုံ၊ ဖွဲ့စည်းပုံ၊ အစိမ်းလှီးထားသော ငါးအသား (お作り)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2190,造り,つくり,N1,ဆောက်လုပ်ရေး,ဆောက်လုပ်ရေး,တည်ဆောက်ပုံ၊ ဖွဲ့စည်းတည်ရှိပုံ၊ ကိုယ်ခန္ဓာပုံစံ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2191,造る,つくる,N1,ပြုလုပ်,ပြုလုပ်,အရာဝတ္ထုကြီး၊ ယာဉ်၊ အဆောက်အအုံ၊ အရက် စသည်ကို ထုတ်လုပ်တည်ဆောက်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2192,繕う,つくろう,N1,ပြုပြင်,ပြုပြင်,ပျက်စီးနေသည့်အရာကို ပြင်ဆင်ဖာထေးသည်၊ အပြစ်အနာအဆာကို ဖုံးကွယ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2193,接ぐ,つぐ,N1,အစားထိုးခြင်း,အစားထိုးခြင်း,အပိုင်းအစများကို ဆက်သည်၊ သစ်ပင်ကိုင်း ဆက်စပ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2194,継ぐ,つぐ,N1,အောင်မြင်ရန်,အောင်မြင်ရန်,အရိုက်အရာ သို့မဟုတ် အမွေအနှစ်ကို ဆက်ခံသည်၊ ဆက်လက်လုပ်ကိုင်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2195,償う,つぐなう,N1,လျော်ကြေးပေး,လျော်ကြေးပေး,နစ်နာမှုကို လျော်ကြေးပေးသည်၊ အမှားအတွက် ပြန်လည်ပေးဆပ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2196,付け加える,つけくわえる,N1,ထည့်ပါ,ထည့်ပါ,ရှိပြီးသားအရာတွင် ထပ်ဖြည့်ထည့်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2197,告げる,つげる,N1,ကြေငြာပါ,ကြေငြာပါ,အကြောင်းအရာကို ပြောကြားအသိပေးသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2198,辻褄,つじつま,N1,တသမတ်တည်းရှိမှု,တသမတ်တည်းရှိမှု,စကား၊ အကြောင်းပြချက်တို့၏ ရှေ့နောက်ညီညွတ်မှု။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2199,培う,つちかう,N1,မွေးစားသူ,မွေးစားသူ,အပင်စိုက်ပျိုးသည်၊ စွမ်းရည်၊ ယုံကြည်မှု စသည်ကို တဖြည်းဖြည်း ပျိုးထောင်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2201,突っ張る,つっぱる,N1,ခိုင်မာစွာရပ်တည်နိုင်ရန်,ခိုင်မာစွာရပ်တည်နိုင်ရန်,တင်းတင်းကြပ်ကြပ် ဆန့်ထားသည်၊ ထောက်ကန်သည်၊ မိမိအမြင်ကို ခေါင်းမာစွာ စွဲကိုင်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2202,筒,つつ,N1,ပြွန်,ပြွန်,အခေါင်းပေါက်ပါသော ပြွန်၊ ဆလင်ဒါပုံစံ အရာ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2203,銃,つつ,N1,သေနတ်,သေနတ်,(ရှေးသုံး) သေနတ်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2204,突く,つつく,N1,ထိုး,ထိုး,ထိပ်ဖြင့် အသာအယာ ထပ်ခါထပ်ခါ ထိုးတို့သည်၊ အစာကို နှုတ်သီးဖြင့် ဆိတ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2205,慎む,つつしむ,N1,သတိထားပါ,သတိထားပါ,အပြုအမူကို သတိဖြင့် ထိန်းသိမ်းသည်၊ မသင့်တော်သောအရာကို ရှောင်ကြဉ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2206,伝言,つてごと,N1,မက်ဆေ့ချ်,မက်ဆေ့ချ်,(ရှေးသုံး) တစ်ဆင့်ပြောကြားသည့် စကား၊ သတင်းစကား။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2207,勤まる,つとまる,N1,အလုပ်ကို လုပ်နိုင်ပါတယ်,အလုပ်ကို လုပ်နိုင်ပါတယ်,တာဝန်တစ်ခုကို ကျေပွန်စွာ ထမ်းဆောင်နိုင်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2208,勤め先,つとめさき,N1,အလုပ်ခွင်,အလုပ်ခွင်,အလုပ်လုပ်ကိုင်နေသည့် ကုမ္ပဏီ၊ အဖွဲ့အစည်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2209,努めて,つとめて,N1,စမ်းကြည့်ပါ,စမ်းကြည့်ပါ,တတ်နိုင်သမျှ ကြိုးပမ်း၍၊ ရည်ရွယ်ချက်ရှိရှိ။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2210,集う,つどう,N1,စုဝေးပါ,စုဝေးပါ,လူများ စုဝေးကြသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2212,抓る,つねる,N1,ညှစ်ခြင်း,ညှစ်ခြင်း,လက်ချောင်းများဖြင့် အသားကို ဆွဲညှစ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2213,募る,つのる,N1,စုဝေးပါ,စုဝေးပါ,လူ၊ အလှူငွေ စသည်ကို ဖိတ်ခေါ်စုဆောင်းသည်၊ ခံစားချက် ပိုမိုပြင်းထန်လာသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2214,唾,つば,N1,တံတွေး,တံတွေး,တံတွေး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2215,呟く,つぶやく,N1,တိုးတိုးလေးပြောခြင်း,တိုးတိုးလေးပြောခြင်း,တိုးတိုးလေး ရေရွတ်ပြောဆိုသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2216,瞑る,つぶる,N1,မျက်လုံးမှိတ်ပါ,မျက်လုံးမှိတ်ပါ,မျက်လုံးကို မှိတ်သည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2217,壷,つぼ,N1,အိုး,အိုး,အိုး၊ ပါးစပ်ကျဉ်းသည့် ရွှံ့အိုး သို့မဟုတ် ကြွေအိုး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2218,蕾,つぼみ,N1,အဖူး,အဖူး,မပွင့်သေးသော ပန်းဖူး။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2219,躓く,つまずく,N1,ခလုတ်တိုက်မိခြင်း,ခလုတ်တိုက်မိခြင်း,ခြေချော်ခလုတ်တိုက်မိသည်၊ အလုပ်တွင် အခက်အခဲကြုံ၍ တန့်သွားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2220,摘む,つまむ,N1,ကောက်ယူ,ကောက်ယူ,လက်ချောင်းထိပ်ဖြင့် ညှပ်ယူသည်၊ အနည်းငယ် ကောက်စားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2221,詰らない,つまらない,N1,ပျင်းစရာကောင်းသော,ပျင်းစရာကောင်းသော,ငြီးငွေ့ဖွယ်ကောင်းသော၊ အရေးမပါသော (ပုံမှန်စာရေးပုံ つまらない)။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2222,詰まり,つまり,N1,ပိတ်ဆို့ခြင်း,ပိတ်ဆို့ခြင်း,တစ်နည်းအားဖြင့်၊ အနှစ်ချုပ်အားဖြင့်၊ ပိတ်ဆို့နေခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2223,積み立てる,つみたてる,N1,သိမ်းဆည်းပါ,သိမ်းဆည်းပါ,ငွေအနည်းငယ်စီ ပုံမှန် စုဆောင်းထားသည်။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2224,積もり,つもり,N1,ခန့်မှန်းချက်,ခန့်မှန်းချက်,ရည်ရွယ်ချက်၊ အစီအစဉ်၊ မိမိအနေဖြင့် ထင်မှတ်ထားခြင်း။,meaning_corrected,editorial_draft_v783_not_expert_verified
+2225,露,つゆ,N1,နှင်းရည်,နှင်းရည်,နှင်းရည်၊ သေးငယ်သော ရေစက်များ။,meaning_corrected,editorial_draft_v783_not_expert_verified

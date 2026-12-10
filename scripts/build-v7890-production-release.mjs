@@ -91,7 +91,7 @@ for (const page of walk(dist)) {
  let body=readFileSync(page,'utf8');
  // Payment asset versions are isolated to generated checkout/dashboard routes.
  body=body.replaceAll('yk-payment-checkout.js?v=mmkqa1','yk-payment-checkout.js?v=mmkfixed1')
-   .replaceAll('yk-dashboard-v758.js?v=7912-fix04','yk-dashboard-v758.js?v=7912-fix04-mmkfixed1');
+   .replaceAll('yk-dashboard-v758.js?v=7912-fix04','yk-dashboard-v758.js?v=7912-fix04-mmkfixed1-emailalert1');
 
  // Match the original Exam Access markup, regardless of additional classes.
  if(body.includes('class="exam-access-card"')){
