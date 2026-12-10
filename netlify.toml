@@ -1,8 +1,8 @@
 [build]
   ignore = '''if [ "$SITE_ID" = "4e0617aa-6b7e-4c8a-b0ca-601122c2b852" ] && [ "$BRANCH" = "qa-customer-email-gmail-20261206" ] && [ "$CONTEXT" = "production" ]; then exit 1; fi; exit 0'''
-  command = "node qa/email-pr39/build.mjs"
+  command = '''[ "$SITE_ID" = "4e0617aa-6b7e-4c8a-b0ca-601122c2b852" ] && [ "$BRANCH" = "qa-customer-email-gmail-20261206" ] && [ "$CONTEXT" = "production" ] && npm run build'''
   publish = "dist"
-  functions = "netlify/qa39-functions"
+  functions = "netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
@@ -23,7 +23,3 @@
   for = "/service-worker.js"
   [headers.values]
     Cache-Control = "no-cache, max-age=0, must-revalidate"
-
-[functions."qa39-approved-mmk"]
-  external_node_modules = ["@electric-sql/pglite"]
-  included_files = ["node_modules/@electric-sql/pglite/dist/*.wasm", "node_modules/@electric-sql/pglite/dist/*.data"]

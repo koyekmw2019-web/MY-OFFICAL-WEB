@@ -18,8 +18,7 @@
     "@netlify/blobs": "11.1.7",
     "@netlify/functions": "6.0.3",
     "@netlify/identity": "2.0.0",
-    "csv-parse": "7.0.3",
-    "@electric-sql/pglite": "0.3.14"
+    "csv-parse": "7.0.3"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
