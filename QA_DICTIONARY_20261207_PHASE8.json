@@ -1,0 +1,106 @@
+{
+  "batch": "dictionary-review-20261207-phase8",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 3979,
+  "phase8_candidates_inspected": 600,
+  "phase8_processed": 598,
+  "phase8_actual_runtime_meaning_changes": 589,
+  "phase8_runtime_meanings_retained": 9,
+  "phase8_legacy_meanings_retained": 4,
+  "cumulative_processed": 4577,
+  "machine_review_queue_remaining": 1199,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 1189
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 1615,
+      "jp": "地方",
+      "reading": "じかた",
+      "reference_url": "https://kotobank.jp/word/%E5%9C%B0%E6%96%B9-72427",
+      "note": "Historical and dance-accompaniment reading じかた."
+    },
+    {
+      "index": 1620,
+      "jp": "地形",
+      "reading": "じぎょう",
+      "reference_url": "https://kotobank.jp/word/%E5%9C%B0%E5%BD%A2-72743",
+      "note": "じぎょう reading and historical land condition/foundation senses."
+    },
+    {
+      "index": 1712,
+      "jp": "人目",
+      "reading": "じんもく",
+      "reference_url": "https://kotobank.jp/word/%E4%BA%BA%E7%9B%AE-539122",
+      "note": "じんもく reading attested."
+    },
+    {
+      "index": 1942,
+      "jp": "徐々",
+      "reading": "そろそろ",
+      "reference_url": "https://api.lib.kyushu-u.ac.jp/opac_download_md/26939/pa001.pdf#page=14",
+      "note": "Historical spelling 徐々 with そろそろ reading documented."
+    },
+    {
+      "index": 2001,
+      "jp": "立方",
+      "reading": "たちかた",
+      "reference_url": "https://kotobank.jp/word/%E7%AB%8B%E6%96%B9-560925",
+      "note": "たちかた, stage performer and dance role."
+    },
+    {
+      "index": 2105,
+      "jp": "著",
+      "reading": "ちゃく",
+      "reference_url": "https://kotobank.jp/word/%E7%9D%80-471948",
+      "note": "著 is historical variant of 着 in this reading."
+    },
+    {
+      "index": 2125,
+      "jp": "中腹",
+      "reading": "ちゅうっぱら",
+      "reference_url": "https://kotobank.jp/word/%E4%B8%AD%E8%85%B9-567823",
+      "note": "ちゅうっぱら means irritation, not hillside."
+    },
+    {
+      "index": 2206,
+      "jp": "伝言",
+      "reading": "つてごと",
+      "reference_url": "https://kotobank.jp/word/%E4%BC%9D%E3%81%B8%E8%A8%80-571706",
+      "note": "Historical reading つてごと attested."
+    }
+  ],
+  "prior_deferred_carried_forward": 15,
+  "deferred_source_review": [
+    {
+      "index": 2090,
+      "jp": "食い違う",
+      "reading": "ちがう",
+      "reason": "食い違う standard reading is くいちがう. Existing ちがう belongs to 違う; confirm identity before migrating source key."
+    },
+    {
+      "index": 2200,
+      "jp": "途中",
+      "reading": "つちゅう",
+      "reason": "途中 standard reading is とちゅう. Existing つちゅう could not be confirmed; verify source and migrate key separately."
+    }
+  ]
+}

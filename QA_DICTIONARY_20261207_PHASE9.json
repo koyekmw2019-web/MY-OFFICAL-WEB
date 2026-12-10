@@ -1,0 +1,86 @@
+{
+  "batch": "dictionary-review-20261207-phase9",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 4577,
+  "phase9_candidates_inspected": 600,
+  "phase9_processed": 599,
+  "phase9_actual_runtime_meaning_changes": 597,
+  "phase9_runtime_meanings_retained": 2,
+  "phase9_legacy_meanings_retained": 2,
+  "cumulative_processed": 5176,
+  "machine_review_queue_remaining": 600,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 590
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 2241,
+      "jp": "梯子",
+      "reading": "ていし",
+      "reference_url": "https://takoboto.jp/?w=1436480",
+      "note": "Rare ていし reading attested in dictionary entry."
+    },
+    {
+      "index": 2266,
+      "jp": "鉄片",
+      "reading": "てっぺん",
+      "reference_url": "https://kotobank.jp/word/%E9%89%84%E7%89%87-576354",
+      "note": "てっぺん means fragment of iron."
+    },
+    {
+      "index": 2436,
+      "jp": "何卒",
+      "reading": "どうぞ",
+      "reference_url": "https://kotobank.jp/word/%E6%9C%9F%E6%97%A5-50373",
+      "note": "Historical example ruby 何卒(どうぞ), not usual modern なにとぞ."
+    },
+    {
+      "index": 2539,
+      "jp": "悪い",
+      "reading": "にくい",
+      "reference_url": "https://kotobank.jp/word/%E6%86%8E%E3%81%84-591233",
+      "note": "悪い as a rare spelling of にくい."
+    },
+    {
+      "index": 2640,
+      "jp": "墓地",
+      "reading": "はかち",
+      "reference_url": "https://kotobank.jp/word/%E5%A2%93%E5%9C%B0-599821",
+      "note": "はかち reading attested."
+    },
+    {
+      "index": 2779,
+      "jp": "一向",
+      "reading": "ひたすら",
+      "reference_url": "https://zenken.agu.ac.jp/zen/text/h24.html",
+      "note": "一向 as spelling of ひたすら, confirmed by university Zen research center."
+    }
+  ],
+  "prior_deferred_carried_forward": 17,
+  "deferred_source_review": [
+    {
+      "index": 2793,
+      "jp": "一筋",
+      "reading": "ひとすき",
+      "reason": "一筋 standard reading is ひとすじ. Existing ひとすき could not be confirmed; verify source and migrate key separately."
+    }
+  ]
+}

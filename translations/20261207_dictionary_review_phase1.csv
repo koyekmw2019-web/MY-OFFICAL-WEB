@@ -1,0 +1,462 @@
+﻿index,jp,reading,level,old_mm,new_mm,action,translation_review_status
+218,営む,いとなむ,N1,ပြေးရန်,လုပ်ငန်းတစ်ခု လုပ်ကိုင်သည်၊ အခမ်းအနားတစ်ခု ကျင်းပသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+271,打ち合わせ,うちあわせ,N1,အစည်းအဝေး,ကြိုတင်ဆွေးနွေးညှိနှိုင်းခြင်း၊ လုပ်ငန်းအစည်းအဝေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+315,運搬,うんぱん,N1,သယ်ယူပို့ဆောင်ရေး,ပစ္စည်းများကို သယ်ဆောင်ရွှေ့ပြောင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+317,運輸,うんゆ,N1,သယ်ယူပို့ဆောင်ရေး,လူနှင့် ကုန်ပစ္စည်း သယ်ယူပို့ဆောင်ရေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+360,応急,おうきゅう,N1,အရေးပေါ်,အရေးပေါ်အခြေအနေအတွက် ယာယီတုံ့ပြန်ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+369,大ざっぱ,おおざっぱ,N1,အကြမ်းဖျင်းအားဖြင့်,အကြမ်းဖျင်းသာဖြစ်သော၊ အသေးစိတ်မကျသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+490,海運,かいうん,N1,သင်္ဘောဖြင့်ကုန်ပစ္စည်းပို့ခြင်း,ရေကြောင်း သယ်ယူပို့ဆောင်ရေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1026,兼業,けんぎょう,N1,ဘေးထွက်အလုပ်,အဓိကအလုပ်အပြင် အခြားအလုပ်တစ်ခုပါ လုပ်ကိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1569,私用,しよう,N1,ကိုယ်ရေးကိုယ်တာအသုံးပြုမှု,ကိုယ်ရေးကိုယ်တာကိစ္စ၊ ကိုယ်ပိုင်အသုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+1619,事業,じぎょう,N1,စီးပွားရေး,လုပ်ငန်း၊ စီမံကိန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+1646,実業家,じつぎょうか,N1,စီးပွားရေးသမားတွေ,စီးပွားရေးလုပ်ငန်းရှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1661,十字路,じゅうじろ,N1,လမ်းဆုံ,လမ်းလေးဆုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+1685,乗客,じょうかく,N1,ခရီးသည်,ယာဉ်စီး ခရီးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+1890,遭難,そうなん,N1,ဒုက္ခဆင်းရဲခြင်း,တောင်တက်ရာ သို့မဟုတ် ရေကြောင်းခရီးတွင် ဘေးဒုက္ခကြုံတွေ့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2019,辿る,たどる,N1,လိုက်နာပါ,လမ်းကြောင်းအတိုင်း လိုက်သွားသည်၊ အစအဆုံး လိုက်လံခြေရာခံသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2026,多忙,たぼう,N1,အလုပ်ရှုပ်သည်,အလုပ်အလွန်များ၍ မအားလပ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+2157,ちらっと,ちらっと,N1,ခဏလေးကြည့်လိုက်ရုံနဲ့,ခဏမျှ၊ တစ်ချက်လောက် (ကြည့်ခြင်း),meaning_corrected,editorial_draft_v783_not_expert_verified
+2239,提携,ていけい,N1,မိတ်ဖက်အဖွဲ့အစည်း,လုပ်ငန်းချင်း ပူးပေါင်းဆောင်ရွက်ခြင်း၊ မိတ်ဖက်ပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2411,取り引き,とりひき,N1,ငွေပေးငွေယူ,အရောင်းအဝယ်၊ စီးပွားရေးအပေးအယူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2535,荷,に,N1,ဝန်,ဝန်စည်၊ သယ်ယူရမည့် ကုန်ပစ္စည်း၊ ဝန်ထုပ်ဝန်ပိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+2538,賑わう,にぎわう,N1,စည်ကားနေသော,လူစည်ကားသည်၊ အရောင်းအဝယ် စည်ကားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2572,ねじ回し,ねじまわし,N1,ဝက်အူလှည့်,ဝက်အူလှည့်ကိရိယာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2610,罵る,ののしる,N1,စော်ကားမှု,ဆဲဆိုသည်၊ ရိုင်းစိုင်းစွာ စော်ကားပြောဆိုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2613,乗り換え,のりかえ,N1,လွှဲပြောင်းခြင်း,ယာဉ်တစ်စီးမှ အခြားယာဉ်တစ်စီးသို့ ပြောင်းစီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+2614,乗り込む,のりこむ,N1,ဘုတ်ပြား,ယာဉ်ပေါ် တက်စီးသည်၊ နေရာတစ်ခုထဲသို့ ရည်ရွယ်ချက်ရှိရှိ ဝင်ရောက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2615,乗り出す,のりだす,N1,စတင်နေသည်,ကိုယ်ကို ရှေ့သို့ကိုင်းထုတ်သည်၊ လုပ်ငန်းတစ်ခုကို စတင်ဝင်ရောက်ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2816,ひょっと,ひょっと,N1,မထင်မှတ်ဘဲ၊ ဖြစ်ကောင်းဖြစ်နိုင်,မထင်မှတ်ဘဲ၊ ဖြစ်ကောင်းဖြစ်နိုင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+2858,不景気,ふけいき,N1,စီးပွားရေးကျဆင်းမှု,စီးပွားရေးကျဆင်းခြင်း၊ စီးပွားရေးမကောင်းသောကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2878,不図,ふと,N1,မမျှော်လင့်ဘဲ,ရုတ်တရက်၊ မရည်ရွယ်ဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+2919,無難,ぶなん,N1,ဘေးကင်းသောရွေးချယ်မှု,အန္တရာယ်ကင်း၍ ပြဿနာဖြစ်နိုင်ခြေနည်းသော၊ စိတ်ချရသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+2996,保険,ほけん,N1,အာမခံ,အာမခံ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+2999,綻びる,ほころびる,N1,စတင်ဖွင့်လှစ်,ချုပ်ရိုးပြေလျော့သည်၊ ပန်းဖူးစပွင့်သည်၊ အပြုံးပေါ်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+3008,舗装,ほそう,N1,လမ်းခင်း,လမ်းမျက်နှာပြင်ကို ကတ္တရာ သို့မဟုတ် ကွန်ကရစ်ဖြင့် ခင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+3360,用件,ようけん,N1,ဘာသာရပ်,ပြောရန် သို့မဟုတ် ဆောင်ရွက်ရန်ရှိသည့် ကိစ္စ,meaning_corrected,editorial_draft_v783_not_expert_verified
+3408,濫用,らんよう,N1,အလွဲသုံးစားပြုမှု,အခွင့်အရေး၊ အာဏာ သို့မဟုတ် အရာဝတ္ထုကို အလွဲသုံးစားလုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+3463,露骨,ろこつ,N1,ပွင့်ပွင့်လင်းလင်း,မဖုံးကွယ်ဘဲ ပေါ်ပေါ်ထင်ထင် ဖော်ပြသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+3772,過失,かしつ,N2,ပေါ့လျော့မှု,မရည်ရွယ်ဘဲ ပေါ့ဆမှုကြောင့် ဖြစ်သည့် အမှား,meaning_corrected,editorial_draft_v783_not_expert_verified
+3782,加速度,かそくど,N2,အရှိန်မြှင့်ခြင်း,တစ်ယူနစ်အချိန်အတွင်း အလျင် ပြောင်းလဲသည့်နှုန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+3920,休業,きゅうぎょう,N2,ပိတ်ထားသည်,ဆိုင် သို့မဟုတ် လုပ်ငန်း ယာယီရပ်နားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+3935,旧弊,きゅうへい,N2,ရှေးရိုးစွဲ,ရှေးကတည်းကရှိလာသော မကောင်းသည့် အလေ့အထ,meaning_corrected,editorial_draft_v783_not_expert_verified
+3984,虐待,ぎゃくたい,N2,အလွဲသုံးစားပြုမှု,လူ သို့မဟုတ် တိရစ္ဆာန်ကို ရက်စက်စွာ ညှဉ်းပန်းနှိပ်စက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4093,交差,こうさ,N2,ဖြတ်ကူးခြင်း,လမ်းကြောင်းများ ဖြတ်ဆုံခြင်း၊ အပြန်အလှန် ဖြတ်ကျော်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4109,交通機関,こうつうきかん,N2,သယ်ယူပို့ဆောင်ရေး,အများပြည်သူ သယ်ယူပို့ဆောင်ရေးယာဉ်နှင့် စနစ်များ,meaning_corrected,editorial_draft_v783_not_expert_verified
+4117,公務,こうむ,N2,အများပြည်သူရေးရာ,အစိုးရ သို့မဟုတ် အများပြည်သူဆိုင်ရာ တရားဝင်တာဝန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+4296,出張,しゅっちょう,N2,စီးပွားရေးခရီးစဉ်,အလုပ်ကိစ္စဖြင့် ခရီးထွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4306,商業,しょうぎょう,N2,ကူးသန်းရောင်းဝယ်ရေး,ကူးသန်းရောင်းဝယ်ရေး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+4312,商店,しょうてん,N2,ဆိုင်,ကုန်ပစ္စည်းရောင်းချသည့်ဆိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+4414,乗車,じょうしゃ,N2,ဘော်ဒါဆောင်,ရထား၊ ဘတ်စ်ကား၊ ကား စသည့် ယာဉ်ပေါ်တက်စီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4507,整備,せいび,N2,ပြုပြင်ထိန်းသိမ်းမှု,စနစ်တကျ ပြင်ဆင်ထိန်းသိမ်းခြင်း (ယာဉ်၊ စက်ပစ္စည်း၊ အဆောက်အအုံ စသည်),meaning_corrected,editorial_draft_v783_not_expert_verified
+4542,線路,せんろ,N2,လိုင်း,ရထားသံလမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4687,駐輪所,ちゅうりんじょ,N2,စက်ဘီးရပ်နားရန်နေရာ,စက်ဘီးရပ်နားရာနေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+4889,並木,なみき,N2,နာမီကီ,လမ်းတစ်လျှောက် တန်းစီစိုက်ထားသော သစ်ပင်များ,meaning_corrected,editorial_draft_v783_not_expert_verified
+4944,乗換,のりかえ,N2,လွှဲပြောင်းခြင်း,ယာဉ်တစ်စီးမှ အခြားယာဉ်တစ်စီးသို့ ပြောင်းစီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+4991,話中,はなしちゅう,N2,အလုပ်ရှုပ်သည်,စကားပြောနေစဉ်၊ ဖုန်းလိုင်းမအားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5001,幅広い,はばひろい,N2,ကျယ်ပြန့်သော အကွာအဝေး,ကျယ်ပြန့်သော၊ အမျိုးအစားအများအပြား အကျုံးဝင်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+5065,人通り,ひとどおり,N2,လမ်းလျှောက်သူအသွားအလာ,လမ်းပေါ်ရှိ လူသွားလူလာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5093,広める,ひろめる,N2,ပျံ့နှံ့စေသည်၊ လူသိများအောင် လုပ်သည်,ပျံ့နှံ့စေသည်၊ လူသိများအောင် ဖြန့်ဝေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+5190,閉店,へいてん,N2,ပိတ်ထားသော,ဆိုင်ပိတ်ခြင်း၊ ဆိုင်လုပ်ငန်း ရပ်ဆိုင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+5375,役目,やくめ,N2,အခန်းကဏ္ဍ,တာဝန်၊ ဆောင်ရွက်ရမည့် အခန်းကဏ္ဍ,meaning_corrected,editorial_draft_v783_not_expert_verified
+5433,四つ角,よつかど,N2,လမ်းဆုံ,လမ်းလေးဆုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6262,しばしば,しばしば,N3,မကြာခဏ,မကြာခဏ၊ အဖန်ဖန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6263,芝生,しばふ,N3,မြက်ခင်းပြင်,မြက်ခင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6264,資本,しほん,N3,အရင်းအနှီး,အရင်းအနှီး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6265,死亡,しぼう,N3,သေခြင်း,သေဆုံးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6266,姉妹,しまい,N3,ညီအစ်မများ,ညီအစ်မ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6267,しまう,しまう,N3,ဆိုင်,အပြီးသတ်သည်၊ သိမ်းဆည်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6268,示す,しめす,N3,ပြသ,ပြသသည်၊ ညွှန်ပြသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6269,占める,しめる,N3,သိမ်းပိုက်,နေရာယူသည်၊ ပမာဏတစ်ခု၏ အချိုးအစားအဖြစ် ပါဝင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6270,下,しも,N3,အောက်မှာ,အောက်ဘက်၊ အောက်ပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6271,霜,しも,N3,အေးခဲခြင်း,နှင်းခဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6272,借金,しゃっきん,N3,အကြွေး,ချေးယူထားသောငွေ၊ အကြွေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6273,しゃべる,しゃべる,N3,စကားပြောရန်,စကားပြောသည်၊ စကားစမြည်ပြောသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6274,州,しゅう,N3,ပြည်နယ်,ပြည်နယ်၊ အုပ်ချုပ်ရေးနယ်မြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6276,周囲,しゅうい,N3,ပတ်ဝန်းကျင်,ပတ်ဝန်းကျင်၊ ပတ်လည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6277,収穫,しゅうかく,N3,ရိတ်သိမ်းခြင်း,သီးနှံရိတ်သိမ်းခြင်း၊ ရရှိလာသောအကျိုးရလဒ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6278,週間,しゅうかん,N3,အပတ်,ရက်သတ္တပတ် အရေအတွက် သို့မဟုတ် ကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6279,宗教,しゅうきょう,N3,ဘာသာတရား,ကိုးကွယ်ရာဘာသာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6280,就職,しゅうしょく,N3,အလုပ်ရှာပါ,အလုပ်ရ၍ စတင်လုပ်ကိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6281,修正,しゅうせい,N3,ပြင်ဆင်ချက်,မှားယွင်းချက် ပြင်ဆင်ခြင်း၊ ပြင်ဆင်ချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6282,集団,しゅうだん,N3,အဖွဲ့,လူအစုအဖွဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+6283,集中,しゅうちゅう,N3,အာရုံစူးစိုက်မှု,အာရုံစူးစိုက်ခြင်း၊ တစ်နေရာတည်းတွင် စုစည်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6284,収入,しゅうにゅう,N3,ဝင်ငွေ,ဝင်ငွေ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6286,主義,しゅぎ,N3,အခြေခံမူ,ဝါဒ၊ ယုံကြည်လိုက်နာသော အခြေခံမူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6287,宿泊,しゅくはく,N3,နေပါ,တည်းခိုနေထိုင်ခြင်း၊ ညအိပ်တည်းခိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6288,首相,しゅしょう,N3,ဝန်ကြီးချုပ်,ဝန်ကြီးချုပ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6289,手術,しゅじゅつ,N3,ခွဲစိတ်ကုသမှု,ခွဲစိတ်ကုသမှု,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6290,手段,しゅだん,N3,ဆိုလိုတာက,ရည်ရွယ်ချက်တစ်ခု အောင်မြင်ရန် အသုံးပြုသည့် နည်းလမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6292,出身,しゅっしん,N3,မွေးဖွားရာနေရာ,မူလဇာတိ၊ ပညာသင်ကြားပြီးမြောက်ခဲ့သည့် ကျောင်း သို့မဟုတ် အဖွဲ့အစည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6293,出席,しゅっせきする,N3,တက်ရောက်မှု,တက်ရောက်သည်၊ တက်ရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6294,出発,しゅっぱつする,N3,ထွက်ခွာခြင်း,ထွက်ခွာသည်၊ ထွက်ခွာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6295,出版,しゅっぱん,N3,ထုတ်ဝေမှု,စာအုပ်၊ စာစောင် ထုတ်ဝေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6296,首都,しゅと,N3,အရင်းအနှီး,နိုင်ငံ၏ မြို့တော်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6297,主婦,しゅふ,N3,အိမ်ရှင်မ,အိမ်မှုကိစ္စများကို အဓိက တာဝန်ယူလုပ်ကိုင်သော အမျိုးသမီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6298,主要,しゅよう,N3,အဓိက,အဓိကကျသော၊ အရေးပါသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6299,種類,しゅるい,N3,အမျိုးအစားများ,အမျိုးအစား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6300,瞬間,しゅんかん,N3,ခဏတာ,တစ်ခဏ၊ အခိုက်အတန့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6301,小,しょう,N3,သေးငယ်သော,အသေး၊ သေးငယ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6302,章,しょう,N3,အခန်း,စာအုပ်၏ အခန်း၊ အပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6303,賞,しょう,N3,ဆု,ဆု၊ ဆုတံဆိပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6305,奨学金,しょうがくきん,N3,ပညာသင်ဆု,ပညာသင်စရိတ် ထောက်ပံ့ကြေး၊ ပညာသင်ဆု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6306,正午,しょうご,N3,နေ့လည်,မွန်းတည့် ၁၂ နာရီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6307,少々,しょうしょう,N3,အနည်းငယ်,အနည်းငယ်၊ ခဏလေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6308,正直,しょうじき,N3,ရိုးသားမှု,ရိုးသားဖြောင့်မတ်သော၊ အမှန်အတိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6309,少女,しょうじょ,N3,မိန်းကလေး,မိန်းကလေးငယ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6310,症状,しょうじょう,N3,ရောဂါလက္ခဏာများ,ဖျားနာမှု၏ ရောဂါလက္ခဏာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6311,生じる,しょうじる,N3,ဖြစ်ပေါ်လာသည်,ဖြစ်ပေါ်လာသည်၊ ပေါ်ပေါက်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6312,招待,しょうたいする,N3,ဖိတ်ကြားချက်,ဧည့်သည်အဖြစ် ဖိတ်ကြားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6313,承知,しょうちする,N3,နားလည်ပါပြီ,နားလည်လက်ခံသည်၊ သဘောတူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6316,承認,しょうにん,N3,အတည်ပြုချက်,အသိအမှတ်ပြုခြင်း၊ အတည်ပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6317,少年,しょうねん,N3,ကောင်လေး,ယောက်ျားလေးငယ်၊ ဆယ်ကျော်သက်ယောက်ျားလေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6318,商売,しょうばい,N3,စီးပွားရေး,အရောင်းအဝယ်လုပ်ငန်း၊ စီးပွားရေးလုပ်ငန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6319,消費,しょうひ,N3,သုံးစွဲမှု,ကုန်ပစ္စည်း၊ ငွေ သို့မဟုတ် စွမ်းအင် သုံးစွဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6321,消防,しょうぼう,N3,မီးသတ်ဌာန,မီးငြှိမ်းသတ်ခြင်း၊ မီးဘေးကာကွယ်ရေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6322,証明,しょうめい,N3,သက်သေပြချက်,မှန်ကန်ကြောင်း သက်သေပြခြင်း၊ အထောက်အထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6323,職,しょく,N3,အလုပ်,အလုပ်အကိုင်၊ ရာထူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6324,職業,しょくぎょう,N3,အလုပ်အကိုင်,အသက်မွေးဝမ်းကျောင်းအလုပ်အကိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6325,食事,しょくじする,N3,အစားအစာ,အစာစားသည်၊ အစားအသောက်စားသောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6326,食卓,しょくたく,N3,စားပွဲ,ထမင်းစားပွဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6328,植物,しょくぶつ,N3,အပင်,အပင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6329,食物,しょくもつ,N3,အစားအစာ,စားသုံးနိုင်သော အစားအစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6330,食欲,しょくよく,N3,အစာစားချင်စိတ်,အစားစားချင်စိတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6331,食料,しょくりょう,N3,အစားအစာ,စားနပ်ရိက္ခာ၊ စားသောက်ရန် အစားအစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6332,食糧,しょくりょう,N3,အစားအစာ,စားနပ်ရိက္ခာ (အထူးသဖြင့် အခြေခံရိက္ခာ),meaning_corrected,editorial_draft_v783_not_expert_verified
+6333,書斎,しょさい,N3,လေ့လာပါ,စာဖတ်ခန်း၊ စာရေးခန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6334,署名,しょめい,N3,လက်မှတ်,လက်မှတ်ရေးထိုးခြင်း၊ ရေးထိုးထားသောလက်မှတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6335,書物,しょもつ,N3,စာအုပ်,စာအုပ်စာပေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6336,処理,しょり,N3,လုပ်ငန်းစဉ်,ကိစ္စတစ်ခုကို ကိုင်တွယ်ဖြေရှင်းခြင်း၊ စီမံလုပ်ဆောင်ခြင်း၊ စွန့်ပစ်စီမံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6337,書類,しょるい,N3,စာရွက်စာတမ်း,စာရွက်စာတမ်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6338,使用,しよう,N3,အသုံးပြု,အသုံးပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6339,知らせ,しらせ,N3,အသိပေးချက်,အသိပေးချက်၊ သတင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6340,尻,しり,N3,တင်ပါး,တင်ပါး၊ အနောက်ဘက် သို့မဟုတ် အဆုံးပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6341,印,しるし,N3,အမှတ်အသား,အမှတ်အသား၊ သင်္ကေတ၊ အထောက်အထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6342,城,しろ,N3,ရဲတိုက်,ရဲတိုက်၊ ခံတပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6343,進学,しんがく,N3,နောက်ထပ်ပညာရေး,ပိုမိုမြင့်မားသော ပညာရေးအဆင့်သို့ ဆက်လက်တက်ရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6344,神経,しんけい,N3,အာရုံကြောများ,အာရုံကြော၊ စိတ်အာရုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6345,真剣,しんけん,N3,လေးနက်သော,အလေးအနက်ထားသော၊ အတည်အကြည်ဖြစ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6346,信仰,しんこう,N3,ယုံကြည်ခြင်း,ဘာသာရေးဆိုင်ရာ ယုံကြည်ကိုးကွယ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6349,診察,しんさつ,N3,တိုင်ပင်ဆွေးနွေးခြင်း,ဆရာဝန်က လူနာကို စမ်းသပ်စစ်ဆေးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6350,信じる,しんじる,N3,ယုံကြည်,ယုံကြည်သည်၊ အားကိုးယုံကြည်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6351,親戚,しんせき,N3,ဆွေမျိုးများ,ဆွေမျိုး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6352,新鮮,しんせん,N3,လတ်ဆတ်သော,လတ်ဆတ်သော၊ အသစ်အဆန်းဖြစ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6354,身体,しんたい,N3,ခန္ဓာကိုယ်,ခန္ဓာကိုယ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6355,慎重,しんちょう,N3,သတိထားပါ,သတိကြီးစွာ စဉ်းစားဆောင်ရွက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6356,身長,しんちょう,N3,အမြင့်,ကိုယ်အရပ်အမြင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6357,心配,しんぱいする,N3,စိုးရိမ်ပူပန်မှု,စိုးရိမ်ပူပန်သည်၊ စိတ်ပူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6358,審判,しんぱん,N3,ဒိုင်လူကြီး,အကဲဖြတ်ဆုံးဖြတ်ခြင်း၊ အားကစားဒိုင်လူကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6359,進歩,しんぽ,N3,တိုးတက်မှု,တိုးတက်မှု,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6360,親友,しんゆう,N3,အခင်ဆုံးသူငယ်ချင်း,ရင်းနှီးသော မိတ်ဆွေ၊ အခင်ဆုံးသူငယ်ချင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6361,信用,しんよう,N3,ခရက်ဒစ်,ယုံကြည်စိတ်ချမှု၊ ချေးငွေဆိုင်ရာ ယုံကြည်ရမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6362,信頼,しんらい,N3,ယုံကြည်မှု,အားကိုးယုံကြည်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6363,心理,しんり,N3,စိတ်ပညာ,စိတ်နေသဘောထား၊ စိတ်အခြေအနေ၊ စိတ်ပညာဆိုင်ရာအရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6364,直に,じかに,N3,တိုက်ရိုက်,တိုက်ရိုက်၊ ကြားခံမရှိဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6366,時期,じき,N3,ရာသီ,အချိန်ကာလ၊ အချိန်အခါ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6367,事件,じけん,N3,ဖြစ်ရပ်,ဖြစ်ရပ်၊ အမှုအခင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6368,時刻,じこく,N3,အချိန်,နာရီနှင့် မိနစ်ဖြင့် သတ်မှတ်ထားသော အချိန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6369,自殺,じさつ,N3,မိမိကိုယ်ကိုသတ်သေမှု,မိမိကိုယ်ကို သတ်သေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6370,自身,じしん,N3,ကျွန်တော်ကိုယ်တိုင်,မိမိကိုယ်တိုင်၊ ကိုယ်ပိုင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6371,事実,じじつ,N3,အချက်အလက်,အမှန်တကယ် ဖြစ်ပျက်ခဲ့သည့် အချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6372,事情,じじょう,N3,အခြေအနေများ,အခြေအနေ၊ နောက်ခံအကြောင်းရင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6373,事態,じたい,N3,အခြေအနေ,ဖြစ်ပေါ်နေသော အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6374,実験,じっけん,N3,စမ်းသပ်ချက်,စမ်းသပ်လေ့လာခြင်း၊ လက်တွေ့စမ်းသပ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6375,実行,じっこう,N3,စီရင်ချက်,ဆုံးဖြတ်ထားသည့်အရာကို လက်တွေ့အကောင်အထည်ဖော်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6376,実際,じっさい,N3,တကယ့်,အမှန်တကယ်၊ လက်တွေ့အခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6378,じっと,じっと,N3,ငြိမ်ငြိမ်လေးနေပါ,မလှုပ်မယှက်၊ ငြိမ်ငြိမ်စွာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6380,実に,じつに,N3,တကယ်ပါပဲ,အမှန်တကယ်၊ အလွန်ပင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6381,実は,じつは,N3,တကယ်တော့,တကယ်တော့၊ အမှန်မှာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6382,自動,じどう,N3,အလိုအလျောက်,အလိုအလျောက် လုပ်ဆောင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6383,自慢,じまん,N3,ကြွားဝါခြင်း,မိမိ၏ အရည်အချင်း သို့မဟုတ် ပိုင်ဆိုင်မှုကို ဂုဏ်ယူပြောဆိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6384,事務,じむ,N3,ရုံးခန်း,ရုံးလုပ်ငန်း၊ စာရေးစာချီလုပ်ငန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6387,銃,じゅう,N3,သေနတ်,သေနတ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6390,住宅,じゅうたく,N3,အိမ်ရာ,လူနေအိမ်၊ နေအိမ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6391,重大,じゅうだい,N3,လေးနက်သော,အလွန်အရေးကြီးသော၊ ကြီးလေးသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6392,住民,じゅうみん,N3,နေထိုင်သူများ,ဒေသတစ်ခုတွင် နေထိုင်သူများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6395,順,じゅん,N3,မှာယူမှု,အစီအစဉ်၊ အစဉ်လိုက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6396,順調,じゅんちょう,N3,ချောမွေ့စွာသွားနေသည်,အဆင်ပြေချောမွေ့စွာ တိုးတက်နေသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6397,順番,じゅんばん,N3,မှာယူမှု,အလှည့်၊ အစဉ်အတိုင်း စီစဉ်ထားမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6398,準備,じゅんびする,N3,ပြင်ဆင်မှု,ပြင်ဆင်သည်၊ ကြိုတင်ပြင်ဆင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6401,上京,じょうきょう,N3,တိုကျိုသို့ပြောင်းရွှေ့ခြင်း,တိုကျိုမြို့သို့ သွားရောက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6404,常識,じょうしき,N3,ယေဘုယျအသိ,အများလက်ခံနားလည်ထားသော သာမန်အသိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6406,上達,じょうたつ,N3,တိုးတက်မှု,ကျွမ်းကျင်မှုတိုးတက်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6407,冗談,じょうだん,N3,ဟာသ,နောက်ပြောင်ပြောဆိုခြင်း၊ ဟာသစကား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6408,上等,じょうとう,N3,သာလွန်သော,အရည်အသွေးကောင်းသော၊ အဆင့်မြင့်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6410,女王,じょおう,N3,မိဖုရား,ဘုရင်မ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6411,女子,じょし,N3,မိန်းကလေးများ,အမျိုးသမီး၊ မိန်းကလေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6412,助手,じょしゅ,N3,လက်ထောက်,လက်ထောက်၊ ကူညီသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6413,徐々に,じょじょに,N3,တဖြည်းဖြည်း,တဖြည်းဖြည်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6414,女優,じょゆう,N3,မင်းသမီး,အမျိုးသမီးသရုပ်ဆောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6415,人工,じんこう,N3,လူလုပ်,လူက ဖန်တီးပြုလုပ်ထားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6417,人生,じんせい,N3,ဘဝ,လူ့ဘဝ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6418,人物,じんぶつ,N3,လူ,လူပုဂ္ဂိုလ်၊ ဇာတ်ကောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6419,人類,じんるい,N3,လူသားဆန်မှု,လူသားမျိုးနွယ်တစ်ရပ်လုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6420,州,す,N3,ပြည်နယ်,မြစ် သို့မဟုတ် ပင်လယ်ရေပြင်တွင် ဖြစ်ပေါ်နေသော သဲသောင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6421,巣,す,N3,အသိုက်,ငှက် သို့မဟုတ် ပိုးမွှား၏ အသိုက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6422,水準,すいじゅん,N3,အဆင့်,စံနှုန်း၊ အဆင့်အတန်း၊ ရေမျက်နှာပြင်အမြင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6423,推薦,すいせん,N3,အကြံပြုချက်,သင့်တော်သူ သို့မဟုတ် အရာကို ထောက်ခံအကြံပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6425,数,すう,N3,နံပါတ်,အရေအတွက်၊ ကိန်းဂဏန်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6426,数字,すうじ,N3,ဂဏန်းများ,ကိန်းဂဏန်းနှင့် ဂဏန်းသင်္ကေတ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6427,末,すえ,N3,အဆုံး,အဆုံး၊ နောက်ဆုံးပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6428,姿,すがた,N3,ပုံသဏ္ဍာန်,အသွင်အပြင်၊ ပုံပန်းသဏ္ဌာန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6429,空く,すく,N3,ဗလာ,လွတ်သွားသည်၊ လူနည်းလာသည်၊ နေရာလွတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6430,救う,すくう,N3,ကယ်တင်ပါ,ကယ်တင်သည်၊ ဒုက္ခမှ ကယ်ဆယ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6431,優れる,すぐれる,N3,အလွန်ကောင်းမွန်သည်,သာလွန်ထူးချွန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6432,少しも,すこしも,N3,ကိစ္စမရှိပါဘူး,အနည်းငယ်မျှပင် (အငြင်းပုံစံနှင့်တွဲသုံး),meaning_corrected,editorial_draft_v783_not_expert_verified
+6434,過ごす,すごす,N3,သုံးစွဲ,အချိန်ကုန်ဆုံးသည်၊ ဘဝ သို့မဟုတ် နေ့ရက်များ ဖြတ်သန်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6435,筋,すじ,N3,ယုတ္တိဗေဒ,ကြွက်သား၊ အမျှင်၊ အကြောင်းအရာ၏ အစီအစဉ်နှင့် ဆက်စပ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6436,勧める,すすめる,N3,အကြံပြု,တိုက်တွန်းသည်၊ အကြံပြုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6437,進める,すすめる,N3,ဆက်လုပ်ပါ,ရှေ့သို့တိုးစေသည်၊ လုပ်ငန်းကို ဆက်လက်ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6438,すてき,すてき,N3,ခမ်းနားသော,လှပနှစ်သက်ဖွယ်ကောင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6439,既に,すでに,N3,ပြီးပြီ,ပြီးခဲ့ပြီးသား၊ ယခင်ကတည်းက,meaning_corrected,editorial_draft_v783_not_expert_verified
+6440,すなわち,すなわち,N3,တစ်နည်းပြောရရင်တော့,တစ်နည်းအားဖြင့်၊ ဆိုလိုသည်မှာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6441,全て,すべて,N3,အားလုံး,အားလုံး၊ တစ်ခုမကျန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6442,済ませる,すませる,N3,အပြီးသတ်,လုပ်စရာရှိသည်ကို ပြီးမြောက်အောင်လုပ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6444,為る,する,N3,ဖြစ်လာပါ,လုပ်သည်၊ ဆောင်ရွက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6445,すると,すると,N3,ထို့နောက်,ထိုအခါ၊ ထိုသို့ပြုလုပ်လိုက်သောအခါ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6446,鋭い,するどい,N3,ထက်မြက်သော,ချွန်ထက်သော၊ ထက်မြက်စူးရှသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6447,図,ず,N3,ပုံသဏ္ဍာန်,ပုံ၊ ပုံကြမ်း၊ ဇယားပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6448,随分,ずいぶん,N3,အတော်လေး,အတော်လေး၊ တော်တော်များများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6449,ずっと,ずっと,N3,ထာဝရ,တစ်လျှောက်လုံး၊ ပိုမို၍ အများကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6450,頭痛,ずつう,N3,ခေါင်းကိုက်ခြင်း,ခေါင်းကိုက်ခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6451,性,せい,N3,လိင်ဆက်ဆံခြင်း,လိင်အမျိုးအစား၊ သဘာဝလက္ခဏာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6452,所為,せい,N3,လုပ်ရပ်,အကြောင်းရင်း၊ အပြစ်ကြောင့် (အများအားဖြင့် မကောင်းသောရလဒ်),meaning_corrected,editorial_draft_v783_not_expert_verified
+6453,正,せい,N3,အပြုသဘောဆောင်သော,မှန်ကန်မှု၊ ပုံမှန်ဖြစ်မှု၊ အပေါင်းလက္ခဏာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6454,背,せい,N3,နောက်သို့,ကိုယ်အရပ်အမြင့်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6455,性格,せいかく,N3,ကိုယ်ရည်ကိုယ်သွေး,ပင်ကိုစရိုက်၊ အကျင့်စိတ်နေသဘောထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6456,正確,せいかく,N3,တိကျမှန်ကန်သော,တိကျမှန်ကန်သော,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6457,世紀,せいき,N3,ရာစုနှစ်,ရာစုနှစ်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6458,請求,せいきゅう,N3,တောင်းဆိုမှု,ရပိုင်ခွင့်တစ်ခုကို တောင်းခံခြင်း၊ ငွေတောင်းခံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6461,成功,せいこう,N3,အောင်မြင်မှု,အောင်မြင်မှု,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6462,生産,せいさん,N3,ထုတ်လုပ်မှု,ထုတ်လုပ်ခြင်း၊ ထုတ်လုပ်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6463,正式,せいしき,N3,တရားဝင်,တရားဝင် သတ်မှတ်ထားသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6464,精神,せいしん,N3,ဝိညာဉ်,စိတ်၊ စိတ်ဓာတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6465,成人,せいじん,N3,အရွယ်ရောက်ပြီးသူ,အရွယ်ရောက်ပြီးသူ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6466,成績,せいせき,N3,အဆင့်များ,စာမေးပွဲရလဒ်၊ လုပ်ဆောင်မှုရလဒ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6467,精々,せいぜい,N3,အကောင်းဆုံးအခြေအနေမှာ,အများဆုံးအားဖြင့်၊ တတ်နိုင်သမျှ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6468,製造,せいぞう,N3,ထုတ်လုပ်ခြင်း,ကုန်ပစ္စည်း ထုတ်လုပ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6469,生地,せいち,N3,ပစ္စည်း,မွေးဖွားရာမြေ၊ ဇာတိမြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6470,成長,せいちょう,N3,ကြီးထွားမှု,ကြီးထွားလာခြင်း၊ ဖွံ့ဖြိုးတိုးတက်လာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6472,青年,せいねん,N3,လူငယ်,လူငယ်၊ လူငယ်အမျိုးသား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6473,製品,せいひん,N3,ထုတ်ကုန်,ထုတ်လုပ်ပြီးသော ပစ္စည်း၊ ကုန်ချော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6474,政府,せいふ,N3,အစိုးရ,အစိုးရ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6475,生物,せいぶつ,N3,သက်ရှိအရာ,သက်ရှိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6476,生命,せいめい,N3,ဘဝ,အသက်၊ အသက်ရှင်သန်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6478,咳,せき,N3,ချောင်းဆိုးခြင်း,ချောင်းဆိုးခြင်း၊ ချောင်းဆိုးသံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6479,石炭,せきたん,N3,ကျောက်မီးသွေး,ကျောက်မီးသွေး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6481,石油,せきゆ,N3,ဆီ,ရေနံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6482,世間,せけん,N3,အများပြည်သူ,လောက၊ လူမှုအသိုင်းအဝိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6484,設計,せっけい,N3,ဒီဇိုင်း,ပုံစံရေးဆွဲခြင်း၊ တည်ဆောက်ရန် စီမံဒီဇိုင်းပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6485,説,せつ,N3,သီအိုရီ,အဆို၊ ယူဆချက်၊ သီအိုရီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6486,設備,せつび,N3,ပစ္စည်းကိရိယာ,တပ်ဆင်ထားသော စက်ပစ္စည်းများနှင့် အဆောက်အအုံဆိုင်ရာ ပံ့ပိုးမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6487,節約,せつやく,N3,ငွေစုခြင်း,ငွေ၊ အချိန် သို့မဟုတ် စွမ်းအင် ချွေတာသုံးစွဲခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6488,責める,せめる,N3,အပြစ်တင်ခြင်း,အပြစ်တင်သည်၊ ပြစ်တင်ဝေဖန်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6489,世話,せわする,N3,ဂရုစိုက်မှု,ပြုစုစောင့်ရှောက်သည်၊ ကူညီပံ့ပိုးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6490,専攻,せんこう,N3,မေဂျာ,အထူးပြု လေ့လာသောဘာသာရပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6491,選手,せんしゅ,N3,ကစားသမား,အားကစားသမား၊ ပြိုင်ပွဲဝင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6492,先日,せんじつ,N3,ဟိုတစ်နေ့က,လွန်ခဲ့သောရက်အနည်းငယ်က,meaning_corrected,editorial_draft_v783_not_expert_verified
+6493,選択,せんたく,N3,ရွေးချယ်မှု,ရွေးချယ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6494,税,ぜい,N3,အခွန်,အခွန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6495,税金,ぜいきん,N3,အခွန်,အခွန်ငွေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6496,贅沢,ぜいたく,N3,ဇိမ်ခံပစ္စည်း,ဇိမ်ခံခြင်း၊ လိုအပ်သည်ထက်ပို၍ အကုန်အကျခံခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6497,絶対,ぜったい,N3,လုံးဝ,လုံးဝ၊ မုချ၊ ခြွင်းချက်မရှိ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6498,絶滅,ぜつめつ,N3,မျိုးသုဉ်းခြင်း,မျိုးသုဉ်းခြင်း၊ အားလုံး ပျောက်ကွယ်သွားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6499,是非,ぜひ,N3,ကိုကျွန်တော်ကြိုက်ပါတယ်,မဖြစ်မနေ၊ ကျိန်းသေ (တိုက်တွန်းတောင်းဆိုရာတွင်)၊ အမှားအမှန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6500,善,ぜん,N3,ကောင်းတယ်,ကောင်းမှု၊ ကောင်းမြတ်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6501,全員,ぜんいん,N3,အားလုံး,အဖွဲ့ဝင်အားလုံး၊ လူအားလုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6502,全国,ぜんこく,N3,တစ်နိုင်ငံလုံး,နိုင်ငံတစ်ဝန်းလုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6503,前者,ぜんしゃ,N3,ယခင်,ဖော်ပြခဲ့သည့် အရာနှစ်ခုအနက် ရှေ့တစ်ခု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6506,全体,ぜんたい,N3,တစ်ခုလုံး,တစ်ခုလုံး၊ အားလုံးပေါင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6507,そう,そう,N3,ဟုတ်ကဲ့,ထိုသို့၊ အဲဒီလို,meaning_corrected,editorial_draft_v783_not_expert_verified
+6510,想像,そうぞう,N3,စိတ်ကူးစိတ်သန်း,စိတ်ကူးဖြင့် မှန်းဆတွေးတောခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6511,相続,そうぞく,N3,အမွေဆက်ခံခြင်း,အမွေဆက်ခံခြင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6512,装置,そうち,N3,ကိရိယာ,သတ်မှတ်လုပ်ငန်းကို လုပ်ဆောင်ရန် တပ်ဆင်ထားသောကိရိယာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6513,相当,そうとう,N3,ညီမျှသော,အတော်အတန်၊ ထိုတန်ဖိုး သို့မဟုတ် အဆင့်နှင့် ညီမျှသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6515,底,そこ,N3,အောက်ခြေ,အောက်ခြေ၊ အနက်ဆုံးအပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6516,そこで,そこで,N3,ဒါကြောင့်,ထို့ကြောင့် ထိုအခြေအနေကို တုံ့ပြန်၍,meaning_corrected,editorial_draft_v783_not_expert_verified
+6517,組織,そしき,N3,အဖွဲ့အစည်း,အဖွဲ့အစည်း၊ ဖွဲ့စည်းပုံ၊ ခန္ဓာကိုယ်ရှိ တစ်ရှူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6519,注ぐ,そそぐ,N3,လောင်း,အရည်ကို လောင်းထည့်သည်၊ အာရုံ သို့မဟုတ် စွမ်းအားကို စူးစိုက်ထည့်ဝင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6520,育つ,そだつ,N3,ကြီးပြင်းလာသည်,ကြီးပြင်းလာသည်၊ ကြီးထွားလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6521,そっくり,そっくり,N3,သူတို့က လုံးဝတူတယ်,အလွန်တူညီသော၊ အကုန်လုံး မကျန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6522,そっと,そっと,N3,ညင်သာစွာ,ညင်ညင်သာသာ၊ တိတ်တိတ်ဆိတ်ဆိတ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6523,袖,そで,N3,လက်အိတ်,အဝတ်အစား၏ လက်ပိုင်း၊ အင်္ကျီလက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6524,備える,そなえる,N3,ပြင်ဆင်ပါ,ကြိုတင်ပြင်ဆင်ထားသည်၊ လိုအပ်သည့် ကိရိယာကို တပ်ဆင်ပေးသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6525,その,その,N3,ထို,ထို၊ အဲဒီ (နာမ်၏ရှေ့တွင် သုံး),meaning_corrected,editorial_draft_v783_not_expert_verified
+6526,そのうち,そのうち,N3,နောက်ဆုံးတော့,မကြာမီ တစ်ချိန်ချိန်တွင်၊ ဖော်ပြခဲ့သည့်အရာများအနက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6527,そのまま,そのまま,N3,အဲ့လိုပဲ,ယခင်အခြေအနေအတိုင်း မပြောင်းလဲဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6528,側,そば,N3,ဘေး,အနီးအနား၊ ဘေးနား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6529,粗末,そまつ,N3,အရည်အသွေးညံ့ဖျင်း,အရည်အသွေးနိမ့်သော၊ ဂရုမစိုက်ဘဲ ဆက်ဆံသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6531,それぞれ,それぞれ,N3,တစ်ခုချင်းစီ,အသီးသီး၊ တစ်ခုချင်းစီ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6532,それでも,それでも,N3,သို့သော်လည်း,သို့သော်လည်း၊ ထိုသို့ဖြစ်လျက်နှင့်ပင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6533,それとも,それとも,N3,သို့မဟုတ်,ဒါမှမဟုတ် (ရွေးချယ်မေးခွန်းတွင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+6534,損,そん,N3,ဆုံးရှုံးမှု,အရှုံး၊ နစ်နာမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6535,損害,そんがい,N3,ပျက်စီးမှု,ထိခိုက်ပျက်စီးမှု၊ ဆုံးရှုံးနစ်နာမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6536,尊敬,そんけい,N3,လေးစားမှု,လေးစားကြည်ညိုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6539,象,ぞう,N3,ဆင်,ဆင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6541,他,た,N3,အခြားသူများ,အခြား၊ တခြားအရာ သို့မဟုတ် နေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6542,田,た,N3,လယ်ကွင်း,စပါးစိုက်လယ်ကွင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6543,体育,たいいく,N3,ကာယပညာ,ကာယပညာ၊ ကိုယ်လက်လှုပ်ရှားမှု လေ့ကျင့်ရေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6544,体温,たいおん,N3,ခန္ဓာကိုယ်အပူချိန်,ခန္ဓာကိုယ်အပူချိန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6545,大会,たいかい,N3,ပြိုင်ပွဲ,ပြိုင်ပွဲကြီး၊ လူအများပါဝင်သော အစည်းအဝေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6546,大気,たいき,N3,လေထု,ကမ္ဘာမြေကို ဝန်းရံထားသော လေထု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6547,退屈,たいくつ,N3,ပျင်းရိခြင်း,ပျင်းရိငြီးငွေ့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6548,滞在,たいざい,N3,နေပါ,နေရာတစ်ခုတွင် ခေတ္တတည်းခိုနေထိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6549,大使,たいし,N3,သံအမတ်ကြီး,သံအမတ်ကြီး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6550,大した,たいした,N3,မဟုတ်ပါ,အရေးပါသော၊ အထင်ကြီးလောက်သော (အငြင်းနှင့်တွဲလျှင် သိပ်မထူးခြားသော),meaning_corrected,editorial_draft_v783_not_expert_verified
+6552,対する,たいする,N3,ဆန့်ကျင်ဘက်,ရင်ဆိုင်သည်၊ တစ်စုံတစ်ခုအပေါ် ဦးတည်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6553,大戦,たいせん,N3,မဟာစစ်ပွဲကြီး,စစ်ပွဲကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6554,大抵,たいてい,N3,ပုံမှန်အားဖြင့်,များသောအားဖြင့်၊ အများစု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6555,態度,たいど,N3,သဘောထား,သဘောထား၊ ပြုမူဆက်ဆံပုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6556,大半,たいはん,N3,အများစု,တစ်ဝက်ထက်ပိုသော အများစု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6557,大変,たいへん,N3,ခက်ခဲသော,အလွန်၊ အလွန်ခက်ခဲသော၊ ကြီးလေးသောအခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6558,逮捕,たいほ,N3,ဖမ်းဆီးခြင်း,ရာဇဝတ်မှုသံသယရှိသူကို ဥပဒေအရ ဖမ်းဆီးခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6559,太陽,たいよう,N3,နေရောင်ခြည်,နေ၊ နေမင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6561,大陸,たいりく,N3,တိုက်ကြီး,တိုက်ကြီး,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6562,倒す,たおす,N3,တိုက်ချသည်,လဲကျစေသည်၊ အနိုင်ယူသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6563,宝,たから,N3,ဘဏ္ဍာ,ရတနာ၊ အဖိုးတန်သောအရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6564,互い,たがい,N3,တစ်ဦးကိုတစ်ဦး,အချင်းချင်း၊ တစ်ဦးနှင့်တစ်ဦး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6565,宅,たく,N3,အိမ်,အိမ်၊ နေအိမ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6566,確かめる,たしかめる,N3,အတည်ပြုပါ,မှန်ကန်ကြောင်း စစ်ဆေးအတည်ပြုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6567,多少,たしょう,N3,တစ်နည်းနည်း,အနည်းငယ် သို့မဟုတ် အတော်အတန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6568,助ける,たすける,N3,ကူညီကြပါ,ကူညီသည်၊ ကယ်တင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6569,戦い,たたかい,N3,တိုက်ခိုက်,တိုက်ပွဲ၊ ရုန်းကန်ယှဉ်ပြိုင်မှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6570,戦う,たたかう,N3,တိုက်ခိုက်,တိုက်ခိုက်သည်၊ ရုန်းကန်ယှဉ်ပြိုင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6571,叩く,たたく,N3,ရိုက်ခတ်,ရိုက်သည်၊ ခေါက်သည်၊ ပုတ်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6572,ただ,ただ,N3,သက်သက်,အခမဲ့၊ သာမန်၊ ရုံသက်သက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6573,唯,ただ,N3,ယူအီ,သာလျှင်၊ တစ်ခုတည်း၊ ရုံသက်သက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6574,直ちに,ただちに,N3,ချက်ချင်း,ချက်ချင်း၊ အချိန်မဆိုင်းဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6575,立ち上がる,たちあがる,N3,မတ်တတ်ထပါ,မတ်တတ်ရပ်ထသည်၊ တက်ကြွစွာ စတင်လှုပ်ရှားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6577,達する,たっする,N3,ရောက်ရှိခြင်း,အဆင့် သို့မဟုတ် ပမာဏတစ်ခုသို့ ရောက်ရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6578,唯,たった,N3,ယူအီ,အရေအတွက် အလွန်နည်းကြောင်း အလေးပေး၍ သာလျှင်၊ ပဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6579,たっぷり,たっぷり,N3,လုံလောက်သော,ပြည့်ပြည့်ဝဝ၊ ပေါပေါများများ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6580,経つ,たつ,N3,အောင်လက်မှတ်,အချိန် ကုန်လွန်သွားသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6581,縦,たて,N3,ဒေါင်လိုက်,ဒေါင်လိုက်၊ အလျားလိုက်နှင့် ဆန့်ကျင်သည့် အမြင့်ဘက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6582,たとえ,たとえ,N3,ဥပမာ,ဥပမာပေးပြောဆိုချက်၊ အလင်္ကာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6583,谷,たに,N3,ချိုင့်ဝှမ်း,တောင်များကြား ချိုင့်ဝှမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6585,種,たね,N3,မျိုးစေ့,မျိုးစေ့၊ အစပြုရင်းမြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6586,束,たば,N3,အစုအဝေး,စုစည်းချည်နှောင်ထားသော အစည်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6588,旅,たび,N3,ခရီး,ခရီးသွားခြင်း၊ ခရီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6589,たびたび,たびたび,N3,မကြာခဏ,အကြိမ်ကြိမ်၊ မကြာခဏ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6590,多分,たぶん,N3,ဖြစ်ကောင်းဖြစ်နိုင်,ဖြစ်နိုင်ခြေများစွာဖြင့်၊ ဖြစ်လောက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6591,弾,たま,N3,ကျည်ဆန်,ကျည်ဆန်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6592,玉,たま,N3,ဘောလုံး,လုံးဝန်းသောအရာ၊ အလုံး၊ ပုတီးလုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6593,球,たま,N3,ဘောလုံး,စက်လုံးပုံ အရာဝတ္ထု၊ ဘောလုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6594,偶々,たまたま,N3,တိုက်ဆိုင်စွာပဲ,တိုက်တိုက်ဆိုင်ဆိုင်၊ မရည်ရွယ်ဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6595,たまらない,たまらない,N3,မငြင်းဆန်နိုင်သော,သည်းမခံနိုင်လောက်သော၊ မခံမရပ်နိုင်လောက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6596,試し,ためし,N3,စမ်းကြည့်ပါ,စမ်းသပ်ကြည့်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6597,試す,ためす,N3,ကြိုးစားပါ,မှန်ကန်မှု သို့မဟုတ် စွမ်းရည်ကို စမ်းသပ်ကြည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6598,便り,たより,N3,သတင်း,သတင်းစကား၊ ပေးစာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6599,頼る,たよる,N3,အားကိုး,အားကိုးသည်၊ မှီခိုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6600,単位,たんい,N3,ယူနစ်,တိုင်းတာမှုယူနစ်၊ ပညာရေးခရက်ဒစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6602,単純,たんじゅん,N3,ရိုးရှင်းသော,မရှုပ်ထွေးဘဲ ရိုးရှင်းသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6603,誕生,たんじょう,N3,မွေးဖွားခြင်း,မွေးဖွားခြင်း၊ အသစ်ပေါ်ပေါက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6604,担当,たんとう,N3,တာဝန်ခံ,တာဝန်ယူဆောင်ရွက်ခြင်း၊ တာဝန်ခံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6605,単なる,たんなる,N3,ရိုးရိုးလေး,ရုံသက်သက်သာဖြစ်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6606,単に,たんに,N3,ရိုးရှင်းစွာ,ရုံသက်သက်၊ သာလျှင်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6608,題,だい,N3,ဘာသာရပ်,ခေါင်းစဉ်၊ မေးခွန်း၊ ပြဿနာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6609,代金,だいきん,N3,ဈေးနှုန်း,ကုန်ပစ္စည်း သို့မဟုတ် ဝန်ဆောင်မှုအတွက် ပေးချေရမည့်ငွေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6610,大臣,だいじん,N3,ဝန်ကြီး,အစိုးရဝန်ကြီး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6611,大統領,だいとうりょう,N3,သမ္မတ,နိုင်ငံ၏ သမ္မတ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6612,代表,だいひょう,N3,ကိုယ်စားလှယ်,ကိုယ်စားလှယ်၊ ကိုယ်စားပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6613,大部分,だいぶぶん,N3,အများစု,အများစု၊ အစိတ်အပိုင်းအများဆုံး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6614,代理,だいり,N3,အစားထိုး,အခြားသူအစား ကိုယ်စားဆောင်ရွက်ခြင်း၊ ကိုယ်စားလှယ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6616,だが,だが,N3,ဒါပေမယ့်,သို့သော်၊ ဒါပေမဲ့,meaning_corrected,editorial_draft_v783_not_expert_verified
+6617,だけど,だけど,N3,ဒါပေမယ့်,ဒါပေမဲ့၊ သို့ပေမဲ့ (စကားပြောပုံစံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+6618,だって,だって,N3,ဘာလို့လဲဆိုတော့,ဘာလို့လဲဆိုတော့၊ တောင်မှ၊ လည်းပဲ (စကားစပ်အလိုက်),meaning_corrected,editorial_draft_v783_not_expert_verified
+6619,黙る,だまる,N3,တိတ်ဆိတ်ခြင်း,စကားမပြောဘဲ တိတ်ဆိတ်နေသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6620,駄目,だめ,N3,မဟုတ်ပါ,မဖြစ်နိုင်သော၊ အသုံးမဝင်သော၊ မလုပ်ရသော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6621,誰か,だれか,N3,တစ်စုံတစ်ယောက်,တစ်စုံတစ်ယောက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6623,男子,だんし,N3,ယောက်ျားလေးများ,အမျိုးသား၊ ယောက်ျားလေး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6624,団体,だんたい,N3,အဖွဲ့,အဖွဲ့အစည်း၊ လူအုပ်စု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6625,地,ち,N3,မြေကြီး,မြေ၊ မြေပြင်၊ နေရာဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6626,地位,ちい,N3,ရာထူး,လူမှုရေး သို့မဟုတ် အလုပ်အကိုင်ဆိုင်ရာ အဆင့်အတန်း၊ ရာထူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6627,地域,ちいき,N3,ဒေသ,ဒေသ၊ နယ်မြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6628,知恵,ちえ,N3,ဉာဏ်ပညာ,ဉာဏ်ပညာ၊ ပြဿနာဖြေရှင်းနိုင်သော အကြံဉာဏ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6629,地下,ちか,N3,မြေအောက်,မြေအောက်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6630,近頃,ちかごろ,N3,မကြာသေးမီက,မကြာသေးမီက၊ ဒီရက်ပိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6631,違い,ちがい,N3,ကွာခြားချက်,ခြားနားချက်၊ ကွာခြားမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6632,違いない,ちがいない,N3,သံသယဖြစ်စရာ မလိုပါဘူး။,မုချဖြစ်သည်၊ သေချာပေါက် ဖြစ်မည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6633,地球,ちきゅう,N3,မြေကြီး,ကမ္ဘာမြေဂြိုဟ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6634,地区,ちく,N3,ခရိုင်,သတ်မှတ်ထားသော ဒေသ၊ ရပ်ကွက်နယ်မြေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6635,遅刻,ちこく,N3,အချိန်နောက်ကျခြင်း,သတ်မှတ်ချိန်ထက် နောက်ကျခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6637,知事,ちじ,N3,အုပ်ချုပ်ရေးမှူး,ဂျပန်ပြည်နယ်အဆင့် အုပ်ချုပ်ရေးမှူး,meaning_corrected,editorial_draft_v783_not_expert_verified
+6638,父親,ちちおや,N3,ဖခင်,ဖခင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6639,知能,ちのう,N3,ထောက်လှမ်းရေး,ဉာဏ်ရည်၊ သိမြင်နားလည်နိုင်စွမ်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6640,地平線,ちへいせん,N3,မိုးကုပ်စက်ဝိုင်း,မြေပြင်နှင့် ကောင်းကင် ဆုံမြင်ရသော မိုးကုပ်စက်ဝိုင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6641,地方,ちほう,N3,ဒေသ,ဒေသ၊ မြို့တော် သို့မဟုတ် မြို့ကြီးပြင်ပဒေသ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6642,茶,ちゃ,N3,လက်ဖက်ရည်,လက်ဖက်ရည်၊ လက်ဖက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6643,ちゃんと,ちゃんと,N3,စနစ်တကျ,သေသေချာချာ၊ စနစ်တကျ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6644,中,ちゅう,N3,အလယ်အလတ်,အတွင်း၊ အလယ်၊ လုပ်ဆောင်နေစဉ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6645,注,ちゅう,N3,မှတ်ချက်,မှတ်ချက်၊ ရှင်းလင်းချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6647,中学,ちゅうがく,N3,အလယ်တန်းကျောင်း,အလယ်တန်းကျောင်း,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6648,中古,ちゅうこ,N3,အသုံးပြုပြီးသား,တစ်ပါးသူ အသုံးပြုခဲ့ပြီးသော၊ တစ်ပတ်ရစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6649,中止,ちゅうし,N3,ပယ်ဖျက်,စီစဉ်ထားသည့် သို့မဟုတ် ဆောင်ရွက်နေသည့်အရာကို ရပ်ဆိုင်းခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6651,昼食,ちゅうしょく,N3,နေ့လည်စာ,နေ့လယ်စာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6652,中心,ちゅうしん,N3,အလယ်ဗဟို,ဗဟို၊ အဓိကအချက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6653,注目,ちゅうもく,N3,အာရုံစိုက်မှု,အာရုံစိုက်ကြည့်ရှုခြင်း၊ သတိထားစောင့်ကြည့်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6654,注文,ちゅうもん,N3,မှာယူမှု,မှာယူခြင်း၊ အော်ဒါတင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6655,長期,ちょうき,N3,ရေရှည်,ရှည်လျားသော အချိန်ကာလ၊ ရေရှည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6657,調子,ちょうし,N3,အခြေအနေ,အလုပ်လုပ်ပုံ သို့မဟုတ် ကျန်းမာရေးအခြေအနေ၊ အသံနေအသံထား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6658,頂上,ちょうじょう,N3,အပေါ်ဆုံး,တောင်ထိပ်၊ အမြင့်ဆုံးနေရာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6659,ちょうだい,ちょうだい,N3,ကျွန်တော့်ကိုပေးပါ,ပေးပါ၊ လုပ်ပေးပါ (ရင်းနှီးသော စကားပြောအသုံး),meaning_corrected,editorial_draft_v783_not_expert_verified
+6660,貯金,ちょきん,N3,ကယ်တင်ခြင်း,ငွေစုခြင်း၊ စုဆောင်းထားသောငွေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6661,直接,ちょくせつ,N3,တိုက်ရိုက်,တိုက်ရိုက်၊ ကြားခံမရှိဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6662,著者,ちょしゃ,N3,စာရေးသူ,စာရေးသူ၊ စာအုပ်ရေးသားသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6663,対,つい,N3,နှင့်,အတွဲ၊ တစ်စုံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6664,遂に,ついに,N3,နောက်ဆုံးတော့,နောက်ဆုံးတွင်၊ အဆုံး၌,meaning_corrected,editorial_draft_v783_not_expert_verified
+6666,通学,つうがく,N3,ကျောင်းသို့ သွားလာခြင်း,ကျောင်းသို့ ပုံမှန်သွားလာခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6668,通信,つうしん,N3,ဆက်သွယ်ရေး,သတင်းအချက်အလက် ဆက်သွယ်ပေးပို့ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6669,通じる,つうじる,N3,နားလည်နိုင်မှာပါ,လမ်းကြောင်း ချိတ်ဆက်သည်၊ အကြောင်းအရာ နားလည်ရောက်ရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6670,捕まる,つかまる,N3,ဖမ်းခံရသည်,ဖမ်းမိခံရသည်၊ ဖမ်းဆီးခံရသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6671,掴む,つかむ,N3,ဆုပ်ကိုင်,ဆုပ်ကိုင်သည်၊ ဖမ်းဆုပ်သည်၊ အဓိကအချက်ကို သဘောပေါက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6673,月,つき,N3,လ,လ၊ လမင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6674,付き合い,つきあい,N3,ဆက်ဆံရေး,အပြန်အလှန် ပေါင်းသင်းဆက်ဆံမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6675,次々,つぎつぎ,N3,တစ်ခုပြီးတစ်ခု,တစ်ခုပြီးတစ်ခု ဆက်တိုက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6676,就く,つく,N3,ယူရန်,ရာထူးတာဝန် သို့မဟုတ် အလုပ်တစ်ခုကို စတင်ထမ်းဆောင်သည်၊ သတ်မှတ်နေရာတွင် ထိုင်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6677,注ぐ,つぐ,N3,လောင်း,ခွက်ထဲသို့ အရည်လောင်းထည့်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6678,付ける,つける,N3,ဝတ်ဆင်ခြင်း,တပ်ဆင်သည်၊ တွဲကပ်သည်၊ ထည့်ပေါင်းသည်၊ အမှတ်အသားပြုသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6679,土,つち,N3,မြေဆီလွှာ,မြေကြီး၊ မြေဆီလွှာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6680,包み,つつみ,N3,ထုပ်ပိုးခြင်း,ထုပ်ပိုးထားသောအရာ၊ အထုပ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6681,続き,つづき,N3,ဆက်လက်လုပ်ဆောင်ခြင်း,ဆက်လက်ဖြစ်ပေါ်သော အပိုင်း၊ အဆက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6682,務め,つとめ,N3,တာဝန်,ထမ်းဆောင်ရမည့် တာဝန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6683,勤め,つとめ,N3,အလုပ်အကိုင်,အလုပ်တာဝန်၊ ဝန်ထမ်းအဖြစ် လုပ်ကိုင်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6684,繋ぐ,つなぐ,N3,ချိတ်ဆက်ပါ,ချည်ချည်နှောင်သည်၊ ဆက်သွယ်ချိတ်ဆက်သည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6685,常に,つねに,N3,အမြဲတမ်း,အမြဲတမ်း၊ အစဉ်တစိုက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6686,角,つの,N3,ထောင့်,တိရစ္ဆာန်၏ ဦးချို,meaning_corrected,editorial_draft_v783_not_expert_verified
+6687,翼,つばさ,N3,တောင်ပံများ,အတောင်၊ တောင်ပံ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6688,つまり,つまり,N3,တစ်နည်းပြောရရင်တော့,အတိုချုပ်အားဖြင့်၊ ဆိုလိုသည်မှာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6689,罪,つみ,N3,အပြစ်,ပြစ်မှု၊ အပြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6690,詰める,つめる,N3,ထုပ်ပိုးပါ,ကျပ်ကျပ်ထည့်သည်၊ ကြားအကွာအဝေး ကျဉ်းစေသည်၊ အသေးစိတ်ညှိနှိုင်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6691,積もる,つもる,N3,ပုံထားရန်,အလွှာလိုက် စုပုံလာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6692,梅雨,つゆ,N3,မိုးရာသီ,ဂျပန်တွင် နွေရာသီအစ၌ ဖြစ်လေ့ရှိသော မိုးဆက်တိုက်ရွာသည့်ကာလ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6693,辛い,つらい,N3,ခက်ခဲသော,စိတ်ပိုင်း သို့မဟုတ် ကိုယ်ပိုင်းဆိုင်ရာ ခံစားရခက်သော,meaning_corrected,editorial_draft_v783_not_expert_verified
+6694,釣,つり,N3,ငါးဖမ်းခြင်း,ငါးမျှားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6695,連れ,つれ,N3,အဖော်,အတူလိုက်ပါလာသော အဖော်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6696,提案,ていあん,N3,အကြံပြုချက်,အကြံအစည် သို့မဟုတ် အစီအစဉ်တစ်ခု တင်ပြအဆိုပြုခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6697,定期,ていき,N3,ပုံမှန်,သတ်မှတ်ကာလ၊ ပုံမှန်ကာလအလိုက် (定期券 စသည့်အသုံးတွင်),meaning_corrected,editorial_draft_v783_not_expert_verified
+6700,程度,ていど,N3,ဘွဲ့,အတိုင်းအတာ၊ အဆင့်၊ ခန့်မှန်းပမာဏ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6702,敵,てき,N3,ရန်သူ,ရန်သူ၊ ပြိုင်ဘက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6703,適する,てきする,N3,သင့်လျော်သော,သင့်တော်သည်၊ ကိုက်ညီမှုရှိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6707,手品,てじな,N3,မှော်ပညာ,မျက်လှည့်ပညာ၊ မျက်လှည့်ပြကွက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6708,徹底,てってい,N3,စေ့စပ်သေချာမှု,အဆုံးတိုင် စေ့စပ်သေချာစွာ ဆောင်ရွက်ခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6709,鉄,てつ,N3,သံ,သံသတ္တု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6710,哲学,てつがく,N3,ဒဿနိကဗေဒ,ဒဿနိကဗေဒ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6711,手伝い,てつだい,N3,ကူညီကြပါ,ကူညီလုပ်ကိုင်ပေးခြင်း၊ ကူညီသူ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6712,鉄道,てつどう,N3,ရထားလမ်း,ရထားလမ်း၊ မီးရထား သယ်ယူပို့ဆောင်ရေးစနစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6713,徹夜,てつや,N3,တစ်ညလုံး မအိပ်ဘဲနေခြင်း,တစ်ညလုံး မအိပ်ဘဲ နေခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
+6714,手間,てま,N3,အချိန်နှင့် ကြိုးစားအားထုတ်မှု,လုပ်ငန်းတစ်ခုအတွက် လိုအပ်သောအချိန်နှင့် လုပ်အား,meaning_corrected,editorial_draft_v783_not_expert_verified
+6716,天候,てんこう,N3,ရာသီဥတု,ရာသီဥတုအခြေအနေ,meaning_corrected,editorial_draft_v783_not_expert_verified
+6717,天然,てんねん,N3,သဘာဝအတိုင်း,လူဖန်တီးထားခြင်းမဟုတ်သော သဘာဝဖြစ်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6718,出会い,であい,N3,ကြုံတွေ့ရခြင်း,တွေ့ဆုံခြင်း၊ ဆုံစည်းမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6719,出会う,であう,N3,ကြုံတွေ့ရခြင်း,တွေ့ဆုံသည်၊ မမျှော်လင့်ဘဲ ဆုံစည်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6720,出来事,できごと,N3,ဖြစ်ရပ်,ဖြစ်ပျက်ခဲ့သော အဖြစ်အပျက်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6721,できる,できる,N3,လုပ်နိုင်,လုပ်နိုင်သည်၊ ပြီးစီးလာသည်၊ ဖြစ်ပေါ်လာသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6722,出来るだけ,できるだけ,N3,တတ်နိုင်သမျှ,တတ်နိုင်သမျှ,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6723,できれば,できれば,N3,ဖြစ်နိုင်လျှင်,ဖြစ်နိုင်လျှင်,meaning_retained_after_review,editorial_draft_v783_not_expert_verified
+6724,ですから,ですから,N3,ထို့ကြောင့်,ဒါကြောင့်၊ ထို့ကြောင့် (ယဉ်ကျေးသော ပုံစံ),meaning_corrected,editorial_draft_v783_not_expert_verified
+6795,流す,ながす,N3,ဖြူဖျော့ခြင်း,စီးဆင်းစေသည်၊ မျက်ရည်ကျသည်၊ တက္ကစီဖြင့် ခရီးသည်ရှာမောင်းသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6829,日中,にっちゅう,N3,နေ့ခင်းဘက်,နေ့ခင်းဘက်၊ နေ့အချိန်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6932,轢く,ひく,N3,ကျော်ပြေး,ယာဉ်ဖြင့် လူ သို့မဟုတ် တိရစ္ဆာန်ကို တိုက်မိကြိတ်မိသည်,meaning_corrected,editorial_draft_v783_not_expert_verified
+6977,不幸,ふこう,N3,ကံဆိုးမှု,ကံမကောင်းမှု၊ မပျော်ရွှင်မှု၊ မိသားစုတွင် လူသေဆုံးမှု,meaning_corrected,editorial_draft_v783_not_expert_verified
+6991,ふと,ふと,N3,ရုတ်တရက်,ရုတ်တရက်၊ မထင်မှတ်ဘဲ,meaning_corrected,editorial_draft_v783_not_expert_verified
+7004,無事,ぶじ,N3,ဘေးကင်းစွာ,ဘေးအန္တရာယ်မရှိခြင်း၊ ဘေးကင်းစွာ,meaning_corrected,editorial_draft_v783_not_expert_verified
+7231,留学,りゅうがく,N3,ပြည်ပမှာ ပညာသင်ယူပါ,နိုင်ငံခြားသို့ သွားရောက်ပညာသင်ကြားခြင်း,meaning_corrected,editorial_draft_v783_not_expert_verified
