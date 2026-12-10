@@ -1,9 +1,9 @@
 [build]
   # QA-only, owner-approved migration / hosting. Never build this branch for any other site.
   ignore = '''if [ "$NETLIFY" = "true" ] && [ "$SITE_ID" = "56d19e67-cc2c-4bfe-802e-ce3c198494a3" ] && [ "$BRANCH" = "qa/listening-main-parity-20261205" ] && [ "$CONTEXT" = "production" ]; then exit 1; fi; exit 0'''
-  command = "npm run build:listening-qa"
+  command = "node qa/listening-real-integration/integration/build-pr39.mjs"
   publish = "dist"
-  functions = "netlify/functions"
+  functions = "netlify/qa39-functions"
 
 [functions]
   node_bundler = "esbuild"

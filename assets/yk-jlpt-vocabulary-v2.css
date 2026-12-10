@@ -1,0 +1,12 @@
+/* Only V2 dictionary vocabulary; shared compact row styles from Grammar. */
+.yk-jv2-vocab-tools{display:grid;gap:8px;min-width:0}
+.yk-jv2-vocab-tools p{margin:0}
+#ykJv2VocabSearch{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #64565e;border-radius:10px;padding:8px 12px;background:transparent;color:inherit;font:inherit}
+.yk-jv2-vocab-row .yk-jv2-grammar-toggle small{font-size:12px;opacity:.8}
+.yk-jv2-vocab-panel{padding:12px;border:1px solid #67525c;border-radius:12px;margin:0 0 10px;overflow-wrap:anywhere}
+.yk-jv2-vocab-panel p{line-height:1.8;margin:5px 0 10px}
+.yk-jv2-vocab-panel a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+.yk-jv2-vocab-pages{display:flex;gap:10px;justify-content:space-between;margin:12px 0 0}
+.yk-jv2-vocab-pages button{min-height:44px;flex:1}
+.yk-jv2-vocab-pages button:disabled{opacity:.5;cursor:default}
+#ykJv2VocabCount{scroll-margin-top:150px}

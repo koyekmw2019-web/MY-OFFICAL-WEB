@@ -1,0 +1,24 @@
+# YKOC JLPT Learning Center UI/UX V2 — Phase 01 audit
+2026-12-09 JST | Base 8aa1aa8001121a68486b174dc47dd94cd3e1f1b8 | QA only; no deployment approval.
+## Approved user scope
+- Keep the screenshot-2 welcome/hero, Daily Practice, Explore Lessons, countdown and disclaimer as a short landing page; no lesson list below.
+- Explore Lessons opens a separate level/category chooser (N5–N1). Each learning category has its own view and clear back navigation.
+- Grammar and Vocabulary use compact numbered rows, short meaning, favorite and one expanded item at a time. Preserve full existing grammar explanations, 3 JP/MM/EN examples, furigana and highlights. Vocabulary takes meaning/reading/example from the approved Dictionary Bank, not invented examples.
+- Kanji compact selectable grid; Reading and Listening separate focused exercise views, preserve reading types, existing TTS/transcript/feedback. Mock Exam retains existing route and engine. Keep saved/daily/progress routes and N2 Same Meaning.
+- Do not change shared header, dock, menu, themes, loading, auth, access, payment, exams, DB, YKCR, pending dictionary project or production until explicitly approved.
+## Read-only audit of base source
+- Existing routes: generated /study/jlpt-center.html (category chooser), /study/jlpt-learning.html (welcome + level + all lesson content), /study/jlpt-grammar-detail.html (direct ID-based detail). The generated content adds 524 grammar lessons (N5 40, N4 81, N3 137, N2 139, N1 127); preserve final built content and stable IDs. Existing learning state supports N[1-5]-[vgkrl]-numeric IDs and 2,000 completed/bookmark entries. Do NOT bulk insert Dictionary rows into this state or silently raise server limits.
+- Dictionary original source: 8542 rows; memberships N5 1157, N4 93, N3 1763, N2 2119, N1 3487. Some rows belong to multiple levels. 8541 exact distinct word/reading pairs; duplicate 許可/きょか appears under N2/N3. 42 rows have both example_ja and example_my; 609 have empty English. 5735 marked machine_translation_draft. These are base-source counts, not validation of pending dictionary QA, final overlays or live overrides.
+- Current curriculum source has 12 vocabulary entries per level, 8 kanji per level, 11 reading and 11 listening across levels before generated supplements. Exact word/reading match is incomplete; 14 of 60 vocabulary entries have no matching normalized pair and 30 of 60 have a match tagged with the same level. Do not delete/relabel legacy learning entries or change their IDs/progress. Keep them available until mapping is validated, make unmapped items explicit, avoid fabricated readings/examples or inferred levels.
+- Use dictionary's published data/approved correction path and explicit level membership. Preserve provenance, quality flags and correction workflow. A dedicated level-specific display index may be generated, not a second independently edited word bank. Stable identity/duplicate disambiguation and bookmarking scope require a design before integration; reuse old IDs only with verified mapping. No expansion of cloud state/backend in this UI phase.
+## Footer and scroll contract (release blocker)
+- Every redesigned route: mobile dock clearance exactly once (existing spacer OR scoped content padding, never both); retain safe-area and required fixed navigation clearance. No fixed document height or blanket overflow:hidden to hide errors. Short pages may naturally have unused viewport area but must not create extra scroll. Long pages: at maximum scroll, last meaningful content must be completely above the visible dock, target gap 8–32 CSS px, hard maximum 40 px; no horizontal overflow. Expanded/closed, empty/loading/error states, search results, keyboard and back/forward all tested.
+- Test 320/360/390/412/430/720 widths, desktop 768/1280, dark/light; test long and short content, N5–N1, menus, existing dock links and page history. Chromium automation plus real Android/iOS smoke when available. Verify measured gaps, not screenshots alone. Do not assert full device or production stability from synthetic local tests.
+- Preserve earlier 177 checks (39 exam layout, 78 image decode/review, 60 grammar footer cases); run production regression and verify all routes and no unauthorized changes.
+## Implementation sequence
+1. Read-only audit and reproducible dictionary audit (this commit).
+2. Split welcome landing and chooser using generated route layering; preserve legacy deep links and full existing routes. QA navigation and footer before moving on.
+3. Compact Grammar list with inline disclosure; preserve direct detail fallback and IDs.
+4. Dictionary Vocabulary mapping and UI with explicit unmatched/quality policy; separate from pending Dictionary Bank expansion.
+5. Kanji/Reading/Listening, saved/daily/progress, comprehensive integration QA.
+6. Preview and approval before main merge/publish. No production changes in this branch without explicit approval.

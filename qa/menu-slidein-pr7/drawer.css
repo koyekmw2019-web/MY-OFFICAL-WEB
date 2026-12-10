@@ -201,3 +201,35 @@ html[data-yk-ui-theme='light'] #siteMenu.ykoc-drawer #ykoc-more .eyebrow{color:#
 html[data-yk-ui-theme='light'] #siteMenu.ykoc-drawer #ykoc-more{background:#f6f6f4!important;color:#171717!important}
 html[data-yk-ui-theme='light'] #siteMenu.ykoc-drawer .ykoc-drawer-head{border-bottom-color:#e1e1e1!important}
 html[data-yk-ui-theme='light'] #siteMenu.ykoc-drawer .menu-kicker{color:#767676}
+
+/* Menu UI: hide only the background language controls while the drawer is open. */
+body.menu-open :is(.yk-ui-lang-picker,#ykDashboardLangPicker,#vcLanguage):not(#siteMenu *) {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+/* Preserve the existing login and signup anchors, routes and translation hooks. */
+#siteMenu.ykoc-drawer #moreGuest .actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  align-items:stretch;
+}
+#siteMenu.ykoc-drawer #moreGuest .actions :is(.pill,.underlink) {
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:0;min-height:48px;height:auto;padding:10px 8px;
+  border:1px solid transparent;border-radius:999px;
+  font-size:13px;font-weight:800;line-height:1.5;text-align:center;
+  text-decoration:none;overflow-wrap:anywhere;
+}
+#siteMenu.ykoc-drawer #moreGuest .actions .underlink {
+  background:#1c1c1e;color:#fff;border-color:#505055;
+}
+html[data-yk-ui-theme='light'] #siteMenu.ykoc-drawer #moreGuest .actions .underlink {
+  background:#fff;color:#171717;border-color:#b9b9be;
+}
+#siteMenu.ykoc-drawer #moreGuest .actions :is(.pill,.underlink):focus-visible {
+  outline:2px solid #d71920;outline-offset:2px;
+}
+@media(max-width:320px) {
+  #siteMenu.ykoc-drawer #moreGuest .actions {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
