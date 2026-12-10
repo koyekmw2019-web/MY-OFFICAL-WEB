@@ -1,0 +1,235 @@
+name: YKOC isolated combined QA Dec 10
+on:
+  push:
+    branches: ['qa/ci-combined-20261210']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ykoc_ci
+          POSTGRES_PASSWORD: ykoc_ci_test_only
+          POSTGRES_DB: ykoc_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ykoc_ci -d ykoc_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5bf361b525b43a1584ba2b4dff69f697e7197d86'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm install --no-package-lock
+      - name: Record approved backend hashes
+        run: sha256sum netlify/functions/_shared/security.mts netlify/functions/_shared/exam-autosave.mts netlify/functions/exam-access.mts netlify/functions/exam-checkpoint.mts netlify/functions/exam-attempt-submit.mts
+      - name: Existing regression tests
+        run: npm test
+      - name: Generate production deploy directory
+        run: npm run build
+      - name: v7.89.0 production-specific regression tests
+        run: npm run verify:v7890
+      - name: Compile Netlify Functions without production access
+        run: |
+          npx esbuild netlify/functions/ordinary-second-start.mts netlify/functions/ordinary-second-review.mts netlify/functions/exam-checkpoint.mts netlify/functions/exam-attempt-submit.mts --bundle --platform=node --format=esm --packages=external --outdir=/tmp/ykoc-v7890-function-check
+      - name: Rehearse every SQL migration against disposable PostgreSQL
+        env:
+          PGPASSWORD: ykoc_ci_test_only
+        run: |
+          for migration in netlify/database/migrations/*.sql; do
+            if [[ "$migration" == *20261124154000_v7890_ordinary_second.sql ]]; then
+              psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -v ON_ERROR_STOP=1 -c "INSERT INTO exam_attempts(user_id, exam_type, access_mode) VALUES('ci_keep_existing','car','free');"
+            fi
+            psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          test "$(psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -tAc "SELECT COUNT(*) FROM exam_attempts WHERE user_id='ci_keep_existing'")" = "1"
+          psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -v ON_ERROR_STOP=1 -c "INSERT INTO exam_attempts(user_id,exam_type,access_mode) VALUES('ci_second_user','ordinary_second','free');"
+          test "$(psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -tAc "SELECT COUNT(*) FROM exam_attempt_question_sets")" = "0"
+      - name: Static-source safety conditions
+        run: |
+          test ! -e dist/mock-second-license-qa.html
+          test -e dist/mock-second-license.html
+          test ! -e dist/.local-menu-build
+      - name: Five-project targeted regression on exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "5bf361b525b43a1584ba2b4dff69f697e7197d86"
+          npm install --prefix "$RUNNER_TEMP/ykoc-pglite" --no-package-lock @electric-sql/pglite@0.3.14
+          export YKOC_PGLITE_MODULE="$RUNNER_TEMP/ykoc-pglite/node_modules/@electric-sql/pglite/dist/index.js"
+          node --experimental-strip-types --test tests/customer-email.test.mjs tests/customer-email-health.test.mjs
+          node --test features/listening/tests/*.test.mjs
+          for n in $(seq 1 10); do node "tests/dictionary-review-20261207-phase$n.mjs" --release; done
+          node features/listening/integration/apply-listening-ui.mjs --candidate dist
+          test -f dist/study/listening-center.html
+
+  dashboard:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5bf361b525b43a1584ba2b4dff69f697e7197d86'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: |
+          npm install --no-package-lock
+          npm run build
+      - name: Install isolated browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Role, access, language, card geometry and footer regression
+        run: |
+          YK7912_SCREENSHOT_DIR="$RUNNER_TEMP/dashboard-v2-screenshots" python tests/v7912-dashboard-browser.py
+
+  active-exams:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5bf361b525b43a1584ba2b4dff69f697e7197d86'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          npm install --no-package-lock
+          node scripts/audit-jlpt-ux-v2.mjs
+          npm run build
+      - name: Browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/exam-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/exam-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run isolated active exam tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/exam-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-vocabulary-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-focus-v2.browser.cjs
+
+  guest-browser:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5bf361b525b43a1584ba2b4dff69f697e7197d86'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build existing static site
+        run: |
+          npm install --no-package-lock
+          npm run build
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/menu-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/menu-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Guest-only browser checks against localhost dist
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/menu-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          cat > "$RUNNER_TEMP/menu-browser/test.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const origin='http://127.0.0.1:8765';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const failures=[];
+            try {
+              for(const width of [320,360,390,412,768]){
+                const ctx=await browser.newContext({viewport:{width,height:820},serviceWorkers:'block',reducedMotion:'reduce'});
+                try {
+                  await ctx.route('**/*',route=>{
+                    const u=new URL(route.request().url());
+                    if(u.origin!==origin || !['GET','HEAD'].includes(route.request().method()) || u.pathname.startsWith('/.netlify/') || u.pathname.startsWith('/api/')) return route.abort();
+                    return route.continue();
+                  });
+                  const page=await ctx.newPage();
+                  page.setDefaultTimeout(10000);
+                  await page.goto(origin+'/#home',{waitUntil:'domcontentloaded'});
+                  const picker=page.locator('.yk-ui-lang-picker .yk-ui-lang-trigger').first();
+                  await picker.waitFor({state:'visible'});
+                  const drawer=page.locator('#siteMenu');
+                  const open=page.locator('#menuToggle');
+                  const close=page.locator('#menuClose');
+                  const login=drawer.locator('#moreGuest [data-drawer-label="login"]');
+                  const signup=drawer.locator('#moreGuest [data-drawer-label="create"]');
+                  await open.click();
+                  await drawer.waitFor({state:'visible'});
+                  await picker.waitFor({state:'hidden'});
+                  assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('menu-open')),true);
+                  assert.equal(await drawer.getAttribute('aria-hidden'),'false');
+                  for(const lang of ['my','en','ja']){
+                    const button=drawer.locator('[data-more-lang="'+lang+'"]');
+                    await button.click();
+                    assert.equal(await button.getAttribute('aria-pressed'),'true');
+                    assert.equal(await page.evaluate(()=>localStorage.getItem('yk_lang')),lang);
+                    await login.scrollIntoViewIfNeeded();
+                    await login.waitFor({state:'visible'});
+                    await signup.waitFor({state:'visible'});
+                    await picker.waitFor({state:'hidden'});
+                    const a=await login.boundingBox(),b=await signup.boundingBox();
+                    assert(a&&b);
+                    assert(Math.abs(a.width-b.width)<=1,'unequal widths');
+                    assert(a.height>=48&&b.height>=48,'minimum height');
+                    if(width>320){assert(Math.abs(a.height-b.height)<=1,'unequal heights');assert(Math.abs(a.y-b.y)<=1,'not aligned');}
+                    else assert(b.y>=a.y+a.height-1,'not stacked');
+                    for(const el of [login,signup]){
+                      assert(await el.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),'button content overflow');
+                    }
+                    assert.equal(new URL(await login.getAttribute('href'),origin).pathname,'/login.html');
+                    const target=new URL(await signup.getAttribute('href'),origin);
+                    assert.equal(target.pathname,'/login.html');
+                    assert.equal(target.hash,'#signupForm');
+                    console.log('PASS',width,lang,JSON.stringify({login:a,signup:b}));
+                  }
+                  await close.click();
+                  await drawer.waitFor({state:'hidden'});
+                  await picker.waitFor({state:'visible'});
+                  await open.click();
+                  await drawer.waitFor({state:'visible'});
+                  await page.keyboard.press('Escape');
+                  await drawer.waitFor({state:'hidden'});
+                  await picker.waitFor({state:'visible'});
+                  console.log('PASS open/close/Escape/restored',width);
+                } catch(e){failures.push(width+': '+e.message); console.error('FAIL',width,e.stack);}
+                finally {await ctx.close();}
+              }
+            } finally {await browser.close();}
+            assert.deepEqual(failures,[]);
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/menu-browser/test.cjs"
