@@ -93,6 +93,17 @@ test('published dist uses production page with no answer bank or QA page',()=>{
  assert(readFileSync(join(dist,'mock-exams.html'),'utf8').includes('/mock-second-license.html'));
 });
 
+test('public privacy policy is linked from the drawer end and desktop footer',()=>{
+ const dist=resolve('dist');
+ const home=readFileSync(join(dist,'index.html'),'utf8');
+ const drawer=home.match(/<aside\b[^>]*\bid="siteMenu"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+ assert.ok(drawer);
+ assert.match(drawer,/<\/footer>\s*<a\b[^>]*href="\/privacy\.html"[^>]*>Privacy Policy<\/a>\s*<\/div>\s*<\/div>\s*<\/aside>/);
+ assert.match(home,/<p class="yk-desktop-privacy-notice"[^>]*>[^<]*Gmail[^<]*<a href="\/privacy\.html"/);
+ assert.equal(home.split('href="/privacy.html"').length-1,2);
+ assert.equal(readFileSync(join(dist,'privacy.html'),'utf8'),readFileSync('privacy.html','utf8'));
+});
+
 test('v7.89.1 dictionary navigation, mobile layout and full drawer source',()=>{
  const dist=resolve('dist');
  const home=readFileSync(join(dist,'index.html'),'utf8');
@@ -256,7 +267,7 @@ test('v7.89.7 mobile access cards fully scroll clear of fixed bottom dock',()=>{
  // Floating dock: reserve covers the 68px dock, bottom gap and safe area.
  for(const rule of ['min-height:68px!important','bottom:calc(8px + env(safe-area-inset-bottom,0px))!important','min-height:54px','border-radius:26px!important','grid-template-columns:repeat(5,minmax(0,1fr))!important'])
    assert(nav.includes(rule), 'Expected dock rule: '+rule);
- assert(exam.includes('/assets/ykoc-pr7-menu-drawer.css?v=20261209-menu-ui1'));
+ assert(exam.includes('/assets/ykoc-pr7-menu-drawer.css?v=20261210-mobile-privacy'));
  // Menu UI fix must ship with the current cache key, while preserving all dock checks.
  assert(nav.includes('body.menu-open :is(.yk-ui-lang-picker,#ykDashboardLangPicker,#vcLanguage):not(#siteMenu *)'));
  assert(nav.includes('#siteMenu.ykoc-drawer #moreGuest .actions :is(.pill,.underlink)'));

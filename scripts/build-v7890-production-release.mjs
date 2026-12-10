@@ -176,15 +176,11 @@ await import("./apply-exam-center-tools-v2.mjs");
 // Compact the exam directory footer without altering its scrollport.
 await import("./apply-exam-directory-footer-v2.mjs");
 
-// Only the two home layouts get the link. The policy is a standalone, public page.
+// The desktop footer keeps its notice. Mobile uses the shared hamburger menu.
 const homeWithFooters = readFileSync(mobileHomeFile, 'utf8');
 const desktopFooterNav = '<nav class="seo-links-v781"';
-const mobileFooterLine = '<p class="yk790-footer-line">';
 assert.equal(homeWithFooters.split(desktopFooterNav).length, 2, 'Expected one desktop home footer');
-assert.equal(homeWithFooters.split(mobileFooterLine).length, 2, 'Expected one mobile home footer');
-const privacyNotice = '<p lang="my" style="text-align:center;font-size:0.875rem;color:#dedde2">ငွေပေးချေမှုနှင့် အသင်းဝင်သက်တမ်းကို အကြောင်းကြားရန် YKOC က ၎င်း၏ Gmail အကောင့်အတွက် စာပို့ခွင့် တောင်းပါသည်။ '
+const privacyNotice = '<p class="yk-desktop-privacy-notice" lang="my" style="text-align:center;font-size:0.875rem;color:#dedde2">ငွေပေးချေမှုနှင့် အသင်းဝင်သက်တမ်းကို အကြောင်းကြားရန် YKOC က ၎င်း၏ Gmail အကောင့်အတွက် စာပို့ခွင့် တောင်းပါသည်။ '
   + '<a href="/privacy.html" lang="en" style="color:inherit;text-decoration:underline">Privacy Policy</a></p>';
-writeFileSync(mobileHomeFile, homeWithFooters
-  .replace(desktopFooterNav, privacyNotice + '\n    ' + desktopFooterNav)
-  .replace(mobileFooterLine, privacyNotice + '\n  ' + mobileFooterLine));
+writeFileSync(mobileHomeFile, homeWithFooters.replace(desktopFooterNav, privacyNotice + '\n    ' + desktopFooterNav));
 copyFileSync(resolve('privacy.html'), join(dist, 'privacy.html'));
