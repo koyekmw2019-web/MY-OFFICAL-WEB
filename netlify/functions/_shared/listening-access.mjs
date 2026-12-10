@@ -71,7 +71,7 @@ export function resolveCatalog(videos){
  }
  return map;
 }
-export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,fetchImpl=fetch,now=()=>Date.now(),qaFixture=false}){
+export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,fetchImpl=fetch,now=()=>Date.now()}){
  let cache=null; // only private asset mapping; no sessions, entitlements or tokens
  const getConfig=()=>{
   const token=getEnv('CLOUDFLARE_STREAM_API_TOKEN'),account=getEnv('CLOUDFLARE_ACCOUNT_ID'),customer=getEnv('CLOUDFLARE_STREAM_CUSTOMER_HOST');
@@ -84,8 +84,8 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
   const data=await r.json();if(data?.success!==true)throw Error('stream_api_rejected');
   return data.result;
  };
- const catalog=async(config,force=false)=>{
-  if(!force&&cache&&cache.until>now())return cache.map;
+ const catalog=async(config)=>{
+  if(cache&&cache.until>now())return cache.map;
   const map=resolveCatalog(await cf(config,'?limit=1000'));
   cache={map,until:now()+60000};return map;
  };
@@ -96,27 +96,20 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))return error('invalid_request',400);
   let body;try{const raw=await req.text();if(raw.length>1024)return error('invalid_request',400);body=JSON.parse(raw)}catch{return error('invalid_request',400)}
   if(!body||typeof body!=='object'||Array.isArray(body))return error('invalid_request',400);
-  const {action,category,video,scenario}=body;
-  if(!['status','play','audit'].includes(action)||(!qaFixture&&action==='audit'))return error('invalid_request',400);
+  const {action,category,video}=body;
+  if(!['status','play'].includes(action))return error('invalid_request',400);
   const allowedFields=action==='play'?['action','category','video']:['action'];
-  if(qaFixture)allowedFields.push('scenario');
   if(Object.keys(body).some(k=>!allowedFields.includes(k)))return error('invalid_request',400);
   const key=action==='play'?videoKey(category,video):null;
   if(action==='play'&&!key)return error('invalid_video',400);
-  if(qaFixture&&!['guest','free','paid','expired'].includes(scenario))return error('invalid_scenario',400);
   try{
    const session=await authenticate(context);
-   if(!session?.id)return action==='status'&&!qaFixture?response({ok:true,mode:'guest',available:[],count:0,qaFixture:false}):error('login_required',401);
+   if(!session?.id)return action==='status'?response({ok:true,mode:'guest',available:[],count:0,qaFixture:false}):error('login_required',401);
    const time=now();
    if(Number.isFinite(session.expiresAt)&&session.expiresAt<=time)return error('login_required',401);
-   const entitlement=await getEntitlement(session,scenario,time);
+   const entitlement=await getEntitlement(session,time);
    const access=accessFor(entitlement,now());
-   if(action==='status')return response({ok:true,mode:access.mode,available:access.keys,count:access.keys.length,qaFixture,accessUntil:access.until});
-   if(action==='audit'){
-    // Team only, no token, no identifiers or secrets returned.
-    const map=await catalog(getConfig(),true);
-    return response({ok:true,qaFixture:true,protectedCount:map.size,readyCount:map.size});
-   }
+   if(action==='status')return response({ok:true,mode:access.mode,available:access.keys,count:access.keys.length,qaFixture:false,accessUntil:access.until});
    if(!access.keys.includes(key))return error(access.mode==='guest'?'login_required':'access_required',access.mode==='guest'?401:403);
    const config=getConfig(),map=await catalog(config),uid=map.get(key);
    // Verify selected video is still protected immediately before issuing a token.
@@ -124,7 +117,7 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(v?.uid!==uid||v.requireSignedURLs!==true||v.readyToStream!==true||v.meta?.name!==files[category][video-1])return error('video_not_protected',412);
    // Re-check membership after upstream lookup. Expiry cannot be extended by
    // a stale page or a user-supplied value.
-   const fresh=accessFor(await getEntitlement(session,scenario,now()),now());
+   const fresh=accessFor(await getEntitlement(session,now()),now());
    if(!fresh.keys.includes(key))return error('access_required',403);
    const t=now(),exp=Math.floor(Math.min(t+MAX_LEASE_SECONDS*1000,fresh.until??Infinity,session.expiresAt??Infinity)/1000);
    if(!Number.isFinite(exp)||exp<=Math.floor(t/1000)+3)return error('access_expiring',403);
@@ -136,10 +129,10 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    const rawExpiry=claims.exp;
    const tokenExpiry=typeof rawExpiry==='number'?rawExpiry:typeof rawExpiry==='string'&&/^\d{10}(?:\.\d+)?$/.test(rawExpiry)?Number(rawExpiry):NaN;
    if(!Number.isFinite(tokenExpiry))return error('invalid_token_expiry_type',502);
-   if(tokenExpiry>exp)return error(qaFixture?'invalid_token_expiry_over_'+Math.min(999999,Math.ceil(tokenExpiry-exp)):'invalid_token_expiry',502);
+   if(tokenExpiry>exp)return error('invalid_token_expiry',502);
    if(tokenExpiry*1000<=now())return error('invalid_token_expiry_past',502);
    if(claims.downloadable===true)return error('downloadable_token_rejected',502);
-   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:Math.floor(tokenExpiry*1000),leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,Math.floor(tokenExpiry*1000)-now())),mode:fresh.mode,qaFixture});
+   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:Math.floor(tokenExpiry*1000),leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,Math.floor(tokenExpiry*1000)-now())),mode:fresh.mode,qaFixture:false});
   }catch{return error('access_service_unavailable',503)}
  };
 }

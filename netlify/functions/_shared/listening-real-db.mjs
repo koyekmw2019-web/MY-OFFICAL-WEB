@@ -8,12 +8,12 @@ export function assertQAEndpoint(raw){
  if(!timingSafeEqual(Buffer.from(actual,'hex'),Buffer.from(EXPECTED_QA,'hex')))throw Error('qa_database_not_confirmed');
 }
 export const ENTITLEMENT_SQL=`SELECT
- (SELECT MAX(EXTRACT(EPOCH FROM ((expire_date+1)::timestamp AT TIME ZONE current_setting('TimeZone')))*1000)
+ (SELECT MAX(EXTRACT(EPOCH FROM ((expire_date+1)::timestamp AT TIME ZONE 'Asia/Tokyo'))*1000)
   FROM public.exam_students WHERE linked_user_id=$1 AND status='active'
-   AND CURRENT_DATE BETWEEN class_start AND expire_date) AS student_until,
+   AND (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Tokyo')::date BETWEEN class_start AND expire_date) AS student_until,
  (SELECT MAX(EXTRACT(EPOCH FROM expires_at)*1000)
   FROM public.exam_paid_access WHERE user_id=$1 AND starts_at<=NOW() AND expires_at>NOW()) AS paid_until,
- (EXISTS(SELECT 1 FROM public.exam_students WHERE linked_user_id=$1 AND expire_date<CURRENT_DATE)
+ (EXISTS(SELECT 1 FROM public.exam_students WHERE linked_user_id=$1 AND expire_date<(CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Tokyo')::date)
   OR EXISTS(SELECT 1 FROM public.exam_paid_access WHERE user_id=$1 AND expires_at<=NOW())) AS expired`;
 export function interpretEntitlement(result,now){
  if(!result)throw Error('entitlement_unavailable');
