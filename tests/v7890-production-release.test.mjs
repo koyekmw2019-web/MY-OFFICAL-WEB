@@ -256,7 +256,12 @@ test('v7.89.7 mobile access cards fully scroll clear of fixed bottom dock',()=>{
  // Floating dock: reserve covers the 68px dock, bottom gap and safe area.
  for(const rule of ['min-height:68px!important','bottom:calc(8px + env(safe-area-inset-bottom,0px))!important','min-height:54px','border-radius:26px!important','grid-template-columns:repeat(5,minmax(0,1fr))!important'])
    assert(nav.includes(rule), 'Expected dock rule: '+rule);
- assert(exam.includes('/assets/ykoc-pr7-menu-drawer.css?v=20261204-floating-nav1'));
+ assert(exam.includes('/assets/ykoc-pr7-menu-drawer.css?v=20261209-menu-ui1'));
+ // Menu UI fix must ship with the current cache key, while preserving all dock checks.
+ assert(nav.includes('body.menu-open :is(.yk-ui-lang-picker,#ykDashboardLangPicker,#vcLanguage):not(#siteMenu *)'));
+ assert(nav.includes('#siteMenu.ykoc-drawer #moreGuest .actions :is(.pill,.underlink)'));
+ assert(nav.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
+ assert(nav.includes('min-height:48px'));
  for(const tab of ['home','study','exam','video','account'])
    assert(exam.includes('data-tab="'+tab+'"'));
 });

@@ -1,0 +1,38 @@
+/* Exam directory only: preserve the measured scrollport; remove old duplicated
+ * footer spacing. No changes to active exam, dialogs, menu or global dock. */
+@media(max-width:720px){
+ body.yk-exam-directory-footer-v2 > .wrap > #online-mock-exam{
+   margin-bottom:0!important;padding-bottom:0!important;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer{
+   margin:0!important;padding:12px 0 0!important;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer{
+   display:block!important;min-height:0!important;height:auto!important;max-height:none!important;
+ }
+ body.yk-exam-directory-footer-v2 > .wrap > footer::after{content:none!important}
+
+ body.yk-exam-directory-footer-v2.yk-v7898-safe-scroll:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open)){
+   padding-bottom:0!important;
+ }
+ body.yk-exam-directory-footer-v2.yk-v7898-safe-scroll:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open)) > .wrap{
+   padding-bottom:12px!important;
+ }
+ body.yk-exam-directory-footer-v2.yk-v7898-safe-scroll:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open)) > .yk-mobile-nav-space{
+   display:none!important;height:0!important;min-height:0!important;
+ }
+ html:has(>body.yk-exam-directory-footer-v2.yk-v7898-safe-scroll:not(.menu-open):not(.yk872-running):not(:has(#examPanel.active,dialog[open],.exam-v728-overlay.open))){
+   overflow:hidden!important;overscroll-behavior-y:none;
+ }
+}
+
+/* The legacy decorative orbs extend 170px sideways and 180px below the
+ * hub. Earlier access CSS sets overflow:visible, making their invisible
+ * transparent bounds part of the scroll area. Remove only these decorative
+ * pseudo-elements on the mobile directory, never interactive content. */
+@media(max-width:720px){
+ body.yk-exam-directory-footer-v2 #online-mock-exam .exam-hub::before,
+ body.yk-exam-directory-footer-v2 #online-mock-exam .exam-hub::after{
+   content:none!important;display:none!important;animation:none!important;
+ }
+}

@@ -53,7 +53,7 @@ async function init(){
 $('dashLogout')?.addEventListener('click',async()=>{try{await (id||await identity()).logout();window.location.replace('/#home')}catch(e){status('Logout failed: '+e.message,true)}});
 let selectedFilter='all',payments=[];
 async function showAdmin(){
- root.innerHTML='<div id="adminStats"></div>'+tiles([['yk7912Students','🎓','Student Management'],['yk7912Payments','💳','Payment Management'],['yk7912AdminAnalytics','📈','Exam & Student Overview'],['yk7912Sync','🔄','YKCR Sync'],['yk7912Dictionary','📚','Dictionary Reports'],['yk7912AdminAnnouncements','📢','Announcements'],['yk7912AdminAccount','⚙','Account Settings']])+
+ root.innerHTML='<div id="adminStats"></div><section class="panel" id="ykCustomerEmailHealth" aria-label="Customer Email Alert"><div class="actions"><h2>Customer Email Alert</h2><button class="btn sm" id="ykRefreshEmailHealth" type="button">↻ Check</button></div><div id="ykEmailHealthStatus" role="status" aria-live="polite"><p class="muted">Checking email status…</p></div></section>'+tiles([['yk7912Students','🎓','Student Management'],['yk7912Payments','💳','Payment Management'],['yk7912AdminAnalytics','📈','Exam & Student Overview'],['yk7912Sync','🔄','YKCR Sync'],['yk7912Dictionary','📚','Dictionary Reports'],['yk7912AdminAnnouncements','📢','Announcements'],['yk7912AdminAccount','⚙','Account Settings']])+
  section('yk7912Students','Student Management',`<p class="muted">ရှိပြီးသား Student Records နဲ့ YKCR Sync ကိုပဲ အသုံးပြုပါတယ်။ New Student Database မတည်ဆောက်ပါဘူး။</p><form id="csvForm" class="formrow"><label for="csvFile">Student CSV Import</label><input type="file" id="csvFile" accept=".csv,text/csv" required><button class="btn primary" type="submit">Import Students</button></form><p class="notice">CSV ထဲမှာ Student ID နဲ့ Verification Code ပါရင် မူလအချက်အလက်ကို အသုံးပြုပါမယ်။ Import မလုပ်ခင် CSV မှန်ကန်ကြောင်း စစ်ပါ။</p><div id="csvResult" class="status" hidden></div><div id="csvCredentials"></div>`)+
  section('yk7912Payments','Payment Management',`<p class="muted">Receipt Review · Approve · Reject · Delete · Refresh</p><div class="filters"><label for="paymentFilter">Status</label><select id="paymentFilter"><option value="all">All</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select><button id="refreshPayments" class="btn sm" type="button">↻ Refresh</button></div><div id="paymentList" aria-live="polite"><p class="muted">Loading…</p></div>` )+
  section('yk7912AdminAnalytics','Exam & Student Overview','<div id="yk7912AdminChartHost"></div><div id="adminOverviewMore" class="muted">Loading overview…</div>')+
@@ -66,7 +66,41 @@ async function showAdmin(){
  $('refreshPayments').addEventListener('click',loadPayments);
  $('csvForm').addEventListener('submit',importCsv);
  $('paymentList').addEventListener('click',paymentAction);
+ startEmailHealth();
  await Promise.all([loadAdminStats(),loadPayments(false)]);
+}
+// Independent admin-only read. Poll only while the management page is visible;
+// no payment/UI failure can trigger a resend. Never display provider messages.
+let emailHealthBusy=false,emailHealthTimer=null;
+const emailReasons={oauth:'Google OAuth',gmail:'Gmail delivery uncertain',stale:'Interrupted / retry expired',manual_review:'Manual review'};
+async function refreshEmailHealth(){
+ const box=$('ykEmailHealthStatus'),button=$('ykRefreshEmailHealth');
+ if(!box||emailHealthBusy||document.body.dataset.dashboardView!=='management'||document.hidden)return;
+ emailHealthBusy=true;button.disabled=true;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ let markup;
+ try{
+  const x=await api('exam-admin-customer-email-status',{signal:controller.signal});
+  if(!['active','disabled','misconfigured'].includes(x.config)||typeof x.inspected!=='boolean')throw Error('Unexpected status');
+  const c=x.counts;
+  if(x.inspected&&(!c||!['review','stale','retry','inFlight'].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)||!Array.isArray(x.issues)))throw Error('Incomplete status');
+  const issueCount=x.inspected?c.review+c.stale:0;
+  const mode=x.config==='disabled'?'Email sending is disabled.':x.config==='misconfigured'?'Email configuration needs review.':'Email sending is enabled.';
+  const headline=issueCount?'⚠ '+issueCount+' email event(s) need admin review.':x.config==='misconfigured'?'⚠ Email configuration needs review.':!x.inspected?'Email ledger not inspected.':c.retry?'Email retry pending: '+c.retry:'No recorded email failures.';
+  markup='<p class="status'+(issueCount||x.config==='misconfigured'?' error':'')+'">'+esc(headline)+'</p><p class="muted">'+esc(mode)+' '+(x.inspected?'Retry: '+c.retry+' · In progress: '+c.inFlight+'. ':'')+'Provider acceptance does not guarantee inbox delivery.</p>';
+  if(issueCount){
+   markup+='<p class="notice">ငွေပေးချေမှုနှင့် Premium Access ကို မပြောင်းပါနှင့်။ Gmail Sent ထဲတွင် စစ်ဆေးပြီးမှ လိုအပ်ပါက customer ကို သီးခြားဆက်သွယ်ပါ။ Do not resend uncertain messages automatically.</p><ul>'+x.issues.slice(0,12).map(r=>'<li>Request #'+esc(r.requestId)+' · '+esc(r.kind)+' · '+esc(Object.hasOwn(emailReasons,r.reason)?emailReasons[r.reason]:'Manual review')+'</li>').join('')+'</ul>';
+   if(issueCount>x.issues.length)markup+='<p class="muted">Showing the latest '+x.issues.length+' of '+issueCount+' events.</p>';
+  }
+ }catch{markup='<p class="status error">⚠ Email status unavailable. Please check again. Payment Management is not affected.</p>'}
+ finally{clearTimeout(timeout);emailHealthBusy=false;button.disabled=false;if(box.innerHTML!==markup)box.innerHTML=markup;}
+}
+function startEmailHealth(){
+ $('ykRefreshEmailHealth').addEventListener('click',refreshEmailHealth);
+ void refreshEmailHealth();
+ emailHealthTimer=setInterval(refreshEmailHealth,120000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshEmailHealth()});
+ window.addEventListener('pagehide',()=>clearInterval(emailHealthTimer),{once:true});
 }
 async function loadAdminStats(){try{const x=await api('exam-admin-overview');$('adminOverviewMore').innerHTML=cards([['Exam attempts (all time)',x.attempts?.total],['Submitted exams (all time)',x.attempts?.submitted],['Approved payments',x.payments?.approved],['Rejected payments',x.payments?.rejected]])+'<p class="muted">All-time totals. The analytics panel above uses its selected period.</p>';}catch(e){$('adminOverviewMore').textContent='Overview not available.'}}
 async function importCsv(ev){ev.preventDefault();const f=$('csvFile').files?.[0],el=$('csvResult'),out=$('csvCredentials');if(!f)return;const button=$('csvForm').querySelector('button');button.disabled=true;el.hidden=false;el.className='status';el.textContent='Importing…';out.innerHTML='';try{if(f.size>1500000)throw new Error('CSV file too large.');const form=new FormData();form.append('file',f);const x=await api('exam-admin-import-students',{method:'POST',body:form});el.textContent=`Imported ${x.imported||0} students into existing student records.`;const created=(x.credentials||[]).filter(y=>y.verificationCode);if(created.length){out.innerHTML='<p class="muted">New/provided verification codes (admin-only; do not share publicly):</p><div class="tablewrap"><table class="records-table"><thead><tr><th>Student ID</th><th>Name</th><th>Verification Code</th></tr></thead><tbody>'+created.slice(0,200).map(y=>`<tr><td>${esc(y.studentCode)}</td><td>${esc(y.name)}</td><td>${esc(y.verificationCode)}</td></tr>`).join('')+'</tbody></table></div>'}await loadAdminStats()}catch(e){el.className='status error';el.textContent=e.message}finally{button.disabled=false}}

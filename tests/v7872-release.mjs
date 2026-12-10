@@ -16,6 +16,15 @@ for(const type of types){
  assert(page.includes('data-exam-v728="'+type+'"'));
  assert.equal((page.match(/data-exam-v728=/g)||[]).length,1,type);
  assert(page.includes('id="examPanel"'));
+ // Keep runtime image templates intact in every generated exam route.
+ for(const literal of ['src="${x.img}"','src="${r.x.img}"']){
+  assert(center.includes(literal), 'Missing original image renderer: '+literal);
+  assert(page.includes(literal),type+' changed runtime image URL: '+literal);
+ }
+ assert(!/\b(?:src|href|poster|srcset)=["']\/\$\{/.test(page),type+' has a corrupted runtime URL');
+ const originals=[...page.matchAll(/(?:cargo_forces|cargo_mixed|kyt\d+):"(\/assets\/embedded-v780\/[^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(originals).size,13,type+' visual image manifest');
+ for(const image of originals)assert(existsSync('dist'+image)&&statSync('dist'+image).size>0,type+' missing original visual asset '+image);
  assert(page.includes('id="v728-online-exam-system-js"'));
  assert(page.includes('/assets/yk-v7872-exam-mobile.css?v=7872'));
  assert(page.includes('/assets/yk-v7872-exam-mobile.js?v=7872'));

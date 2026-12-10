@@ -1,0 +1,108 @@
+name: YKOC Menu UI isolated browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/menu-ui-browser-qa.yml'
+      - 'qa/menu-slidein-pr7/**'
+permissions:
+  contents: read
+jobs:
+  guest-browser:
+    if: github.head_ref == 'qa/menu-ui-20261209' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build existing static site
+        run: |
+          npm install --no-package-lock
+          npm run build
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/menu-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/menu-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Guest-only browser checks against localhost dist
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/menu-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          cat > "$RUNNER_TEMP/menu-browser/test.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const origin='http://127.0.0.1:8765';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const failures=[];
+            try {
+              for(const width of [320,360,390,412,768]){
+                const ctx=await browser.newContext({viewport:{width,height:820},serviceWorkers:'block',reducedMotion:'reduce'});
+                try {
+                  await ctx.route('**/*',route=>{
+                    const u=new URL(route.request().url());
+                    if(u.origin!==origin || !['GET','HEAD'].includes(route.request().method()) || u.pathname.startsWith('/.netlify/') || u.pathname.startsWith('/api/')) return route.abort();
+                    return route.continue();
+                  });
+                  const page=await ctx.newPage();
+                  page.setDefaultTimeout(10000);
+                  await page.goto(origin+'/#home',{waitUntil:'domcontentloaded'});
+                  const picker=page.locator('.yk-ui-lang-picker .yk-ui-lang-trigger').first();
+                  await picker.waitFor({state:'visible'});
+                  const drawer=page.locator('#siteMenu');
+                  const open=page.locator('#menuToggle');
+                  const close=page.locator('#menuClose');
+                  const login=drawer.locator('#moreGuest [data-drawer-label="login"]');
+                  const signup=drawer.locator('#moreGuest [data-drawer-label="create"]');
+                  await open.click();
+                  await drawer.waitFor({state:'visible'});
+                  await picker.waitFor({state:'hidden'});
+                  assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('menu-open')),true);
+                  assert.equal(await drawer.getAttribute('aria-hidden'),'false');
+                  for(const lang of ['my','en','ja']){
+                    const button=drawer.locator('[data-more-lang="'+lang+'"]');
+                    await button.click();
+                    assert.equal(await button.getAttribute('aria-pressed'),'true');
+                    assert.equal(await page.evaluate(()=>localStorage.getItem('yk_lang')),lang);
+                    await login.scrollIntoViewIfNeeded();
+                    await login.waitFor({state:'visible'});
+                    await signup.waitFor({state:'visible'});
+                    await picker.waitFor({state:'hidden'});
+                    const a=await login.boundingBox(),b=await signup.boundingBox();
+                    assert(a&&b);
+                    assert(Math.abs(a.width-b.width)<=1,'unequal widths');
+                    assert(a.height>=48&&b.height>=48,'minimum height');
+                    if(width>320){assert(Math.abs(a.height-b.height)<=1,'unequal heights');assert(Math.abs(a.y-b.y)<=1,'not aligned');}
+                    else assert(b.y>=a.y+a.height-1,'not stacked');
+                    for(const el of [login,signup]){
+                      assert(await el.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),'button content overflow');
+                    }
+                    assert.equal(new URL(await login.getAttribute('href'),origin).pathname,'/login.html');
+                    const target=new URL(await signup.getAttribute('href'),origin);
+                    assert.equal(target.pathname,'/login.html');
+                    assert.equal(target.hash,'#signupForm');
+                    console.log('PASS',width,lang,JSON.stringify({login:a,signup:b}));
+                  }
+                  await close.click();
+                  await drawer.waitFor({state:'hidden'});
+                  await picker.waitFor({state:'visible'});
+                  await open.click();
+                  await drawer.waitFor({state:'visible'});
+                  await page.keyboard.press('Escape');
+                  await drawer.waitFor({state:'hidden'});
+                  await picker.waitFor({state:'visible'});
+                  console.log('PASS open/close/Escape/restored',width);
+                } catch(e){failures.push(width+': '+e.message); console.error('FAIL',width,e.stack);}
+                finally {await ctx.close();}
+              }
+            } finally {await browser.close();}
+            assert.deepEqual(failures,[]);
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/menu-browser/test.cjs"

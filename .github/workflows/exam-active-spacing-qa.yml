@@ -1,0 +1,66 @@
+name: YKOC active exam mobile layout QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/exam-active-spacing-qa.yml'
+      - 'assets/yk-exam-start-ui.css'
+      - 'tests/exam-active-spacing.browser.cjs'
+      - 'scripts/build-v7872-mobile-exams.mjs'
+      - 'tests/v7872-release.mjs'
+      - 'assets/yk88-jlpt-ux.css'
+      - 'study/jlpt-grammar-detail.html'
+      - 'tests/jlpt-grammar-footer.browser.cjs'
+      - 'scripts/apply-jlpt-ux-v2.mjs'
+      - 'assets/yk-jlpt-ux-v2.css'
+      - 'assets/yk-jlpt-ux-v2-entry.js'
+      - 'tests/jlpt-ux-v2.browser.cjs'
+      - 'tests/jlpt-ux-v2.release.mjs'
+      - 'scripts/apply-jlpt-grammar-v2.mjs'
+      - 'assets/yk-jlpt-grammar-v2.css'
+      - 'qa/jlpt-ux-v2/grammar-inline.fragment.js'
+      - 'tests/jlpt-grammar-v2.browser.cjs'
+      - 'scripts/apply-jlpt-vocabulary-v2.mjs'
+      - 'assets/yk-jlpt-vocabulary-v2.css'
+      - 'qa/jlpt-ux-v2/vocabulary.fragment.js'
+      - 'tests/jlpt-vocabulary-v2.browser.cjs'
+      - 'scripts/apply-jlpt-focus-v2.mjs'
+      - 'assets/yk-jlpt-focus-v2.css'
+      - 'qa/jlpt-ux-v2/focus.fragment.js'
+      - 'tests/jlpt-focus-v2.browser.cjs'
+permissions:
+  contents: read
+jobs:
+  active-exams:
+    if: (github.head_ref == 'qa/exam-active-spacing-20261209' || github.head_ref == 'qa/exam-image-restore-20261209' || github.head_ref == 'qa/jlpt-grammar-footer-spacing-20261209' || github.head_ref == 'qa/jlpt-ux-v2-20261209') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          npm install --no-package-lock
+          node scripts/audit-jlpt-ux-v2.mjs
+          npm run build
+      - name: Browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/exam-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/exam-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run isolated active exam tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/exam-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/exam-active-spacing.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-footer.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-ux-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-grammar-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-vocabulary-v2.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/exam-browser/node_modules" node tests/jlpt-focus-v2.browser.cjs

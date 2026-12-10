@@ -85,7 +85,7 @@ for (const [type, label] of Object.entries(exams)) {
   // A root-level HTML clone is now under /exams/. Make existing relative asset
   // and page URLs root-absolute; otherwise they would 404 under /exams/assets/.
   page = page.replace(/\b(src|href|poster|srcset)=(["'])(?!\/|https?:|#|mailto:|tel:|data:)([^"']+)\2/gi,
-    (_whole, attr, quote, value) => attr + '=' + quote + '/' + value + quote);
+    (_whole, attr, quote, value) => value.includes('${') ? _whole : attr + '=' + quote + '/' + value + quote);
   page = page.replace(/url\((["']?)assets\//gi, 'url($1/assets/');
   page = page.replace(/((?:fetch|import)\(\s*["'])assets\//g, '$1/assets/');
   // No dictionary is displayed on this route: do not initialize the lazy dictionary watcher.

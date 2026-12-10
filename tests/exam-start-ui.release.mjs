@@ -8,7 +8,7 @@ for(const p of paths){
  const s=read('dist/'+p);
  assert.match(s,/<body class="[^"]*yk-exam-start-ui"/,p);
  assert.equal(s.split('src="/assets/yk-exam-start-ui.js?v=5"').length,2,p);
- assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=5"').length,2,p);
+ assert.equal(s.split('href="/assets/yk-exam-start-ui.css?v=6"').length,2,p);
  const toolbar=s.match(/<div class="exam-feature-row-v7[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
  assert(toolbar,p+' must contain a shared toolbar');
  for(const id of ['furiganaToggleV7','examHistoryBtnV7','examBookmarkListBtnV7']) assert.equal(toolbar.split('id="'+id+'"').length,2,p+' missing or duplicated '+id);
@@ -35,6 +35,7 @@ assert(!/method\s*:\s*["'](?:POST|PUT|DELETE|PATCH)/.test(client),'Presentation 
 assert(!client.includes('localStorage'),'Do not persist checkpoint or account data');
 const css=read('assets/yk-exam-start-ui.css');
 assert(css.includes('yk872-single-exam')&&css.includes('[data-yk-access-state="admin"]')&&css.includes('[data-yk-access-state="student"]')&&css.includes('[data-yk-access-state="paid"]'));
+assert(css.includes('#examPanel.active .exam-toolbar')&&css.includes('position:relative!important;top:auto!important')&&css.includes('#examView.open')&&css.includes('> .yk-mobile-nav-space'),'Active exam mobile spacing contract');
 const engine=read('assets/jlpt-native-v750.js');
 assert(engine.includes('vocabulary:36,grammar:24,reading:20,listening:20'),'100 question metrics must match original native engine');
 console.log('PASS exam UI contract: 13 dedicated exam types; directory and Home excluded; original Start, tools, role gates and fallback conflict action intact');

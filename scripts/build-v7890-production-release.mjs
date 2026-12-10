@@ -91,7 +91,7 @@ for (const page of walk(dist)) {
  let body=readFileSync(page,'utf8');
  // Payment asset versions are isolated to generated checkout/dashboard routes.
  body=body.replaceAll('yk-payment-checkout.js?v=mmkqa1','yk-payment-checkout.js?v=mmkfixed1')
-   .replaceAll('yk-dashboard-v758.js?v=7912-fix04','yk-dashboard-v758.js?v=7912-fix04-mmkfixed1');
+   .replaceAll('yk-dashboard-v758.js?v=7912-fix04','yk-dashboard-v758.js?v=7912-fix04-mmkfixed1-emailalert1');
 
  // Match the original Exam Access markup, regardless of additional classes.
  if(body.includes('class="exam-access-card"')){
@@ -156,6 +156,22 @@ await import('../tests/exam-start-ui.release.mjs');
 await import("./apply-jlpt-center-mobile.mjs");
 await import("../tests/jlpt-center-mobile.release.mjs");
 
+// JLPT V2: split landing and Explore, keep original lesson controllers.
+await import("./apply-jlpt-ux-v2.mjs");
+await import("../tests/jlpt-ux-v2.release.mjs");
+await import("./apply-jlpt-grammar-v2.mjs");
+await import("./apply-jlpt-vocabulary-v2.mjs");
+await import("./apply-jlpt-focus-v2.mjs");
+
 // Shared YKOC header, last presentation-only pass on every public route.
 await import("./apply-unified-header.mjs");
 await import("../tests/unified-header.release.mjs");
+
+// Dashboard V2: scoped styling after global header, no behavior changes.
+await import("./apply-dashboard-v2.mjs");
+
+// Exam Center directory-only tool cleanup and read-only personal dashboard records.
+await import("./apply-exam-center-tools-v2.mjs");
+
+// Compact the exam directory footer without altering its scrollport.
+await import("./apply-exam-directory-footer-v2.mjs");

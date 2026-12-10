@@ -1,0 +1,52 @@
+/* Keep public guide links in HTML and desktop view; mobile uses the app navigation. */
+@media(max-width:720px){
+ body footer nav.seo-links-v781{
+   display:none!important;
+ }
+ /* A compact copyright-only footer; preserve the existing dock clearance. */
+ body > .wrap > footer:has(> nav.seo-links-v781){
+   padding-top:12px!important;padding-bottom:0!important;margin-bottom:0!important;
+ }
+}
+
+/* Login/account entry: keep the brand panel and all authentication controls.
+ * The guest guidance repeats the heading; Exam is already in the mobile dock. */
+@media(max-width:720px){
+ body:has(> .yk-auth-main) > .yk-auth-main > .auth-guest,
+ body > .yk-auth-footer > a[data-t="exams"]{display:none!important}
+ body > .yk-auth-main{padding-bottom:12px!important}
+ body > .yk-auth-footer{
+   display:block!important;text-align:center!important;
+   padding:0 12px!important;margin:0 auto!important;
+   min-height:0!important;line-height:1.6;overflow-wrap:anywhere;
+ }
+}
+
+/* Study uses the legacy index shell. Video uses its own footer.
+ * One dock reserve, not stacked body/wrap/footer padding. */
+@media(max-width:720px){
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home):not(.netlify-badge-present){
+   padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap{
+   padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap > #direct-contact{
+   margin-bottom:0!important;padding-bottom:0!important;
+ }
+ body:has(> .wrap > #direct-contact):not(.yk787-exam-page):not(.yk790-mobile-home) > .wrap > footer{
+   margin:0!important;padding:12px 0 0!important;
+ }
+ body:has(> .vc-footer) > main.wrap > .vc-contact{
+   margin-bottom:12px!important;
+ }
+ body:has(> .vc-footer) > .vc-footer{
+   padding:12px 0 0!important;margin:0!important;
+ }
+ body > .vc-footer .vc-footer-inner{
+   display:block!important;text-align:center!important;
+ }
+ body > .vc-footer .vc-footer-inner > span:has(> a){
+   display:none!important;
+ }
+}

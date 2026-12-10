@@ -1,0 +1,50 @@
+name: YKOC Dashboard V2 isolated browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/yk-dashboard-v2.css'
+      - 'assets/yk-exam-directory-footer-v2.css'
+      - 'assets/yk-mobile-footer-links.css'
+      - 'scripts/apply-exam-directory-footer-v2.mjs'
+      - 'assets/yk-exam-center-tools-v2.js'
+      - 'scripts/apply-exam-center-tools-v2.mjs'
+      - 'scripts/apply-dashboard-v2.mjs'
+      - 'tests/v7912-dashboard-browser.py'
+      - '.github/workflows/dashboard-v2-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    if: (github.head_ref == 'qa/dashboard-v2-20261209' || github.head_ref == 'qa/exam-center-tools-20261209' || github.head_ref == 'qa/exam-center-footer-20261209' || github.head_ref == 'qa/study-video-footer-20261209') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: |
+          npm install --no-package-lock
+          npm run build
+      - name: Install isolated browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Role, access, language, card geometry and footer regression
+        run: |
+          YK7912_SCREENSHOT_DIR="$RUNNER_TEMP/dashboard-v2-screenshots" python tests/v7912-dashboard-browser.py
+      - name: Upload synthetic screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-v2-synthetic-screenshots
+          path: ${{ runner.temp }}/dashboard-v2-screenshots/
+          if-no-files-found: ignore
