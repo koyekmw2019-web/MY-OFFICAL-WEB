@@ -1,5 +1,7 @@
 // Pure authorization + Cloudflare token signer. No client-provided entitlement,
 // UID, expiry, identity or download flag is accepted.
+import { createPrivateKey, sign } from 'node:crypto';
+
 export const counts=Object.freeze({TRUCK:15,TAXI:10,BUS:10});
 export const videoKey=(category,video)=>typeof category==='string'&&Object.hasOwn(counts,category)&&Number.isInteger(video)&&video>=1&&video<=counts[category]?category+'-'+video:null;
 export const freeKeys=Object.freeze(['TRUCK-1','TRUCK-2']);
@@ -71,22 +73,41 @@ export function resolveCatalog(videos){
  }
  return map;
 }
+function signPlayback(signingKey, uid, exp) {
+ // Store the id and base64 JWK returned by Stream together so they rotate together.
+ const { id, jwk } = JSON.parse(signingKey);
+ if (typeof id !== 'string' || !id.trim() || typeof jwk !== 'string') throw Error('invalid_signing_key');
+ const data = JSON.parse(Buffer.from(jwk, 'base64').toString('utf8'));
+ if (data.kty !== 'RSA' || !data.d || (data.kid !== undefined && data.kid !== id) ||
+     (data.alg !== undefined && data.alg !== 'RS256') || (data.use !== undefined && data.use !== 'sig') ||
+     (data.key_ops !== undefined && (!Array.isArray(data.key_ops) || !data.key_ops.includes('sign')))) {
+   throw Error('invalid_signing_key');
+ }
+ const key = createPrivateKey({ key: data, format: 'jwk' });
+ if (key.asymmetricKeyType !== 'rsa' || key.asymmetricKeyDetails.modulusLength < 2048) throw Error('invalid_signing_key');
+ const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+ const header = encode({ alg: 'RS256', kid: id });
+ const claims = encode({ sub: uid, kid: id, exp, downloadable: false });
+ const payload = header + '.' + claims;
+ return payload + '.' + sign('RSA-SHA256', Buffer.from(payload), key).toString('base64url');
+}
+
 export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,fetchImpl=fetch,now=()=>Date.now()}){
  let cache=null; // only private asset mapping; no sessions, entitlements or tokens
  const getConfig=()=>{
-  const token=getEnv('CLOUDFLARE_STREAM_API_TOKEN'),account=getEnv('CLOUDFLARE_ACCOUNT_ID'),customer=getEnv('CLOUDFLARE_STREAM_CUSTOMER_HOST');
+  const token=getEnv('CLOUDFLARE_STREAM_METADATA_TOKEN'),account=getEnv('CLOUDFLARE_ACCOUNT_ID'),customer=getEnv('CLOUDFLARE_STREAM_CUSTOMER_HOST');
   if(!token||!validId(account)||!validHost(customer))throw Error('stream_config_missing');
   return {api:'https://api.cloudflare.com/client/v4/accounts/'+account+'/stream',host:'https://'+customer,token};
  };
- const cf=async(config,path,body)=>{
-  const r=await fetchImpl(config.api+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+config.token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(8000)});
+ const readMetadata=async(config,path)=>{
+  const r=await fetchImpl(config.api+path,{method:'GET',headers:{authorization:'Bearer '+config.token},redirect:'error',signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error('stream_api_rejected');
   const data=await r.json();if(data?.success!==true)throw Error('stream_api_rejected');
   return data.result;
  };
  const catalog=async(config)=>{
   if(cache&&cache.until>now())return cache.map;
-  const map=resolveCatalog(await cf(config,'?limit=1000'));
+  const map=resolveCatalog(await readMetadata(config,'?limit=1000'));
   cache={map,until:now()+60000};return map;
  };
  return async(req,context)=>{
@@ -113,7 +134,7 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(!access.keys.includes(key))return error(access.mode==='guest'?'login_required':'access_required',access.mode==='guest'?401:403);
    const config=getConfig(),map=await catalog(config),uid=map.get(key);
    // Verify selected video is still protected immediately before issuing a token.
-   let v;try{v=await cf(config,'/'+uid)}catch{return error('stream_metadata_unavailable',502)}
+   let v;try{v=await readMetadata(config,'/'+uid)}catch{return error('stream_metadata_unavailable',502)}
    if(v?.uid!==uid||v.requireSignedURLs!==true||v.readyToStream!==true||v.meta?.name!==files[category][video-1])return error('video_not_protected',412);
    // Re-check membership after upstream lookup. Expiry cannot be extended by
    // a stale page or a user-supplied value.
@@ -121,18 +142,16 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
    if(!fresh.keys.includes(key))return error('access_required',403);
    const t=now(),exp=Math.floor(Math.min(t+MAX_LEASE_SECONDS*1000,fresh.until??Infinity,session.expiresAt??Infinity)/1000);
    if(!Number.isFinite(exp)||exp<=Math.floor(t/1000)+3)return error('access_expiring',403);
-   let result;try{result=await cf(config,'/'+uid+'/token',{exp,downloadable:false})}catch{return error('stream_token_unavailable',502)}
-   const token=result?.token;
-   if(typeof token!=='string'||!/^[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+$/.test(token))return error('invalid_token_response',502);
-   let claims;try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'))}catch{return error('invalid_token_response',502)}
-   if(claims.sub!==uid)return error('invalid_token_subject',502);
-   const rawExpiry=claims.exp;
-   const tokenExpiry=typeof rawExpiry==='number'?rawExpiry:typeof rawExpiry==='string'&&/^\d{10}(?:\.\d+)?$/.test(rawExpiry)?Number(rawExpiry):NaN;
-   if(!Number.isFinite(tokenExpiry))return error('invalid_token_expiry_type',502);
-   if(tokenExpiry>exp)return error('invalid_token_expiry',502);
-   if(tokenExpiry*1000<=now())return error('invalid_token_expiry_past',502);
-   if(claims.downloadable===true)return error('downloadable_token_rejected',502);
-   return response({ok:true,iframeUrl:config.host+'/'+token+'/iframe',expiresAt:Math.floor(tokenExpiry*1000),leaseMs:Math.max(0,Math.min(MAX_LEASE_SECONDS*1000,Math.floor(tokenExpiry*1000)-now())),mode:fresh.mode,qaFixture:false});
+   let token;
+   try {
+     token = signPlayback(getEnv('CLOUDFLARE_STREAM_SIGNING_KEY'), uid, exp);
+   } catch {
+     return error('stream_signing_unavailable', 503);
+   }
+   const expiresAt = exp * 1000;
+   const leaseMs = Math.min(MAX_LEASE_SECONDS * 1000, expiresAt - now());
+   if (leaseMs <= 0) return error('access_expiring', 403);
+   return response({ok:true, iframeUrl:config.host+'/'+token+'/iframe', expiresAt, leaseMs, mode:fresh.mode, qaFixture:false});
   }catch{return error('access_service_unavailable',503)}
  };
 }

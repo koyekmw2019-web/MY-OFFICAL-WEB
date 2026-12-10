@@ -8,7 +8,8 @@ import { mainEntitlement } from './_shared/listening-main-db.mjs';
 const env=(key:string)=>process.env[key];
 export default async(req:Request,ctx:any)=>{
  if(env('LISTENING_RELEASE_ENABLED')!=='1'||!mainScope(req,ctx,env('SITE_ID')))return response({ok:false,error:'access_disabled'},403);
- if(!env('CLOUDFLARE_ACCOUNT_ID')||!env('CLOUDFLARE_STREAM_API_TOKEN')||!env('CLOUDFLARE_STREAM_CUSTOMER_HOST')||!env('LISTENING_PRODUCTION_DB_FINGERPRINT'))return response({ok:false,error:'access_service_unavailable'},503);
+ if(!env('CLOUDFLARE_ACCOUNT_ID')||!env('CLOUDFLARE_STREAM_METADATA_TOKEN')||!env('CLOUDFLARE_STREAM_SIGNING_KEY')||
+    !env('CLOUDFLARE_STREAM_CUSTOMER_HOST')||!env('LISTENING_PRODUCTION_DB_FINGERPRINT'))return response({ok:false,error:'access_service_unavailable'},503);
  return createHandler({
   siteId:MAIN.site,origin:MAIN.origin,
   authenticate:async()=>verifiedUser(req,ctx,{getUser}),
