@@ -1,0 +1,36 @@
+name: Package YKOC release candidate 20261210
+on:
+  push:
+    branches: [qa/package-rc-20261210]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0957c6a985e1d8c16c368558c4021aae79aaac52
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the pinned combined candidate offline from live services
+        run: |
+          test "$(git rev-parse HEAD)" = "0957c6a985e1d8c16c368558c4021aae79aaac52"
+          npm install --no-package-lock --no-audit --no-fund
+          npm run build
+          test ! -e dist/study/listening-center.html
+          node features/listening/integration/apply-listening-ui.mjs --candidate dist
+          test -s dist/study/listening-center.html
+          test -s dist/listening-ui/catalog.js
+      - name: Check compiled functions and the publish directory
+        run: |
+          npx --no-install esbuild netlify/functions/listening-access.mts netlify/functions/exam-admin-customer-email-status.mts netlify/functions/exam-customer-email-dispatch.mts netlify/functions/exam-admin-payments.mts netlify/functions/exam-payment-submit.mts --bundle --format=esm --platform=node --packages=external --outdir="$RUNNER_TEMP/rc-functions"
+          test "$(find "$RUNNER_TEMP/rc-functions" -maxdepth 1 -name '*.mjs' -o -name '*.js' | wc -l)" = 5
+          if find dist netlify/functions -type f | grep -Ei '/(qa39[-/]|qa-only[-/]|listening-real-integration/|fixtures/|qa39-functions/|customer-email-test|qa39-approved-mmk|tests?/|[^/]+\.test\.)'; then exit 1; fi
+          test ! -e netlify/qa39-functions
+          test ! -e features/listening/tests/fixtures
+          sha256sum dist/listening-ui/catalog.js netlify/database/migrations/20261206120000_customer_email_events.sql
+          echo 'Five function entries compiled, both Listening build modes checked, and publish path audit passed.' >> "$GITHUB_STEP_SUMMARY"
