@@ -58,7 +58,7 @@ check('video embeds still user click only, contact/book covers untouched',()=>{
  assert(video.includes('frameContainer.append(iframe)'));
  assert(video.includes('youtube-nocookie.com/embed/'));
  assert(video.includes('frameContainer.replaceChildren()'));
- assert(read('video-class.html').includes('https://www.facebook.com/share/19kc6Vk9XM/'));
+ assert(read('video-class.html').includes('class="vc-btn vc-btn-red" href="https://www.facebook.com/share/1EFVvbZW5e/"'));
  assert(read('video-class.html').includes('/assets/study-hub-covers/truck.webp'));
 });
 check('existing examination, auth, YKCR, payment functions and build remain isolated',()=>{
