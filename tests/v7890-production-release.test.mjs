@@ -356,3 +356,23 @@ test('v7.90.0 QA mobile Home is add-on only and keeps existing site routes',asyn
  new Script(source,{filename:'yk-v7900-mobile-home.js'});
 });
 
+
+test('all generated app drawers use approved social links and the supplied MRYE logo',()=>{
+ const dist=resolve('dist');
+ const urls=["https://www.facebook.com/share/1G6b9f7LYw/","https://www.instagram.com/yekun.26?igsi=NnNzNzUyMmk4MDhk","https://www.tiktok.com/@yekun__26?_r=1&amp;_t=ZS-99TBrzRNEqj","https://youtube.com/@studyingwithyekun","https://youtube.com/@mryethemenstyle","https://www.facebook.com/share/1EFVvbZW5e/","https://www.facebook.com/share/1Cd6h1tnE3/"];
+ const pages=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.html')&&p!=='privacy.html');
+ assert.equal(pages.length,43);
+ for(const page of pages){
+  const html=readFileSync(join(dist,page),'utf8');
+  const drawer=html.match(/<aside\b[^>]*\bid="siteMenu"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(drawer,page);
+  for(const url of urls)assert.ok(drawer.includes('href="'+url+'"'),page+' '+url);
+  assert.doesNotMatch(drawer,/1GDHn4Qfm4|14ohAGHx8FM|youtube\.com\/@yekun\.26/);
+  assert.equal((drawer.match(/src="\/assets\/mrye-menu-logo\.webp"/g)||[]).length,2,page);
+  assert.ok(drawer.includes('src="/assets/studying-with-ye-kun-logo.png"'),page);
+ }
+ const logo=readFileSync(join(dist,'assets/mrye-menu-logo.webp'));
+ assert.deepEqual(logo,readFileSync('qa/menu-slidein-pr7/mrye-menu-logo.webp'));
+ assert.equal(logo.subarray(0,4).toString(),'RIFF');
+ assert.equal(logo.subarray(8,12).toString(),'WEBP');
+});

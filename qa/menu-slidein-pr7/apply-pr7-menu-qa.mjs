@@ -148,6 +148,6 @@ copyFileSync(resolve(here,'yk-dashboard-footer-fix04.css'),resolve(assetDir,'yk-
 copyFileSync(resolve(here,'yk-global-header-fix05.css'),resolve(assetDir,'yk-global-header-fix05.css'));
 copyFileSync(resolve(here,'drawer.js'),resolve(assetDir,'ykoc-pr7-menu-drawer.js'));
 copyFileSync(resolve(here,'menu-i18n.js'),resolve(assetDir,'ykoc-pr7-menu-i18n.js'));
-for(const n of ['studying-with-ye-kun-logo.png','studying-with-ye-kun-wordmark.png'])copyFileSync(resolve(here,n),resolve(assetDir,n));
+for(const n of ['studying-with-ye-kun-logo.png','studying-with-ye-kun-wordmark.png','mrye-menu-logo.webp'])copyFileSync(resolve(here,n),resolve(assetDir,n));
 const digest=s=>createHash('sha256').update(s).digest('hex');
 console.log(JSON.stringify({status:'QA DIST ONLY',base:'PR#7',changed_html:staged.length,original_side_drawers:sourceDrawer,added_side_drawers:injectedDrawer,new_tabs:['Home','Study','Exam','Video','Account'],exam_route:'/mock-exams.html',menu_action:'slide-in on same page',original_exam_card_preserved:readFileSync(exams,'utf8').includes('id="yk-second-type-qa-card"'),changed_nav_sha256:digest(newer),source_or_backend_changed:false,deploy:false}));
