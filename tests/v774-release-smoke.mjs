@@ -106,6 +106,25 @@ check('backend functions/migrations exactly match v7.70 source',()=>{
    source=source.replace(/  \/\/ v7\.86\.5: persist section-level evidence[\s\S]*?\n  \/\/ Existing optional review data:/,'  // Existing optional review data:');
    bytes=Buffer.from(source);
   }
+  // Customer email QA permits only these additive, post-commit hooks.
+  // The earlier protected payment source must still match byte for byte.
+  const customerEmailHooks={
+   'netlify/functions/exam-payment-submit.mts':['    afterPaymentCommit(db, context, row.id, "received");\n'],
+   'netlify/functions/exam-admin-payments.mts':['        afterPaymentCommit(db, context, paymentId, "rejected");\n','      afterPaymentCommit(db, context, paymentId, "approved");\n']
+  };
+  if(Object.hasOwn(customerEmailHooks,p)){
+   let source=bytes.toString('utf8');
+   for(const [added,original] of [
+    ['import type { Context } from "@netlify/functions";\n',''],
+    ['import { afterPaymentCommit } from "./_shared/customer-email.mts";\n',''],
+    ['export default async (req: Request, context?: Context) => {','export default async (req: Request) => {'],
+    ...customerEmailHooks[p].map(hook=>[hook,''])
+   ]){
+    assert.equal(source.split(added).length,2,`Expected exactly one customer email addition: ${p}: ${added}`);
+    source=source.replace(added,original);
+   }
+   bytes=Buffer.from(source);
+  }
   const expected=Object.hasOwn(payment.files,p)?payment.files[p]:Object.hasOwn(v7890.files,p)?v7890.files[p]:h;
   assert.equal(createHash('sha256').update(bytes).digest('hex'),expected,`Source backend changed: ${p}`);
  }

@@ -1,0 +1,128 @@
+{
+  "batch": "dictionary-review-20261207-phase7",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "prior_processed": 3380,
+  "phase7_candidates_inspected": 600,
+  "phase7_processed": 599,
+  "phase7_actual_runtime_meaning_changes": 585,
+  "phase7_runtime_meanings_retained": 14,
+  "phase7_legacy_meanings_retained": 3,
+  "cumulative_processed": 3979,
+  "machine_review_queue_remaining": 1797,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 1787
+    },
+    "N2": {
+      "remaining": 10
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "reference_checked_rows": [
+    {
+      "index": 844,
+      "jp": "姉妹",
+      "reading": "きょうだい",
+      "reference_url": "https://www.kanjipedia.jp/kotoba/0002755900",
+      "note": "姉妹 reading きょうだい attested, distinct from usual しまい."
+    },
+    {
+      "index": 882,
+      "jp": "近々",
+      "reading": "きんきん",
+      "reference_url": "https://kotobank.jp/word/%E8%BF%91%E8%BF%91-480976",
+      "note": "近近（きんきん） means near future; variant confirmed."
+    },
+    {
+      "index": 1053,
+      "jp": "現場",
+      "reading": "げんじょう",
+      "reference_url": "https://kotobank.jp/jazhword/%E7%8F%BE%E5%A0%B4",
+      "note": "げんじょう attested; gloss limited to actual scene."
+    },
+    {
+      "index": 1231,
+      "jp": "強気",
+      "reading": "ごうぎ",
+      "reference_url": "https://kotobank.jp/word/%E8%B1%AA%E5%84%80-494577",
+      "note": "強気（ごうぎ） is a variant of 豪儀, rather than つよき."
+    },
+    {
+      "index": 1293,
+      "jp": "作物",
+      "reading": "さくぶつ",
+      "reference_url": "https://kotobank.jp/word/%E4%BD%9C%E7%89%A9-68769",
+      "note": "さくぶつ is a created work, distinct from agricultural さくもつ."
+    },
+    {
+      "index": 1319,
+      "jp": "真実",
+      "reading": "さな",
+      "reference_url": "https://db.yamasa.org/ocjs/kanjidic.nsf/SortedByRadicalsAllTHEnglish?Count=30&ExpandView=&OpenView=&Start=105.7.96",
+      "note": "Rare さな reading and truth/reality sense documented."
+    },
+    {
+      "index": 1338,
+      "jp": "桟橋",
+      "reading": "さんきょう",
+      "reference_url": "https://kotobank.jp/word/%E6%A1%9F%E6%A9%8B-71316",
+      "note": "さんきょう includes high bridge spanning valley and pier."
+    },
+    {
+      "index": 1364,
+      "jp": "し",
+      "reading": "し",
+      "reference_url": "https://kotobank.jp/word/%E7%A7%AD-515178",
+      "note": "秭 is a large-number unit read し; source English indicates 10^24, distinguish 死."
+    },
+    {
+      "index": 1394,
+      "jp": "施行",
+      "reading": "しぎょう",
+      "reference_url": "https://kotobank.jp/word/%E6%96%BD%E8%A1%8C-72999",
+      "note": "Historical しぎょう reading means enforcing ruler order, not generic modern statute pronunciation."
+    },
+    {
+      "index": 1456,
+      "jp": "泌み泌み",
+      "reading": "しみじみ",
+      "reference_url": "https://www.tanoshiijapanese.com/dictionary/entry_details.cfm?element_id=6807&entry_id=513",
+      "note": "Irregular written form attested in dictionary data; marked variant."
+    },
+    {
+      "index": 1489,
+      "jp": "執着",
+      "reading": "しゅうじゃく",
+      "reference_url": "https://kotobank.jp/word/%E5%9F%B7%E7%9D%80-526873",
+      "note": "しゅうじゃく reading confirmed; attachment, clinging."
+    },
+    {
+      "index": 1535,
+      "jp": "消耗",
+      "reading": "しょうこう",
+      "reference_url": "https://kotobank.jp/word/%E6%B6%88-482037",
+      "note": "しょうこう reading attested, alongside しょうもう."
+    }
+  ],
+  "prior_deferred_carried_forward": 14,
+  "deferred_source_review": [
+    {
+      "index": 1479,
+      "jp": "修行",
+      "reading": "しゅうぎょう",
+      "reason": "修行 standard reading is しゅぎょう; しゅうぎょう is normally 修業. Older EDICT2 grouped forms/readings without restriction; modern dictionaries distinguish these. Verify source identity and migrate key separately."
+    }
+  ]
+}

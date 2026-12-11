@@ -1,0 +1,37 @@
+{
+  "batch": "dictionary-review-20261207-phase2",
+  "based_on": "08854f5d6b5d65d0caead03ec6a142d894e8186e",
+  "catalog_count": 8542,
+  "blank_meanings": 0,
+  "machine_review_queue_initial": 5776,
+  "phase1_processed": 461,
+  "phase2_processed": 568,
+  "cumulative_processed": 1029,
+  "phase2_actual_runtime_meaning_changes": 522,
+  "phase2_runtime_meanings_retained": 46,
+  "phase2_legacy_meanings_retained": 9,
+  "phase2_legacy_mixed_script_corrected": 1,
+  "machine_review_queue_remaining": 4747,
+  "by_primary_level": {
+    "N1": {
+      "remaining": 2982
+    },
+    "N2": {
+      "remaining": 1765
+    },
+    "N3": {
+      "remaining": 0
+    },
+    "N4": {
+      "remaining": 0
+    },
+    "N5": {
+      "remaining": 0
+    }
+  },
+  "expert_verified_by_this_batch": 0,
+  "source_anomalies_not_changed": [
+    "許可（きょか） duplicate source key in historical catalog; not part of N3 queue",
+    "Historical headwords and readings preserved, including rare/nonstandard written forms; expert/source verification remains required"
+  ]
+}

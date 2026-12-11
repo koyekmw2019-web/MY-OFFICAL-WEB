@@ -38,7 +38,7 @@ export function lazyDictionaryHTML(html){
   if(loading)return loading;
   if(status)status.innerHTML='<p class="dictionary-empty" role="status">Loading dictionary… · စကားလုံးဒေတာ ဖွင့်နေပါသည်…</p>';
   loading=script('/assets/yk-dictionary-v778-complete-draft.js?v=7841packed')
-   .then(()=>script('/assets/yk-dictionary-v783-overlay.js?v=783qa20261109'))
+   .then(()=>script('/assets/yk-dictionary-v783-overlay.js?v=783qa20261109-review20261207p10'))
    .then(()=>script('/assets/yk-dictionary-runtime-v7863.js?v=7863-v7911'))
    .then(()=>{ready=true; if(pending&&pending.isConnected){const node=pending;pending=null;node.click()}})
    .catch(()=>{loading=null; if(status){status.innerHTML='<p class="dictionary-empty" role="status">Dictionary unavailable. <button id="yk863RetryDictionary" type="button">Retry</button></p>';document.getElementById('yk863RetryDictionary')?.addEventListener('click',load)}});
