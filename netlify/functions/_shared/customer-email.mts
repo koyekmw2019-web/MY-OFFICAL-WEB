@@ -4,7 +4,7 @@ import { CB_PAY_KEY, validStoredQuote } from "./payment-quote.mts";
 
 type Db = { query(sql:string, params?:any[]): Promise<{ rows:any[] }> };
 type SiteContext = {site?:{id?:string;url?:string};deploy?:{context?:string;published?:boolean};waitUntil?:(promise:Promise<unknown>)=>void};
-type Settings = {siteId:string; mode:"qa"|"live"; oauth:{clientId:string;clientSecret:string;refreshToken:string}; from:string; replyTo:string; qaTo:string; startAt:string; appUrl:string};
+type Settings = {deliveryEnabled:boolean; siteId:string; mode:"qa"|"live"; oauth:{clientId:string;clientSecret:string;refreshToken:string}; from:string; replyTo:string; qaTo:string; startAt:string; appUrl:string};
 type EventRow = {payment_id:string;kind:"approved";user_email:string;plan_code:string;amount_yen:number;bank_key:string|null;payment_quote:unknown;starts_at:string|null;expires_at:string|null};
 type Mail = {from:string;to:string[];reply_to:string;subject:string;html:string;text:string};
 const GMAIL_SENDER="studyingwithyekun@gmail.com";
@@ -17,10 +17,19 @@ const mailbox = (x:string) => /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?
 const esc = (x:unknown) => String(x??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]||c));
 const date = (v:string|null) => v ? new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"}).format(new Date(v))+" JST" : "-";
 
-export function settings(context:SiteContext|undefined, read=env):Settings|null {
+export function settings(context:SiteContext|undefined, read=env, trigger:"approval"|"schedule"="approval"):Settings|null {
   // Never use the existing admin notification credentials or test sender.
   try {
-    if(read("EXAM_CUSTOMER_EMAIL_ENABLED")!=="true")return null;
+    const flag=read("EXAM_CUSTOMER_EMAIL_ENABLED");
+    const deliveryEnabled=flag==="true";
+    if(!deliveryEnabled && (flag!=="false" || trigger!=="schedule" || context?.site?.id!==PROD_SITE_ID))return null;
+    const startAt=read("EXAM_CUSTOMER_EMAIL_START_AT")||"";
+    if(!deliveryEnabled){
+      // Only the published Production worker can initialize the sender in the final
+      // scheduled interval before an explicit start. An ordinary OFF state stays idle.
+      const untilStart=Date.parse(startAt)-Date.now();
+      if(!(untilStart>0 && untilStart<=15*60_000))return null;
+    }
     const siteId=read("EXAM_CUSTOMER_EMAIL_SITE_ID")||"";
     const mode=read("EXAM_CUSTOMER_EMAIL_MODE");
     if(read("EXAM_CUSTOMER_EMAIL_PROVIDER")!=="gmail")return null;
@@ -30,7 +39,6 @@ export function settings(context:SiteContext|undefined, read=env):Settings|null 
     const from=read("EXAM_CUSTOMER_EMAIL_FROM")||"";
     const replyTo=read("EXAM_CUSTOMER_EMAIL_REPLY_TO")||"";
     const qaTo=(read("EXAM_CUSTOMER_EMAIL_QA_TO")||"").toLowerCase();
-    const startAt=read("EXAM_CUSTOMER_EMAIL_START_AT")||"";
     if (!siteId||siteId!==context?.site?.id||!oauth.clientId.endsWith(".apps.googleusercontent.com")||
       !oauth.clientSecret||!oauth.refreshToken||from!==FROM||replyTo!==GMAIL_SENDER)return null;
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(startAt)||!Number.isFinite(Date.parse(startAt)))return null;
@@ -38,7 +46,7 @@ export function settings(context:SiteContext|undefined, read=env):Settings|null 
     if(mode==="live"&&(siteId!==PROD_SITE_ID||qaTo))return null;
     if(mode==="qa"&&(siteId===PROD_SITE_ID||!mailbox(qaTo)))return null;
     if(mode!=="live"&&mode!=="qa")return null;
-    return {mode,siteId,oauth,from,replyTo,qaTo,startAt,appUrl:PROD_URL};
+    return {deliveryEnabled,mode,siteId,oauth,from,replyTo,qaTo,startAt,appUrl:PROD_URL};
   } catch {return null}
 }
 
@@ -99,10 +107,10 @@ export function gmailRaw(s:Settings,mail:Mail,paymentId:string){
   return Buffer.from(content,"utf8").toString("base64url");
 }
 type Outcome={state:"accepted"|"retry"|"review";result:string;providerId:string|null};
-export async function deliverGmail(s:Settings,mail:Mail,paymentId:string,send:typeof fetch):Promise<Outcome>{
-  const stop=(state:"retry"|"review",result:string):Outcome=>({state,result,providerId:null});
-  let raw:string;
-  try{raw=gmailRaw(s,mail,paymentId)}catch{return stop("review","invalid_mime")}
+type GmailConnection = {submit:(raw:string)=>Promise<Outcome>};
+const stop=(state:"retry"|"review",result:string):Outcome=>({state,result,providerId:null});
+
+export async function connectGmail(s:Settings,send:typeof fetch=fetch):Promise<GmailConnection|Outcome>{
   let token:string;
   // Errors here are safe to retry: no Gmail send has started.
   try{
@@ -127,6 +135,11 @@ export async function deliverGmail(s:Settings,mail:Mail,paymentId:string,send:ty
     if(grant.aud!==s.oauth.clientId||(grant.azp!==undefined&&grant.azp!==s.oauth.clientId))
       return stop("review","oauth_client_mismatch");
   }catch{return stop("retry","oauth_transport_error")}
+  // Keep the bearer inside the transport. A connection opened while OFF cannot send.
+  return {submit:async raw=>s.deliveryEnabled?submitGmail(raw,token,send):stop("review","delivery_disabled")};
+}
+
+async function submitGmail(raw:string,token:string,send:typeof fetch):Promise<Outcome>{
   // Gmail send is non-idempotent. Never retry automatically after any send
   // attempt with uncertain outcome, including network errors and malformed 2xx.
   try{
@@ -139,6 +152,14 @@ export async function deliverGmail(s:Settings,mail:Mail,paymentId:string,send:ty
       return {state:"accepted",result:"provider_accepted",providerId:body.id};
     return stop("review","gmail_unknown_response");
   }catch{return stop("review","gmail_transport_unknown")}
+}
+
+export async function deliverGmail(s:Settings,mail:Mail,paymentId:string,send:typeof fetch):Promise<Outcome>{
+  if(!s.deliveryEnabled)return stop("review","delivery_disabled");
+  let raw:string;
+  try{raw=gmailRaw(s,mail,paymentId)}catch{return stop("review","invalid_mime")}
+  const connection=await connectGmail(s,send);
+  return "submit" in connection?connection.submit(raw):connection;
 }
 
 // Only committed payment/access state is a source of truth. The scheduled
@@ -159,6 +180,7 @@ ORDER BY p.approved_at,p.id LIMIT $4
 `;
 
 export async function dispatch(db:Db,s:Settings, opts:{paymentId?:string;limit?:number;send?:typeof fetch}={}){
+  if(!s.deliveryEnabled)return {accepted:0,retry:0,review:0,skipped:0};
   const send=opts.send||fetch;
   // Never replay a stale in-flight Gmail attempt. A completed send may have
   // been followed by a worker crash. Only pre-send OAuth failures are retried.
