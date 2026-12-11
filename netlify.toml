@@ -24,3 +24,6 @@
   for = "/service-worker.js"
   [headers.values]
     Cache-Control = "no-cache, max-age=0, must-revalidate"
+
+[[plugins]]
+  package = "./qa/stream-signing-20261211"
