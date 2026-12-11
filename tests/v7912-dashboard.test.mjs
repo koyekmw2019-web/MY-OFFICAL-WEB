@@ -81,13 +81,25 @@ check('FIX04 compact footer preserves logout ID, home logo and single account ac
   }
   assert.equal(read('dist/assets/yk-dashboard-footer-fix04.css'),read('qa/menu-slidein-pr7/yk-dashboard-footer-fix04.css'));
 });
+const htmlPages = readdirSync('dist', {recursive: true})
+  .filter(path => path.endsWith('.html'))
+  .map(path => path.replaceAll('\\', '/'));
+const applicationPages = htmlPages.filter(path => path !== 'privacy.html');
+
+check('The release includes a standalone public Privacy Policy alongside the application pages',()=>{
+  assert.equal(htmlPages.length, 44);
+  assert.ok(htmlPages.includes('privacy.html'));
+  const policy = read('dist/privacy.html');
+  assert.match(policy, /<h1\b[^>]*>[\s\S]*?Privacy Policy[\s\S]*?<\/h1>/i);
+  assert.doesNotMatch(policy, /<script\b|<meta\b[^>]*http-equiv\s*=\s*["']?refresh\b/i);
+  assert.doesNotMatch(policy, /\bid\s*=\s*["'](?:siteMenu|menuToggle|ykDrawerOpen|yk07-motion-entry)["']|yk-v7912-fix07-(?:page-motion|loading)\.css/i);
+});
 check('FIX05 all detached menu templates have exactly one in-header opener, with no fallback row',()=>{
   const kinds={auth:1,video:1,reports:1,study:17,jlpt:3,n2:1};
   const counts={};
-  const htmlFiles=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
-  assert.equal(htmlFiles.length,43);
-  assert(htmlFiles.includes('study/jlpt-explore.html'),'New Explore route must be covered');
-  for(const f of htmlFiles){
+  assert.equal(applicationPages.length,43);
+  assert(applicationPages.includes('study/jlpt-explore.html'),'New Explore route must be covered');
+  for(const f of applicationPages){
     const html=read('dist/'+f);
     assert.equal((html.match(/id="(?:menuToggle|ykDrawerOpen)"/g)||[]).length,1,f);
     assert(!/<body\b[^>]*>\s*<button[^>]*id="ykDrawerOpen"/.test(html),f);
@@ -115,10 +127,9 @@ check('FIX06 only Video header hides the redundant account CTA; drawer and origi
 });
 check('FIX07 motion only in 29 safe browsing routes, real pending UI in 7 routes; sensitive exam/auth navigation unchanged',()=>{
   const motion='yk-v7912-fix07-page-motion.css?v=7912-fix07',loading='yk-v7912-fix07-loading.css?v=7912-fix07';
-  const pages=readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>p.replaceAll('\\','/'));
   const dashboards=['dashboard.html','admin-dashboard.html','student-dashboard.html','member-dashboard.html'];
   let m=0,l=0;
-  for(const p of pages){
+  for(const p of applicationPages){
     const html=read('dist/'+p),sensitive=p==='login.html'||p==='mock-second-license.html'||p.startsWith('exams/');
     assert.equal(html.split(motion).length-1,sensitive?0:1,p);
     assert.equal(html.split('id="yk07-motion-entry"').length-1,sensitive?0:1,p);
@@ -127,7 +138,7 @@ check('FIX07 motion only in 29 safe browsing routes, real pending UI in 7 routes
     if(html.includes(loading))l++;
     if(dashboards.includes(p))assert.match(html,/<section id="dashboardBody" aria-label="Dashboard content"><div class="yk07-skeleton" aria-hidden="true">/,p);
   }
-  assert.equal(m,29);assert.equal(l,7);assert.equal(pages.length,43);
+  assert.equal(m,29);assert.equal(l,7);assert.equal(applicationPages.length,43);
   const css=read('dist/assets/yk-v7912-fix07-page-motion.css'), sk=read('dist/assets/yk-v7912-fix07-loading.css');
   assert.match(css,/@media\(prefers-reduced-motion:no-preference\)/);
   assert.match(css,/@view-transition\{navigation:auto;\}/);

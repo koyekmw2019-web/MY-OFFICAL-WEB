@@ -65,6 +65,10 @@ jobs:
           test "$(psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -tAc "SELECT COUNT(*) FROM exam_attempts WHERE user_id='ci_keep_existing'")" = "1"
           psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -v ON_ERROR_STOP=1 -c "INSERT INTO exam_attempts(user_id,exam_type,access_mode) VALUES('ci_second_user','ordinary_second','free');"
           test "$(psql -h 127.0.0.1 -U ykoc_ci -d ykoc_ci -tAc "SELECT COUNT(*) FROM exam_attempt_question_sets")" = "0"
+      - name: Test approval confirmations with disposable PostgreSQL and simulated Gmail
+        env:
+          YKOC_CONFIRMATION_CI: '1'
+        run: node --experimental-strip-types --test tests/customer-email-approval.test.mjs
       - name: Static-source safety conditions
         run: |
           test ! -e dist/mock-second-license-qa.html
