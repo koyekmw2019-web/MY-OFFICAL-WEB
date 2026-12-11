@@ -30,9 +30,23 @@ async function run() {
  const first = await apiCall(read, 'GET', '?limit=1');
  requireTest(Array.isArray(first) && first.length > 0, 'empty Stream metadata');
  emit('META_READ PASS');
- const before = await apiCall(control, 'GET', '/keys');
- requireTest(Array.isArray(before) && before.every(k => safeID(k.id)), 'key inventory unavailable');
- const existing = new Set(before.map(k => k.id));
+ async function inventory() {
+  const data = await apiCall(control, 'GET', '/keys');
+  const raw = data && !Array.isArray(data) && Object.hasOwn(data, 'keys') ? data.keys : data;
+  // Some empty accounts return null. Providers also expose the identifier as key_id.
+  const rows = raw === null ? [] : raw;
+  requireTest(Array.isArray(rows), 'key inventory has unsupported envelope');
+  const ids = new Set();
+  for (const row of rows) {
+   const values = typeof row === 'string' ? [row] : [row?.id, row?.key_id, row?.uid];
+   const usable = values.filter(v => typeof v === 'string' && v.length > 0);
+   requireTest(usable.length > 0, 'key inventory row missing an identifier');
+   for (const id of usable) ids.add(id);
+  }
+  return ids;
+ }
+ const existing = await inventory();
+ emit('CONTROL_INVENTORY PASS');
  let issued, material, cleanup;
  function removeIssuedKey() {
   if (cleanup) return cleanup;
@@ -42,8 +56,8 @@ async function run() {
     try {
      await apiCall(control, 'DELETE', '/keys/' + issued);
     } catch { /* Confirm by inventory even if a response was lost. */ }
-    const after = await apiCall(control, 'GET', '/keys');
-    if (Array.isArray(after) && !after.some(k => k.id === issued)) {
+    const after = await inventory();
+    if (!after.has(issued)) {
      material = null;
      emit('KEY_REVOKED PASS');
      return;
@@ -64,6 +78,7 @@ async function run() {
   requireTest(key && safeID(key.id) && !existing.has(key.id), 'created key identity unavailable');
   issued = key.id;
   emit('TEMP_KEY_REFERENCE_SHA256 ' + fingerprint(issued));
+  requireTest((await inventory()).has(issued), 'issued QA key not visible in provider inventory');
   requireTest(typeof key.jwk === 'string', 'provider signing material missing');
   material = JSON.stringify({id:issued, jwk:key.jwk});
   const getEnv = name => ({
