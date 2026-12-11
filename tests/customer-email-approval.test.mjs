@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { settings, renderMail, deliverGmail, dispatch } from '../netlify/functions/_shared/customer-email.mts';
+import scheduledWorker from '../netlify/functions/exam-customer-email-dispatch.mts';
 import { CB_PAY_KEY, signQuote } from '../netlify/functions/_shared/payment-quote.mts';
 import { PLAN_PRICE, PLAN_DAYS } from '../netlify/functions/_shared/security.mts';
 
@@ -100,6 +101,69 @@ test('only the authorized Gmail client with send-only scope can submit one confi
   const unavailable = google({info: () => new Response(null, {status: 503})});
   assert.equal((await deliverGmail(config, mail, '1', unavailable.request)).state, 'retry');
   assert.deepEqual(unavailable.calls, [tokenUrl, infoUrl]);
+});
+
+test('the scheduled Production sender can connect before launch with delivery OFF and no payment access', async t => {
+  const prod = '357cec84-2ad8-49b4-924b-2f5cb4325c15';
+  const ctx = {site: {id: prod}, deploy: {context: 'production', published: true}};
+  const active = {...variables, EXAM_CUSTOMER_EMAIL_ENABLED:'false', EXAM_CUSTOMER_EMAIL_MODE:'live',
+    EXAM_CUSTOMER_EMAIL_SITE_ID:prod, EXAM_CUSTOMER_EMAIL_QA_TO:'',
+    EXAM_CUSTOMER_EMAIL_START_AT:new Date(Date.now()+5*60000).toISOString()};
+  const read = name => active[name];
+  const original = Object.getOwnPropertyDescriptor(globalThis,'Netlify');
+  Object.defineProperty(globalThis,'Netlify',{configurable:true,value:{env:{get:read}}});
+  t.after(() => {
+    if(original) Object.defineProperty(globalThis,'Netlify',original);
+    else delete globalThis.Netlify;
+  });
+  const logs=[];
+  t.mock.method(console,'info',(...args)=>logs.push(args.join(' ')));
+  t.mock.method(console,'error',(...args)=>logs.push(args.join(' ')));
+  let service=google();
+  t.mock.method(globalThis,'fetch',(...args)=>service.request(...args));
+  const invoke = () => scheduledWorker(new Request('https://example.invalid/'),ctx);
+
+  assert.equal(settings(ctx,read),null); // The approval hook stays inactive.
+  const prepared=settings(ctx,read,'schedule');
+  assert.equal(prepared.deliveryEnabled,false);
+  const forbidden=()=>{throw Error('disabled worker touched payments')};
+  assert.deepEqual(await dispatch({query:forbidden},prepared),{accepted:0,retry:0,review:0,skipped:0});
+  assert.equal((await deliverGmail(prepared,renderMail(config,payment()),'1',service.request)).result,'delivery_disabled');
+  assert.deepEqual(service.calls,[]);
+  const success=await invoke();
+  assert.equal(success.status,200);
+  assert.deepEqual(await success.json(),{ok:true,disabled:true});
+  assert.deepEqual(service.calls,[tokenUrl,infoUrl]);
+  assert.deepEqual(logs,['YKOC Gmail OAuth refresh=ok scope=gmail.send client=matched sending=off']);
+
+  for(const [overrides,path,reason] of [
+    [{refresh:()=>new Response(null,{status:400})},[tokenUrl],'oauth_http_400'],
+    [{info:()=>Response.json({scope:scope+' openid',aud:clientId})},[tokenUrl,infoUrl],'oauth_scope_mismatch'],
+    [{info:()=>Response.json({scope,aud:'other-client'})},[tokenUrl,infoUrl],'oauth_client_mismatch'],
+  ]) {
+    service=google(overrides);logs.length=0;
+    const response=await invoke();
+    assert.equal(response.status,503);
+    assert.deepEqual(await response.json(),{ok:false,disabled:true});
+    assert.deepEqual(service.calls,path);
+    assert.deepEqual(logs,['YKOC Gmail OAuth sending=off '+reason]);
+  }
+
+  for(const over of [{EXAM_CUSTOMER_EMAIL_ENABLED:undefined},{EXAM_CUSTOMER_EMAIL_MODE:'qa'},
+    {EXAM_CUSTOMER_EMAIL_QA_TO:email},{EXAM_CUSTOMER_EMAIL_START_AT:''},
+    {EXAM_CUSTOMER_EMAIL_START_AT:new Date(Date.now()-1000).toISOString()},
+    {EXAM_CUSTOMER_EMAIL_START_AT:new Date(Date.now()+86400000).toISOString()}]) {
+    assert.equal(settings(ctx,k=>({...active,...over})[k],'schedule'),null);
+  }
+  for(const wrongContext of [context,{...ctx,deploy:{context:'production',published:false}},
+    {...ctx,deploy:{context:'deploy-preview',published:true}}]){
+    assert.equal(settings(wrongContext,read,'schedule'),null);
+  }
+  active.EXAM_CUSTOMER_EMAIL_START_AT='';
+  service=google();logs.length=0;
+  assert.deepEqual(await (await invoke()).json(),{ok:true,disabled:true});
+  assert.deepEqual(service.calls,[]);
+  assert.deepEqual(logs,[]);
 });
 
 test('disposable PostgreSQL covers eligibility, committed access, parallel delivery and uncertain sends',
