@@ -37,8 +37,10 @@ test('original three textbook cover files still used and present',()=>{
 });
 test('page accessible, localized and offers direct Facebook contact and YouTube fallback',()=>{
   for(const phrase of ['lang="my"','data-my=','data-en=','data-ja=','aria-pressed','aria-label','<dialog','<noscript','Watch on YouTube'])assert(html.includes(phrase),phrase);
-  assert(html.includes('https://www.facebook.com/share/19kc6Vk9XM/'));
-  assert(html.includes('https://www.facebook.com/share/1GDHn4Qfm4/'));
+  const officialFacebook='https://www.facebook.com/share/1EFVvbZW5e/';
+  assert(html.includes(`class="vc-btn vc-btn-red" href="${officialFacebook}"`));
+  assert(html.includes(`class="vc-btn" href="${officialFacebook}"`));
+  assert(html.includes('href="https://youtube.com/@studyingwithyekun"'));
   assert(js.includes("localStorage.setItem('yk_lang'"));
   assert(js.includes("button.setAttribute('aria-pressed'"));
 });
@@ -51,7 +53,7 @@ test('SEO title/canonical/schema and sitemap include one public video-class rout
 test('public build includes new page without publishing backend or introducing video binary',()=>{
   assert(rd('scripts/build-public-v7841.mjs').includes("'index.html','video-class.html'"));
   const pkg=JSON.parse(rd('package.json'));
-  assert(['7.85.0','7.86.0','7.86.1','7.86.2','7.86.3','7.86.4','7.86.5','7.87.0','7.87.1'].includes(pkg.version));
+  assert(['7.85.0','7.86.0','7.86.1','7.86.2','7.86.3','7.86.4','7.86.5','7.87.0','7.87.1','7.87.4'].includes(pkg.version));
   assert(pkg.scripts.test.includes('tests/v785-video-course.mjs'));
   assert(pkg.scripts.build.includes('tests/v785-video-course.mjs'));
   assert(/publish = "dist"/.test(rd('netlify.toml')));
