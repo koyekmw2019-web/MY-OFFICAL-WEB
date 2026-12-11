@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import {randomUUID,createHmac} from 'node:crypto';
 import { PLAN_PRICE, PLAN_DAYS } from '../netlify/functions/_shared/security.mts';
 import * as fx from '../netlify/functions/_shared/payment-quote.mts';
+import {afterPaymentCommit} from '../netlify/functions/_shared/customer-email.mts';
 const now=Date.now(),secret='fixture-only-secret-not-a-production-key-123456';
 const dest=fx.readDestination(JSON.stringify({holder:'QA TEST ONLY',phone:'09000000000',number:'0000-0000-0000-0000'}));
 const signed=q=>{const payload=Buffer.from(JSON.stringify(q)).toString('base64url');return payload+'.'+createHmac('sha256',secret).update(payload).digest('base64url')};
@@ -75,7 +76,7 @@ test('actual shared admin guard fails closed for missing and malformed Identity 
 });
 function handler(p,ctx){
  const code=stripTypeScriptTypes(source(p),{mode:'strip'}).replace(/^import .*;$/gm,'').replace('export default async','globalThis.handler=async');
- const sandbox={Response,Request,Date,File,FormData,URL,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,...fx,...ctx};
+ const sandbox={Response,Request,Date,File,FormData,URL,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,afterPaymentCommit,...fx,...ctx};
  vm.createContext(sandbox);vm.runInContext(code,sandbox);return sandbox.handler;
 }
 const req=(type,body)=>new Request('https://qa.example.test/api',{method:type,body:body instanceof FormData?body:JSON.stringify(body),headers:body instanceof FormData?undefined:{'Content-Type':'application/json'}});
@@ -120,12 +121,16 @@ test('JPY unchanged; CB Pay requires signed quote, locks amount, no duplicate pa
 test('Admin must confirm actual MMK, JPY approval remains unchanged',async()=>{
  const issued=fx.signQuote('qa-user','month',dest,secret,now);
  let row={id:10,user_id:'qa-user',status:'pending',bank_key:fx.CB_PAY_KEY,plan_code:'month',amount_yen:2000,payment_quote:issued.quote};
- let inserts=0,rolled=0;
- const db2={pool:{connect:async()=>({release(){},query:async(q)=>{if(q==='BEGIN'||q==='COMMIT')return {rows:[]};if(q==='ROLLBACK'){rolled++;return {rows:[]}}if(q.startsWith('SELECT *'))return {rows:[row]};if(q.startsWith("UPDATE exam_payment_requests SET status='approved'"))return {rows:[{approved_at:new Date(now).toISOString()}]};if(q.startsWith('INSERT INTO exam_paid_access')){inserts++;return {rows:[]}}throw Error(q)}})}};
- const h=handler('exam-admin-payments.mts',{...shared,getDatabase:()=>db2});
+ let inserts=0,rolled=0,commits=0;
+ const confirmations=[];
+ const db2={pool:{connect:async()=>({release(){},query:async(q)=>{if(q==='BEGIN')return {rows:[]};if(q==='COMMIT'){commits++;return {rows:[]}}if(q==='ROLLBACK'){rolled++;return {rows:[]}}if(q.startsWith('SELECT *'))return {rows:[row]};if(q.startsWith("UPDATE exam_payment_requests SET status='approved'"))return {rows:[{approved_at:new Date(now).toISOString()}]};if(q.startsWith('INSERT INTO exam_paid_access')){inserts++;return {rows:[]}}throw Error(q)}})}};
+ const h=handler('exam-admin-payments.mts',{...shared,getDatabase:()=>db2,
+  afterPaymentCommit:(_db,_context,id)=>confirmations.push({id,inserts,commits})});
  admin=false;assert.equal((await h(req('POST',{paymentId:10,action:'approve',confirmedMMK:60000}))).status,403);
  admin=true;assert.equal((await h(req('POST',{paymentId:10,action:'approve'}))).status,400);
- assert.equal((await h(req('POST',{paymentId:10,action:'approve',confirmedMMK:1}))).status,400);assert.equal(inserts,0);assert.equal(rolled,2);
+ assert.equal((await h(req('POST',{paymentId:10,action:'approve',confirmedMMK:1}))).status,400);assert.equal(inserts,0);assert.equal(rolled,2);assert.deepEqual(confirmations,[]);
  assert.equal((await h(req('POST',{paymentId:10,action:'approve',confirmedMMK:60000}))).status,200);assert.equal(inserts,1);
- row={...row,bank_key:'Japan QA Bank',payment_quote:null};assert.equal((await h(req('POST',{paymentId:10,action:'approve'}))).status,200);assert.equal(inserts,2);
+ assert.deepEqual(confirmations,[{id:10,inserts:1,commits:1}]);
+ row={...row,id:11,bank_key:'Japan QA Bank',payment_quote:null};assert.equal((await h(req('POST',{paymentId:11,action:'approve'}))).status,200);assert.equal(inserts,2);
+ assert.deepEqual(confirmations,[{id:10,inserts:1,commits:1},{id:11,inserts:2,commits:2}]);
 });

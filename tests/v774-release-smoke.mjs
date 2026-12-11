@@ -106,6 +106,21 @@ check('backend functions/migrations exactly match v7.70 source',()=>{
    source=source.replace(/  \/\/ v7\.86\.5: persist section-level evidence[\s\S]*?\n  \/\/ Existing optional review data:/,'  // Existing optional review data:');
    bytes=Buffer.from(source);
   }
+  if(p==='netlify/functions/exam-admin-payments.mts'){
+   // Allow exactly one hook, after the paid-access grant commits. All other payment code stays hash-pinned.
+   let source=bytes.toString('utf8');
+   for(const [addition,original] of [
+    ['import type { Context } from "@netlify/functions";\n',''],
+    ['import { afterPaymentCommit } from "./_shared/customer-email.mts";\n',''],
+    ['export default async (req: Request, context?: Context) => {','export default async (req: Request) => {'],
+    ['      await client.query("COMMIT");\n      afterPaymentCommit(db, context, paymentId);\n      return Response.json({ ok: true, status: "approved",',
+     '      await client.query("COMMIT");\n      return Response.json({ ok: true, status: "approved",']
+   ]){
+    assert.equal(source.split(addition).length,2,'Expected precisely one approval hook addition: '+p);
+    source=source.replace(addition,original);
+   }
+   bytes=Buffer.from(source);
+  }
   const expected=Object.hasOwn(payment.files,p)?payment.files[p]:Object.hasOwn(v7890.files,p)?v7890.files[p]:h;
   assert.equal(createHash('sha256').update(bytes).digest('hex'),expected,`Source backend changed: ${p}`);
  }

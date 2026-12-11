@@ -10,6 +10,7 @@ import {stripTypeScriptTypes} from 'node:module';
 import {randomUUID} from 'node:crypto';
 import vm from 'node:vm';
 import {PLAN_PRICE,PLAN_DAYS} from '../netlify/functions/_shared/security.mts';
+import {afterPaymentCommit} from '../netlify/functions/_shared/customer-email.mts';
 import * as fx from '../netlify/functions/_shared/payment-quote.mts';
 if (!process.env.PGLITE_MODULE) throw Error('PGLITE_MODULE must point to a disposable PGlite installation');
 const {PGlite}=await import(pathToFileURL(process.env.PGLITE_MODULE));
@@ -22,7 +23,7 @@ const settings={EXAM_BANK_ACCOUNTS_JSON:JSON.stringify([{bank:'QA JAPAN ONLY'}])
 const env=k=>settings[k];
 let user={id:'qa-payer',email:'qa@example.invalid',roles:[]};let validOrigin=true,rateCalls=0,mailCalls=0;
 const receiptStore=new Map();
-const ctx={Response,Request,URL,Date,File,FormData,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,...fx,env,getDatabase:()=>db,getUser:async()=>user,verifyRequestOrigin:()=>{if(!validOrigin)throw new Response('Forbidden',{status:403})},getStore:()=>({set:async(k,v)=>receiptStore.set(k,v),delete:async(k)=>receiptStore.delete(k)}),sendAdminPaymentEmail:async()=>{mailCalls++;return {sent:false,reason:'qa_no_external_mail'}},fetch:async()=>{rateCalls++;throw Error('Unexpected external fetch')}};
+const ctx={Response,Request,URL,Date,File,FormData,JSON,console,randomUUID,PLAN_PRICE,PLAN_DAYS,afterPaymentCommit,...fx,env,getDatabase:()=>db,getUser:async()=>user,verifyRequestOrigin:()=>{if(!validOrigin)throw new Response('Forbidden',{status:403})},getStore:()=>({set:async(k,v)=>receiptStore.set(k,v),delete:async(k)=>receiptStore.delete(k)}),sendAdminPaymentEmail:async()=>{mailCalls++;return {sent:false,reason:'qa_no_external_mail'}},fetch:async()=>{rateCalls++;throw Error('Unexpected external fetch')}};
 const load=(p,extra={})=>{const code=stripTypeScriptTypes(read('netlify/functions/'+p),{mode:'strip'}).replace(/^import .*;$/gm,'').replace('export default async','globalThis.handle=async').replace(/export /g,'');const scope={...ctx,...extra};vm.createContext(scope);vm.runInContext(code+'\n'+(p==='_shared/auth.mts'?'globalThis.out={requireUser,requireAdmin,asResponse};':p==='_shared/payment-config.mts'?'globalThis.out={cbConfig,japanBanks,quoteSchemaReady};':'globalThis.out=handle;'),scope);return scope.out};
 Object.assign(ctx,load('_shared/auth.mts'),load('_shared/payment-config.mts'));
 const quote=load('exam-payment-quote.mts'), submit=load('exam-payment-submit.mts'), admin=load('exam-admin-payments.mts'), bank=load('exam-bank-details.mts'), history=load('exam-my-activity.mts');
