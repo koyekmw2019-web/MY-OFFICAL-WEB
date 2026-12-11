@@ -84,7 +84,14 @@ check('FIX04 compact footer preserves logout ID, home logo and single account ac
 check('FIX05 all detached menu templates have exactly one in-header opener, with no fallback row',()=>{
   const kinds={auth:1,video:1,reports:1,study:17,jlpt:3,n2:1};
   const counts={};
-  const htmlFiles=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
+  const allHtmlFiles=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
+  assert.equal(allHtmlFiles.length,44);
+  assert(allHtmlFiles.includes('privacy.html'),'Standalone public privacy policy must ship');
+  const privacy=read('dist/privacy.html');
+  assert.equal(privacy,read('privacy.html'),'Standalone privacy policy must match approved source');
+  assert.doesNotMatch(privacy,/id="(?:menuToggle|ykDrawerOpen|siteMenu|yk-mobile-nav)"/);
+  assert(!privacy.includes('yk-global-header-fix05.css'));
+  const htmlFiles=allHtmlFiles.filter(f=>f!=='privacy.html');
   assert.equal(htmlFiles.length,43);
   assert(htmlFiles.includes('study/jlpt-explore.html'),'New Explore route must be covered');
   for(const f of htmlFiles){
@@ -115,7 +122,12 @@ check('FIX06 only Video header hides the redundant account CTA; drawer and origi
 });
 check('FIX07 motion only in 29 safe browsing routes, real pending UI in 7 routes; sensitive exam/auth navigation unchanged',()=>{
   const motion='yk-v7912-fix07-page-motion.css?v=7912-fix07',loading='yk-v7912-fix07-loading.css?v=7912-fix07';
-  const pages=readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>p.replaceAll('\\','/'));
+  const allPages=readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>p.replaceAll('\\','/'));
+  assert.equal(allPages.length,44);
+  assert(allPages.includes('privacy.html'));
+  const privacy=read('dist/privacy.html');
+  for(const token of [motion,loading,'id="yk07-motion-entry"']) assert(!privacy.includes(token),'Standalone privacy policy must not use app motion or loading: '+token);
+  const pages=allPages.filter(p=>p!=='privacy.html');
   const dashboards=['dashboard.html','admin-dashboard.html','student-dashboard.html','member-dashboard.html'];
   let m=0,l=0;
   for(const p of pages){
