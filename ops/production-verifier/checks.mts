@@ -1,7 +1,3 @@
-import { randomUUID } from "node:crypto";
-import { readDestination, signQuote, verifyQuote } from "../../netlify/functions/_shared/payment-quote.mts";
-import { destinationDigest, matchesDigest, type Approval } from "./approval.mts";
-
 export type ReadEnv = (key: string) => string | undefined;
 const SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -51,35 +47,5 @@ export async function checkGmail(read: ReadEnv, request: typeof fetch) {
   } catch {
     // Responses and provider exceptions may contain credentials. Keep only completed checks.
   }
-  return result;
-}
-
-export function checkCb(read: ReadEnv, approval: Approval) {
-  const result = { cbDestination: SCOPE_UNKNOWN, cbHmac: SCOPE_UNKNOWN };
-  try {
-    const raw = read("EXAM_CB_PAY_JSON");
-    if (raw) result.cbDestination = matchesDigest(destinationDigest(raw, approval.salt), approval.destination)
-      ? "PASS" : "FAIL";
-  } catch { /* The other check is independent. */ }
-  try {
-    const secret = read("EXAM_PAYMENT_QUOTE_SECRET");
-    if (!secret) return result;
-    // An unregistered subject, a fake destination, and a long-expired clock make this unusable at checkout.
-    const user = "ykoc-verifier:" + randomUUID();
-    const at = Date.UTC(2000, 0, 1);
-    const dummy = readDestination('{"holder":"SYNTHETIC ONLY","phone":"09000000000","number":"0000-0000-0000-0000"}')!;
-    result.cbHmac = "FAIL";
-    const { token, quote } = signQuote(user, "week", dummy, secret, at);
-    const checked = verifyQuote(token, user, "week", secret, at);
-    if (checked.id !== quote.id) return result;
-    const [payload, signature] = token.split(".");
-    const wrong = Buffer.from(signature, "base64url");
-    wrong[0] ^= 1;
-    try {
-      verifyQuote(payload + "." + wrong.toString("base64url"), user, "week", secret, at);
-    } catch {
-      result.cbHmac = "PASS";
-    }
-  } catch { /* Never propagate a parsed quote, destination or HMAC. */ }
   return result;
 }

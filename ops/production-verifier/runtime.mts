@@ -1,5 +1,5 @@
 import { DEPLOY_ID, inApprovalWindow, readApproval, SITE } from "./approval.mts";
-import { checkCb, checkGmail, type ReadEnv } from "./checks.mts";
+import { checkGmail, type ReadEnv } from "./checks.mts";
 
 type Context = { site?: { id?: string }; deploy?: { id?: string; context?: string; published?: boolean } };
 type Control = {
@@ -34,9 +34,8 @@ export async function run(context: Context, ops: Dependencies) {
       return;
     }
     if (!inApprovalWindow(approval, ops.seconds())) return;
-    const cb = checkCb(ops.read, approval);
     const gmail = await checkGmail(ops.read, ops.request);
-    ops.audit({ event: "YKOC_VERIFIER_RESULT", ...gmail, ...cb });
+    ops.audit({ event: "YKOC_VERIFIER_RESULT", ...gmail });
   } catch {
     ops.audit({ event: "YKOC_VERIFIER_UNAVAILABLE" });
   }

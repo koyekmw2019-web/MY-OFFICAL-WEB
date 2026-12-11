@@ -1,33 +1,14 @@
-import { createHash, createPublicKey, timingSafeEqual, verify } from "node:crypto";
-import { readDestination } from "../../netlify/functions/_shared/payment-quote.mts";
+import { createPublicKey, verify } from "node:crypto";
 
 export const SITE = "357cec84-2ad8-49b4-924b-2f5cb4325c15";
-export const PURPOSE = "ykoc-production-gmail-and-cb-check-v1";
+export const PURPOSE = "ykoc-production-gmail-check-v1";
 export const STORE = "ykoc-private-credential-check-v1";
 export const MAX_SECONDS = 120;
 export const DEPLOY_ID = /^[a-f0-9]{24}$/;
 
-// Match the actual checkout interpretation and reject contradictory explicit labels.
-export function destinationDigest(raw: string | undefined, salt: string) {
-  const dest = readDestination(raw);
-  if (!dest || !/^[a-f0-9]{64}$/.test(salt)) return null;
-  const supplied = JSON.parse(raw!);
-  for (const field of ["bank", "key", "currency", "type"] as const) {
-    if (Object.hasOwn(supplied, field) && supplied[field] !== dest[field]) return null;
-  }
-  const fields = [PURPOSE, salt, dest.bank, dest.key, dest.currency, dest.type,
-    dest.holder, dest.phone, dest.number];
-  return createHash("sha256").update(JSON.stringify(fields)).digest("hex");
-}
-
-export function matchesDigest(observed: string | null, expected: string) {
-  return observed !== null && /^[a-f0-9]{64}$/.test(expected) &&
-    timingSafeEqual(Buffer.from(observed, "hex"), Buffer.from(expected, "hex"));
-}
-
 export type Approval = {
   purpose: string; site: string; context: string; deploy: string;
-  iat: number; exp: number; salt: string; destination: string;
+  iat: number; exp: number;
 };
 
 export function inApprovalWindow(p: Approval, now: number) {
@@ -45,8 +26,7 @@ export function readApproval(raw: string | null, spki: string, deploy: string, n
     const p = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
     if (!p || p.purpose !== PURPOSE || p.site !== SITE || p.context !== "production" ||
         p.deploy !== deploy || !DEPLOY_ID.test(deploy) || !inApprovalWindow(p, now) ||
-        typeof p.salt !== "string" || !/^[a-f0-9]{64}$/.test(p.salt) ||
-        typeof p.destination !== "string" || !/^[a-f0-9]{64}$/.test(p.destination)) return null;
+        Object.keys(p).length !== 6) return null;
     return p;
   } catch {
     return null;

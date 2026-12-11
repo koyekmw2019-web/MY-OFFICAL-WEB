@@ -8,7 +8,7 @@ import { getDeployStore, setEnvironmentContext } from "@netlify/blobs";
 import { BlobsServer } from "@netlify/blobs/server";
 import { DEPLOY_ID, readApproval, SITE, STORE } from "../ops/production-verifier/approval.mts";
 import { checkPublishedTarget, signApproval } from "../ops/production-verifier/authorize.mts";
-import { checkCb, checkGmail } from "../ops/production-verifier/checks.mts";
+import { checkGmail } from "../ops/production-verifier/checks.mts";
 import { run } from "../ops/production-verifier/runtime.mts";
 import handler, { config } from "../ops/production-verifier/ykoc-credential-check.mts";
 
@@ -18,22 +18,18 @@ const other = "1123456789abcdef01234567";
 const context = { site: { id: SITE }, deploy: { id: deploy, context: "production", published: true } };
 const admin = generateKeyPairSync("ed25519");
 const spki = admin.publicKey.export({ type: "spki", format: "der" }).toString("base64");
-const dest = { holder: "QA DEMO", phone: "09000000001", number: "0000-0000-0000-0001" };
-const expected = JSON.stringify(dest);
-const permit = signApproval(admin.privateKey, expected, deploy, now);
+const permit = signApproval(admin.privateKey, deploy, now);
 const valid = readApproval(permit, spki, deploy, now);
 const scope = "https://www.googleapis.com/auth/gmail.send";
 const vars = {
   YKOC_VERIFIER_ENABLED: "true", YKOC_VERIFIER_ADMIN_SPKI: spki,
   LISTENING_RELEASE_ENABLED: "false", EXAM_MMK_ENABLED: "false", EXAM_CUSTOMER_EMAIL_ENABLED: "false",
   EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_ID: "synthetic-client", EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_SECRET: "fixture-secret",
-  EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN: "fixture-refresh", EXAM_CB_PAY_JSON: expected,
-  EXAM_PAYMENT_QUOTE_SECRET: "qa-only-quote-integrity-fixture-of-sufficient-length",
+  EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN: "fixture-refresh",
 };
 const goodToken = { access_token: "fixture-access", token_type: "Bearer", expires_in: 3600 };
 const goodInfo = { scope, aud: vars.EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_ID };
-const success = { event: "YKOC_VERIFIER_RESULT", gmailRefresh: "PASS", gmailScope: "PASS",
-  cbDestination: "PASS", cbHmac: "PASS" };
+const success = { event: "YKOC_VERIFIER_RESULT", gmailRefresh: "PASS", gmailScope: "PASS" };
 
 function google(record = [], token = goodToken, info = goodInfo) {
   return async (url, options) => {
@@ -86,7 +82,7 @@ test("disabled, wrong site or context, unpublished, unsafe flags and annual trig
     h.ops.controls = async () => { throw new Error("control should not open"); };
     await run(ctx, h.ops);
     assert.deepEqual(h.events, []); assert.deepEqual(h.requests, []);
-    assert.ok(!h.reads.includes("EXAM_CB_PAY_JSON"));
+    assert.ok(!h.reads.includes("EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN"));
   }
 });
 
@@ -101,7 +97,8 @@ test("signed authorization enforces issuer, algorithm, purpose, audience, deploy
     encode({ ...valid, exp: now + 121 }), encode({ ...valid, iat: "yesterday" }),
     encode({ ...valid, deploy: other }), encode({ ...valid, purpose: "something-else" }),
     encode({ ...valid, site: "other" }), encode({ ...valid, context: "qa" }),
-    encode({ ...valid, salt: "" }), encode({ ...valid, destination: "" }),
+    encode({ ...valid, purpose: "ykoc-production-gmail-and-cb-check-v1" }),
+    encode({ ...valid, destination: "unexpected" }),
     encode(valid, generateKeyPairSync("ed25519").privateKey)]) {
     assert.equal(readApproval(bad, spki, deploy, now), null);
   }
@@ -109,7 +106,7 @@ test("signed authorization enforces issuer, algorithm, purpose, audience, deploy
   const ec = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
   assert.equal(readApproval(encode(valid, ec.privateKey, "sha256"),
     ec.publicKey.export({ type: "spki", format: "der" }).toString("base64"), deploy, now), null);
-  assert.throws(() => signApproval(admin.privateKey, "{}", deploy, now));
+  assert.throws(() => signApproval(admin.privateKey, "invalid-deploy", now));
 });
 
 test("the operator checks both records at the canonical Netlify API before signing", async () => {
@@ -143,11 +140,11 @@ test("a second deploy in the same UTC hour is rate limited before any credential
   const h = harness();
   await run(context, h.ops);
   h.reads.length = 0;
-  h.control.approval = async () => signApproval(admin.privateKey, expected, other, now);
+  h.control.approval = async () => signApproval(admin.privateKey, other, now);
   h.control.claimDeploy = async () => true;
   await run({ site: context.site, deploy: { ...context.deploy, id: other } }, h.ops);
   assert.deepEqual(h.events, [success, { event: "YKOC_VERIFIER_RATE_LIMITED" }]);
-  assert.equal(h.requests.length, 2); assert.ok(!h.reads.includes("EXAM_CB_PAY_JSON"));
+  assert.equal(h.requests.length, 2); assert.ok(!h.reads.includes("EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN"));
 });
 
 test("missing approval, storage outage, uncertain claim or expiry during admission fails closed", async () => {
@@ -157,7 +154,7 @@ test("missing approval, storage outage, uncertain claim or expiry during admissi
     else if (failed === "missing") h.control.approval = async () => null;
     else h.control[failed] = async () => { throw new Error("never log fixture-secret"); };
     await run(context, h.ops);
-    assert.ok(!h.reads.includes("EXAM_CB_PAY_JSON")); assert.deepEqual(h.requests, []);
+    assert.ok(!h.reads.includes("EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN")); assert.deepEqual(h.requests, []);
     assert.ok(!JSON.stringify(h.events).includes("fixture-secret"));
   }
 });
@@ -185,16 +182,14 @@ test("refresh, scope and audience are evaluated independently from provider-held
   assert.deepEqual(h.events, [{ ...success, gmailRefresh: "NOT_VERIFIED", gmailScope: "NOT_VERIFIED" }]);
 });
 
-test("the independently signed destination binds each account field and HMAC has a separate result", () => {
-  for (const bad of [{ ...dest, holder: "OTHER" }, { ...dest, phone: "09000000002" },
-    { ...dest, number: "0000-0000-0000-0002" }, { ...dest, bank: "another bank" },
-    { ...dest, currency: "JPY" }, {}]) {
-    assert.deepEqual(checkCb(k => k === "EXAM_CB_PAY_JSON" ? JSON.stringify(bad) : vars[k], valid),
-      { cbDestination: "FAIL", cbHmac: "PASS" });
-  }
-  assert.deepEqual(checkCb(k => k === "EXAM_PAYMENT_QUOTE_SECRET" ? "short" : vars[k], valid),
-    { cbDestination: "PASS", cbHmac: "FAIL" });
-  assert.deepEqual(checkCb(() => undefined, valid), { cbDestination: "NOT_VERIFIED", cbHmac: "NOT_VERIFIED" });
+test("Gmail-only approval never reads payment credentials and calls only Google OAuth", async () => {
+  const h = harness();
+  await run(context, h.ops);
+  assert.deepEqual(h.events, [success]);
+  assert.deepEqual(h.requests, ["https://oauth2.googleapis.com/token", "https://oauth2.googleapis.com/tokeninfo"]);
+  assert.deepEqual(h.reads, ["YKOC_VERIFIER_ENABLED", "YKOC_VERIFIER_ADMIN_SPKI", "LISTENING_RELEASE_ENABLED",
+    "EXAM_MMK_ENABLED", "EXAM_CUSTOMER_EMAIL_ENABLED", "EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_ID",
+    "EXAM_CUSTOMER_EMAIL_GMAIL_CLIENT_SECRET", "EXAM_CUSTOMER_EMAIL_GMAIL_REFRESH_TOKEN"]);
 });
 
 test("the actual scheduled adapter uses local Blobs, ignores request credentials, redacts output and rejects replay", async t => {

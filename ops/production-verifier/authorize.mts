@@ -1,19 +1,15 @@
-// Private operator process. FD 3 = vault-provided admin Ed25519 PEM.
-// FD 4 = independent, owner-approved CB destination JSON. Never use the deployed CB secret here.
-import { createPrivateKey, randomBytes, sign, type KeyObject } from "node:crypto";
+// The private operator reads the maintenance admin key from FD 3.
+import { createPrivateKey, sign, type KeyObject } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isatty } from "node:tty";
 import { pathToFileURL } from "node:url";
-import { DEPLOY_ID, destinationDigest, MAX_SECONDS, PURPOSE, SITE, STORE } from "./approval.mts";
+import { DEPLOY_ID, MAX_SECONDS, PURPOSE, SITE, STORE } from "./approval.mts";
 
-export function signApproval(key: KeyObject, expected: string, deploy: string, now: number) {
+export function signApproval(key: KeyObject, deploy: string, now: number) {
   if (key.type !== "private" || key.asymmetricKeyType !== "ed25519" ||
       !DEPLOY_ID.test(deploy) || !Number.isSafeInteger(now)) throw new Error("Invalid authorization");
-  const salt = randomBytes(32).toString("hex");
-  const destination = destinationDigest(expected, salt);
-  if (!destination) throw new Error("Invalid reference");
   const approval = { purpose: PURPOSE, site: SITE, context: "production", deploy,
-    iat: now, exp: now + MAX_SECONDS, salt, destination };
+    iat: now, exp: now + MAX_SECONDS };
   const payload = Buffer.from(JSON.stringify(approval)).toString("base64url");
   return payload + "." + sign(null, Buffer.from(payload, "ascii"), key).toString("base64url");
 }
@@ -38,7 +34,7 @@ export async function checkPublishedTarget(token: string, deploy: string, reques
 async function publish() {
   const [deploy] = process.argv.slice(2);
   const token = process.env.NETLIFY_AUTH_TOKEN;
-  if (!token || !deploy || isatty(3) || isatty(4) || process.env.NETLIFY_BLOBS_CONTEXT ||
+  if (!token || !deploy || isatty(3) || process.env.NETLIFY_BLOBS_CONTEXT ||
       globalThis.netlifyBlobsContext || process.env.NODE_TLS_REJECT_UNAUTHORIZED === "0") {
     throw new Error("Missing isolated operator context");
   }
@@ -56,8 +52,7 @@ async function publish() {
   const pem = readFileSync(3);
   let key: KeyObject;
   try { key = createPrivateKey(pem); } finally { pem.fill(0); }
-  const reference = readFileSync(4, "utf8");
-  const permit = signApproval(key, reference, deploy, Math.floor(Date.now() / 1000));
+  const permit = signApproval(key, deploy, Math.floor(Date.now() / 1000));
   const { modified } = await control.set("approval", permit, { onlyIfNew: true });
   if (modified !== true) throw new Error("Approval already exists");
 }
