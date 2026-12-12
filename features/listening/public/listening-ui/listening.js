@@ -63,7 +63,19 @@ function mountCovers(){
  coverObserver?.disconnect();
  const images=root.querySelectorAll('[data-cover]');
  if(mode==='guest'||statusLoading||statusFailed)return;
- if('IntersectionObserver' in window){coverObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){coverObserver.unobserve(e.target);loadCover(e.target)}},{rootMargin:'80px'});images.forEach(img=>coverObserver.observe(img))}
+ if('IntersectionObserver' in window){
+  // Observe the visible card/player, not the display:none image waiting for bytes.
+  const targets=new Map();
+  for(const img of images){const target=img.parentElement;if(target)targets.set(target,img)}
+  const observer=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting){
+    observer.unobserve(e.target);
+    const img=targets.get(e.target);if(img)loadCover(img);
+   }
+  },{rootMargin:'80px'});
+  coverObserver=observer;
+  targets.forEach((img,target)=>observer.observe(target));
+ }
  else images.forEach(loadCover);
 }
 function closeExpandedPlayer(){

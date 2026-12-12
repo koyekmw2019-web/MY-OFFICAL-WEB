@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {runInNewContext} from 'node:vm';
 import {buildListeningRelease} from '../integration/apply-listening-ui.mjs';
 import {catalog, categorySummary, accessStates, isAvailable} from '../public/listening-ui/catalog.js';
 test('Main overlay changes only drawer tile and preserves Portal, video and login flows',()=>{
@@ -44,4 +45,27 @@ test('Admin catalogue unlocks all 35 and UI contains protected cover and fullscr
  assert(js.includes("full.setAttribute('data-fullscreen','')"));
  assert(!js.includes('Streaming Only · Protected'));
  assert(!js.includes('class="lc-player-time"'));
+});
+
+test('hidden cover image loads when its visible parent card intersects, in list and player',async()=>{
+ const js=readFileSync(new URL('../public/listening-ui/listening.js',import.meta.url),'utf8');
+ const coverCode=js.slice(js.indexOf('const covers=new Map()'),js.indexOf('function closeExpandedPlayer'));
+ const parents=[{name:'visible list thumbnail'},{name:'visible detail player'}];
+ const images=parents.map((parentElement,i)=>({dataset:{cover:'TRUCK:'+(i+1)},parentElement,hidden:true,isConnected:true}));
+ const observed=[],unobserved=[],requests=[];
+ let callback;
+ class Observer {
+  constructor(cb){callback=cb}
+  observe(target){observed.push(target)}
+  unobserve(target){unobserved.push(target)}
+  disconnect(){}
+ }
+ const context={root:{querySelectorAll:()=>images},window:{IntersectionObserver:Observer},IntersectionObserver:Observer,mode:'admin',statusLoading:false,statusFailed:false,epoch:1,ENDPOINT:'/access',URL:{createObjectURL:()=> 'blob:cover'},fetch:async(url,opts)=>{requests.push(JSON.parse(opts.body));return {ok:true,headers:{get:()=> 'image/jpeg'},blob:async()=>({size:100})}}};
+ runInNewContext(coverCode+'\nmountCovers();',context);
+ assert.deepEqual(observed,parents);assert.equal(requests.length,0);
+ callback(parents.map(target=>({target,isIntersecting:true})));
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(unobserved,parents);
+ assert.deepEqual(requests,[{action:'cover',category:'TRUCK',video:1},{action:'cover',category:'TRUCK',video:2}]);
+ assert(images.every(img=>!img.hidden&&img.src==='blob:cover'));
 });
