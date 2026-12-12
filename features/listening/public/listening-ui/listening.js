@@ -39,7 +39,7 @@ const availableFor=(c,i)=>allowed.has(c+'-'+(i+1));
 const covers=new Map(),coverPending=new Map();
 let coverObserver=null;
 function coverMarkup(c,i){return '<img class="lc-cover" data-cover="'+c+':'+(i+1)+'" alt="" decoding="async" hidden>'}
-function clearCovers(){for(const u of covers.values())URL.revokeObjectURL(u);covers.clear()}
+function clearCovers(){for(const u of covers.values())URL.revokeObjectURL(u);covers.clear();coverPending.clear()}
 async function loadCover(img){
  const key=img.dataset.cover;
  if(!img.isConnected||mode==='guest'||statusLoading||statusFailed)return;
@@ -52,7 +52,7 @@ async function loadCover(img){
     if(!r.ok||!/^image\/jpeg(?:;|$)/i.test(r.headers.get('content-type')||''))return;
     const blob=await r.blob();if(blob.size>262144||epoch!==stamp||mode==='guest')return;
     covers.set(key,URL.createObjectURL(blob));
-   }catch{}finally{coverPending.delete(key)}
+   }catch{}finally{if(coverPending.get(key)===promise)coverPending.delete(key)}
   })();
   coverPending.set(key,promise);
  }
@@ -69,7 +69,7 @@ function mountCovers(){
 function closeExpandedPlayer(){
  const player=root.querySelector('.lc-player');
  player?.classList.remove('lc-expanded');
- if(document.fullscreenElement===player&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ if(player&&document.fullscreenElement===player&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
 }
 async function toggleFullscreen(){
  const player=root.querySelector('.lc-player');if(!player||!playing)return;
