@@ -67,6 +67,6 @@ export function categorySummary(filter = 'ALL') {
  const videos = categories.reduce((count, category) => count + catalog[category].length, 0);
  return {label: categories.join(' · '), videos, questions: videos * 2, duration: totals[filter]};
 }
-export const accessStates=Object.freeze({guest:0,free:2,paid:35,expired:2});
-export const isAvailable=(mode,category,index)=>mode==="paid" || (["free","expired"].includes(mode) && category==="TRUCK" && index<2);
+export const accessStates=Object.freeze({guest:0,free:2,paid:35,admin:35,expired:2});
+export const isAvailable=(mode,category,index)=>["paid","admin"].includes(mode) || (["free","expired"].includes(mode) && category==="TRUCK" && index<2);
 export const dataKey=(c,i)=>c+"-"+i;

@@ -13,6 +13,7 @@ const validHost=v=>typeof v==='string'&&/^customer-[a-z0-9]+\.cloudflarestream\.
 export const MAX_LEASE_SECONDS=180;
 export function accessFor(entitlement,now){
  if(!entitlement?.authenticated)return {mode:'guest',keys:[],until:null};
+ if(entitlement.admin===true)return {mode:'admin',keys:[...keys],until:null};
  const until=entitlement.until;
  if(Number.isFinite(until)&&until>now)return {mode:'paid',keys:[...keys],until};
  return {mode:entitlement.expired||Number.isFinite(until)&&until<=now?'expired':'free',keys:[...freeKeys],until:null};
@@ -118,16 +119,33 @@ export function createHandler({siteId,origin,authenticate,getEntitlement,getEnv,
   let body;try{const raw=await req.text();if(raw.length>1024)return error('invalid_request',400);body=JSON.parse(raw)}catch{return error('invalid_request',400)}
   if(!body||typeof body!=='object'||Array.isArray(body))return error('invalid_request',400);
   const {action,category,video}=body;
-  if(!['status','play'].includes(action))return error('invalid_request',400);
-  const allowedFields=action==='play'?['action','category','video']:['action'];
+  if(!['status','play','cover'].includes(action))return error('invalid_request',400);
+  const allowedFields=action==='status'?['action']:['action','category','video'];
   if(Object.keys(body).some(k=>!allowedFields.includes(k)))return error('invalid_request',400);
-  const key=action==='play'?videoKey(category,video):null;
-  if(action==='play'&&!key)return error('invalid_video',400);
+  const key=action==='status'?null:videoKey(category,video);
+  if(action!=='status'&&!key)return error('invalid_video',400);
   try{
    const session=await authenticate(context);
    if(!session?.id)return action==='status'?response({ok:true,mode:'guest',available:[],count:0,qaFixture:false}):error('login_required',401);
    const time=now();
    if(Number.isFinite(session.expiresAt)&&session.expiresAt<=time)return error('login_required',401);
+   // Covers are single still frames, never a client-visible signed playback URL.
+   // All logged-in members may preview the catalogue, including locked lessons.
+   if(action==='cover'){
+    const config=getConfig(),map=await catalog(config),uid=map.get(key);
+    const exp=Math.floor(Math.min(time+60000,session.expiresAt??Infinity)/1000);
+    if(exp<=Math.floor(now()/1000)+3)return error('access_expiring',403);
+    const token=signPlayback(getEnv('CLOUDFLARE_STREAM_SIGNING_KEY'),uid,exp);
+    const image=await fetchImpl(config.host+'/'+token+'/thumbnails/thumbnail.jpg?time=0s&height=270',{method:'GET',redirect:'error',signal:AbortSignal.timeout(8000)});
+    if(!image.ok||!/^image\/jpeg(?:;|$)/i.test(image.headers.get('content-type')||''))return error('cover_unavailable',502);
+    const limit=262144,reader=image.body?.getReader();
+    if(!reader)return error('cover_unavailable',502);
+    let total=0;const chunks=[];
+    try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit){await reader.cancel();return error('cover_unavailable',502)}chunks.push(value)}}finally{reader.releaseLock()}
+    const bytes=Buffer.concat(chunks);
+    if(bytes.length<4||bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)return error('cover_unavailable',502);
+    return new Response(bytes,{headers:{'content-type':'image/jpeg','cache-control':'no-store, private','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}});
+   }
    const entitlement=await getEntitlement(session,time);
    const access=accessFor(entitlement,now());
    if(action==='status')return response({ok:true,mode:access.mode,available:access.keys,count:access.keys.length,qaFixture:false,accessUntil:access.until});

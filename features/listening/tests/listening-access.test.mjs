@@ -160,3 +160,28 @@ test('missing, invalid or mismatched signing keys fail closed, including across 
   assert(verify('RSA-SHA256', Buffer.from(h + '.' + p), next.publicKey, Buffer.from(s, 'base64url')));
   assert.equal(verify('RSA-SHA256', Buffer.from(h + '.' + p), publicKey, Buffer.from(s, 'base64url')), false);
 });
+
+test('admin status and play use verified entitlement with session expiry cap',async()=>{
+ const {body}=await play({getEntitlement:async()=>({authenticated:true,admin:true}),sessionEnd:now+27000});
+ assert.equal(body.mode,'admin');assert.equal(body.expiresAt,now+27000);
+ const handler=createHandler({siteId:'unit',origin,now:()=>now,authenticate:async()=>({id:'admin'}),getEntitlement:async()=>({authenticated:true,admin:true})});
+ const res=await handler(request({action:'status'}),{site:{id:'unit'}});
+ assert.deepEqual((await res.json()).available,keys);
+});
+test('cover of a locked lesson is only JPEG bytes, never token or playback grant',async()=>{
+ const account='a'.repeat(32),host='customer-unit.cloudflarestream.com';
+ const env={CLOUDFLARE_ACCOUNT_ID:account,CLOUDFLARE_STREAM_CUSTOMER_HOST:host,CLOUDFLARE_STREAM_METADATA_TOKEN:'read',CLOUDFLARE_STREAM_SIGNING_KEY:streamSecret(privateJwk)};
+ const jpeg=Uint8Array.from([255,216,1,2,255,217]);
+ const handler=createHandler({siteId:'unit',origin,now:()=>now,getEnv:k=>env[k],authenticate:async()=>({id:'free',expiresAt:now+60000}),getEntitlement:async()=>({authenticated:true}),fetchImpl:async(url,opts)=>{
+  if(url.startsWith('https://api.cloudflare.com/'))return Response.json({success:true,result:videos});
+  const target=new URL(url);assert.equal(target.hostname,host);assert.equal(opts.redirect,'error');
+  assert.match(target.pathname,/^\/[A-Za-z0-9_.-]+\/thumbnails\/thumbnail\.jpg$/);
+  assert.equal(opts.headers,undefined);
+  return new Response(jpeg,{headers:{'content-type':'image/jpeg'}});
+ }});
+ const ctx={site:{id:'unit'}};
+ const result=await handler(request({action:'cover',category:'BUS',video:1}),ctx);
+ assert.equal(result.status,200);assert.equal(result.headers.get('content-type'),'image/jpeg');assert.deepEqual(new Uint8Array(await result.arrayBuffer()),jpeg);
+ assert.equal((await handler(request({action:'play',category:'BUS',video:1}),ctx)).status,403);
+ assert.equal((await handler(request({action:'cover',category:'BUS',video:11}),ctx)).status,400);
+});
