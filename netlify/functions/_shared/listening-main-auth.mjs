@@ -26,7 +26,7 @@ export async function verifiedUser(req,ctx,{getUser,fetchIdentity=fetch,now=()=>
  if(!token)return null;
  // First use the pinned provider SDK; if its request context is missing,
  // validate the same site-local access cookie against the provider endpoint.
- let u;try{u=await getUser()}catch{}
+ let u,providerFallback=false;try{u=await getUser()}catch{}
  if(!validId(u?.id)){
   const url=MAIN.origin+'/.netlify/identity/user';
   const res=await fetchIdentity(url,{headers:{Authorization:'Bearer '+token,Accept:'application/json'},redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
@@ -35,12 +35,15 @@ export async function verifiedUser(req,ctx,{getUser,fetchIdentity=fetch,now=()=>
   const size=res.headers.get('content-length');if(size!==null&&(!/^\d+$/.test(size)||Number(size)>65536))throw Error('identity_unavailable');
   const reader=res.body?.getReader();if(!reader)throw Error('identity_unavailable');
   let total=0;const chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>65536){await reader.cancel();throw Error('identity_unavailable')}chunks.push(value)}
-  u=JSON.parse(Buffer.concat(chunks).toString('utf8'))}finally{reader.releaseLock()}
+  u=JSON.parse(Buffer.concat(chunks).toString('utf8'));providerFallback=true}finally{reader.releaseLock()}
  }
  if(!validId(u?.id))return null;
  // Cookie claims never establish identity. After verification, exp is used
  // only as an additional restrictive bound for the already authenticated user.
  let claims;try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'))}catch{return null}
  if(claims.sub!==u.id||!Number.isSafeInteger(claims.exp)||claims.exp*1000<=now())return null;
- return {id:u.id,expiresAt:claims.exp*1000};
+ // Only the verified SDK role array or provider-owned app_metadata may grant admin.
+ const roles=providerFallback?u.app_metadata?.roles:u.roles;
+ const admin=Array.isArray(roles)&&roles.every(role=>typeof role==='string')&&roles.includes('admin');
+ return {id:u.id,expiresAt:claims.exp*1000,...(admin?{admin:true}:{})};
 }

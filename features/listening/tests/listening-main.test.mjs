@@ -62,3 +62,15 @@ test('exact existing Main drawer retains Portal under resources and Video link u
  assert.equal((after.match(/href="\/#portal"/g)||[]).length,1);
  assert(after.includes('href="/video-class.html"'));assert(after.includes('href="/#yk82Hub"'));assert(after.includes('href="/#driving-dictionary"'));
 });
+
+test('verified admin roles grant 35; user metadata, JWT hints, malformed roles and team SSO do not',async()=>{
+ for(const [user,admin] of [[{id,roles:['admin']},true],[{id,roles:['admin',3]},false],[{id,user_metadata:{roles:['admin']}},false],[{id,roles:['member']},false]]){
+  const session=await verifiedUser(req(),ctx,{getUser:async()=>user});
+  assert.equal(session.admin===true,admin);
+  assert.equal(accessFor({authenticated:true,admin:session.admin},now).keys.length,admin?35:2);
+ }
+ const session=await verifiedUser(req(),ctx,{getUser:async()=>null,fetchIdentity:async()=>Response.json({id,app_metadata:{roles:['admin']}})});
+ assert.equal(session.admin,true);
+ const fake=await verifiedUser(req(),ctx,{getUser:async()=>null,fetchIdentity:async()=>Response.json({id,user_metadata:{roles:['admin']}})});
+ assert.equal(fake.admin,undefined);
+});

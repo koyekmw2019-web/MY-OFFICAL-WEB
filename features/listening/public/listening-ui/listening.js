@@ -1,4 +1,4 @@
-import {catalog,totals,accessStates,isAvailable,dataKey,categorySummary} from './catalog.js';
+import {catalog,totals,accessStates,isAvailable,dataKey,categorySummary} from './catalog.js?v=fix-admin-cover-fullscreen-1';
 const icons={
  home:'<path d="m3 10 9-7 9 7v10H15v-7H9v7H3z"/>',
  study:'<path d="M12 5v16M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 2-3-2-6-2-9-1z"/>',
@@ -29,12 +29,55 @@ const navRoutes=[['home','Home','/#home'],['study','Study','/#study-hub'],['exam
 const modeInfo={
  guest:['Login Required','အကောင့်ဝင်ပြီးမှ ကြည့်ရှုနိုင်ပါသည်။','LOGIN REQUIRED'],
  free:['Free Access','အခမဲ့ ဗီဒီယို ၂ ပုဒ် ကြည့်နိုင်ပါသည်။','FREE'],
+ admin:['Admin Access','ဗီဒီယို ၃၅ ပုဒ်လုံး ကြည့်နိုင်ပါသည်။','ADMIN'],
  paid:['Member Access','အဖွဲ့ဝင်သက်တမ်းအတွင်း ၃၅ ပုဒ်လုံး ကြည့်နိုင်ပါသည်။','MEMBER'],
  expired:['Access Expired','သက်တမ်းကုန်ဆုံးသဖြင့် အခမဲ့ ၂ ပုဒ်သာ ကြည့်နိုင်ပါသည်။','EXPIRED']
 };
 let mode='guest',filter='ALL',done=new Set(),selected=null,listY=0,timer;
 let statusLoading=true,statusFailed=false,allowed=new Set(),epoch=0,playEpoch=0,expiryTimer=null,playerFrame=null,playing=false,playLoading=false;
 const availableFor=(c,i)=>allowed.has(c+'-'+(i+1));
+const covers=new Map(),coverPending=new Map();
+let coverObserver=null;
+function coverMarkup(c,i){return '<img class="lc-cover" data-cover="'+c+':'+(i+1)+'" alt="" decoding="async" hidden>'}
+function clearCovers(){for(const u of covers.values())URL.revokeObjectURL(u);covers.clear();coverPending.clear()}
+async function loadCover(img){
+ const key=img.dataset.cover;
+ if(!img.isConnected||mode==='guest'||statusLoading||statusFailed)return;
+ const [category,n]=key.split(':');
+ if(!covers.has(key)&&!coverPending.has(key)){
+  const stamp=epoch;
+  const promise=(async()=>{
+   try{
+    const r=await fetch(ENDPOINT,{method:'POST',cache:'no-store',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action:'cover',category,video:Number(n)})});
+    if(!r.ok||!/^image\/jpeg(?:;|$)/i.test(r.headers.get('content-type')||''))return;
+    const blob=await r.blob();if(blob.size>262144||epoch!==stamp||mode==='guest')return;
+    covers.set(key,URL.createObjectURL(blob));
+   }catch{}finally{if(coverPending.get(key)===promise)coverPending.delete(key)}
+  })();
+  coverPending.set(key,promise);
+ }
+ if(coverPending.has(key))await coverPending.get(key);
+ if(img.isConnected&&covers.has(key)&&mode!=='guest'){img.src=covers.get(key);img.hidden=false}
+}
+function mountCovers(){
+ coverObserver?.disconnect();
+ const images=root.querySelectorAll('[data-cover]');
+ if(mode==='guest'||statusLoading||statusFailed)return;
+ if('IntersectionObserver' in window){coverObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){coverObserver.unobserve(e.target);loadCover(e.target)}},{rootMargin:'80px'});images.forEach(img=>coverObserver.observe(img))}
+ else images.forEach(loadCover);
+}
+function closeExpandedPlayer(){
+ const player=root.querySelector('.lc-player');
+ player?.classList.remove('lc-expanded');
+ if(player&&document.fullscreenElement===player&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+async function toggleFullscreen(){
+ const player=root.querySelector('.lc-player');if(!player||!playing)return;
+ if(document.fullscreenElement===player||player.classList.contains('lc-expanded')){closeExpandedPlayer();return}
+ if(player.requestFullscreen){try{await player.requestFullscreen();return}catch{}}
+ // Browser fallback: fill the viewport without opening a new URL or exposing a token.
+ player.classList.add('lc-expanded');
+}
 const linkTo=p=>p;
 const toast=(message)=>{const node=$('listening-toast');node.textContent=message;node.hidden=false;clearTimeout(timer);timer=setTimeout(()=>node.hidden=true,3200)};
 function shell(){
@@ -65,8 +108,8 @@ function heading(title,subtitle,kicker='LISTENING'){
  return `<p class="lc-kicker">STUDYING WITH YE KUN · ${kicker}</p><h1 class="lc-title">${title}</h1><p class="lc-sub">${subtitle}</p>`;
 }
 function row(c,item,i){
- const [title,time]=item,available=availableFor(c,i),complete=done.has(dataKey(c,i)),badge=available?(mode==='paid'?'<span class="lc-badge paid">MEMBER</span>':'<span class="lc-badge free">FREE</span>'):'<span class="lc-badge">LOCKED</span>';
- return `<a class="lc-row" data-lesson="${c}:${i}" href="${route}?category=${c}&amp;video=${i+1}" aria-label="${c} Video ${i+1} ${title} ${available?'available':'locked'}"><div class="lc-thumb">${icon(available?'play':'lock')}<span class="lc-duration">${time}</span></div><div class="lc-rowbody"><div class="lc-num">VIDEO ${String(i+1).padStart(2,'0')}</div><div class="lc-rowtitle" lang="ja">${title}</div><div class="lc-rowmeta"><span>2 Questions</span>${badge}</div></div><span class="lc-rowsignal ${complete?'done':''}">${icon(complete?'check':available?'right':'lock')}</span></a>`;
+ const [title,time]=item,available=availableFor(c,i),complete=done.has(dataKey(c,i)),badge=available?(['paid','admin'].includes(mode)?'<span class="lc-badge paid">'+(mode==='admin'?'ADMIN':'MEMBER')+'</span>':'<span class="lc-badge free">FREE</span>'):'<span class="lc-badge">LOCKED</span>';
+ return `<a class="lc-row" data-lesson="${c}:${i}" href="${route}?category=${c}&amp;video=${i+1}" aria-label="${c} Video ${i+1} ${title} ${available?'available':'locked'}"><div class="lc-thumb">${coverMarkup(c,i)}${icon(available?'play':'lock')}<span class="lc-duration">${time}</span></div><div class="lc-rowbody"><div class="lc-num">VIDEO ${String(i+1).padStart(2,'0')}</div><div class="lc-rowtitle" lang="ja">${title}</div><div class="lc-rowmeta"><span>2 Questions</span>${badge}</div></div><span class="lc-rowsignal ${complete?'done':''}">${icon(complete?'check':available?'right':'lock')}</span></a>`;
 }
 function center(){
  const summary=categorySummary(filter);
@@ -74,18 +117,18 @@ function center(){
  const count=items.filter((_,i)=>done.has(dataKey(c,i))).length;
  return `<section class="lc-section" data-category="${c}"><div class="lc-sectionhead"><h2>${icon(c.toLowerCase())} ${c}</h2><span>${count}/${items.length} · နမူနာ | ${totals[c]}</span></div><div class="lc-progress"><progress aria-label="${c} completion (sample)" value="${count}" max="${items.length}"></progress></div><div class="lc-rows">${items.map((it,i)=>row(c,it,i)).join('')}</div></section>`;
  }).join('');
- return `<a class="lc-back" href="${linkTo('/#study-hub')}">${icon('back')} လေ့လာရေး Hub</a>${heading('Listening Center','運送業（うんそうぎょう）အတွက် နားထောင်စွမ်းရည် လေ့ကျင့်ပါ။')}<section class="lc-hero">${icon('headphones','lc-hero-icon')}<div class="lc-hero-label">${icon('headphones')} LISTENING PRACTICE</div><h2>နားထောင်ပြီး<br>လေ့ကျင့်ကြမယ်</h2><p>${summary.label}</p><div class="lc-stats" aria-live="polite" aria-atomic="true"><div><strong>${summary.videos}</strong><small>VIDEOS</small></div><div><strong>${summary.questions}</strong><small>QUESTIONS</small></div><div><strong>${summary.duration}</strong><small>TOTAL TIME</small></div></div></section><section class="lc-access"><span class="lc-status-icon">${icon(mode==='paid'?'check':'lock')}</span><div class="lc-status-copy"><strong>${statusLoading?'စစ်ဆေးနေပါသည်…':statusFailed?'Access မရသေးပါ':modeInfo[mode][0]}</strong><p>${statusLoading?'Server မှ ကြည့်ခွင့် စစ်ဆေးနေပါသည်။':statusFailed?'ကြည့်ခွင့် စစ်ဆေးမှု မအောင်မြင်ပါ။ ပြန်စမ်းပါ။':modeInfo[mode][1]}</p></div><div class="lc-count">${allowed.size}/35</div></section>${statusFailed?'<button class="lc-mark" data-retry-access>ကြည့်ခွင့် ပြန်စစ်ရန်</button>':''}<div class="lc-filter-label">အမျိုးအစား ရွေးချယ်ပါ</div><nav class="lc-filters" aria-label="Listening categories">${['ALL','TRUCK','TAXI','BUS'].map(c=>`<button class="lc-filter" data-filter="${c}" aria-pressed="${filter===c}">${c==='ALL'?'အားလုံး':c}</button>`).join('')}</nav>${sections}`;
+ return `<a class="lc-back" href="${linkTo('/#study-hub')}">${icon('back')} လေ့လာရေး Hub</a>${heading('Listening Center','運送業（うんそうぎょう）အတွက် နားထောင်စွမ်းရည် လေ့ကျင့်ပါ။')}<section class="lc-hero">${icon('headphones','lc-hero-icon')}<div class="lc-hero-label">${icon('headphones')} LISTENING PRACTICE</div><h2>နားထောင်ပြီး<br>လေ့ကျင့်ကြမယ်</h2><p>${summary.label}</p><div class="lc-stats" aria-live="polite" aria-atomic="true"><div><strong>${summary.videos}</strong><small>VIDEOS</small></div><div><strong>${summary.questions}</strong><small>QUESTIONS</small></div><div><strong>${summary.duration}</strong><small>TOTAL TIME</small></div></div></section><section class="lc-access"><span class="lc-status-icon">${icon(['paid','admin'].includes(mode)?'check':'lock')}</span><div class="lc-status-copy"><strong>${statusLoading?'စစ်ဆေးနေပါသည်…':statusFailed?'Access မရသေးပါ':modeInfo[mode][0]}</strong><p>${statusLoading?'Server မှ ကြည့်ခွင့် စစ်ဆေးနေပါသည်။':statusFailed?'ကြည့်ခွင့် စစ်ဆေးမှု မအောင်မြင်ပါ။ ပြန်စမ်းပါ။':modeInfo[mode][1]}</p></div><div class="lc-count">${allowed.size}/35</div></section>${statusFailed?'<button class="lc-mark" data-retry-access>ကြည့်ခွင့် ပြန်စစ်ရန်</button>':''}<div class="lc-filter-label">အမျိုးအစား ရွေးချယ်ပါ</div><nav class="lc-filters" aria-label="Listening categories">${['ALL','TRUCK','TAXI','BUS'].map(c=>`<button class="lc-filter" data-filter="${c}" aria-pressed="${filter===c}">${c==='ALL'?'အားလုံး':c}</button>`).join('')}</nav>${sections}`;
 }
 function detail(){
  const [c,i]=selected,[title,time]=catalog[c][i],available=availableFor(c,i),p={TRUCK:'Q',TAXI:'T',BUS:'B'}[c],complete=done.has(dataKey(c,i));
- return `<div class="lc-detail"><a class="lc-back" href="${route}" data-list-back>${icon('back')} Listening Center</a><p class="lc-kicker">STUDYING WITH YE KUN · LISTENING · ${c}</p><h1 class="lc-title lc-detailtitle" lang="ja">${title}</h1><p class="lc-sub">${c} · VIDEO ${String(i+1).padStart(2,'0')} · 2 Questions</p><div class="lc-player" aria-label="Protected video player"><span class="lc-player-caption">${c} · VIDEO ${String(i+1).padStart(2,'0')}</span><button class="lc-player-center ${available?'':'lock'}" data-play aria-label="${available?'Play protected video':'Locked video'}">${icon(available?'play':'lock')}</button><span class="lc-player-time">${time}</span></div><p class="lc-headphone-note">🎧 နားကြပ်အသုံးပြု၍ နားထောင်ပါ</p><div class="lc-panel"><div class="lc-detailrow"><span>Category</span><strong>${c}</strong></div><div class="lc-detailrow"><span>မေးခွန်း</span><strong>${p}${i*2+1}–${p}${i*2+2} · 2 Questions</strong></div><div class="lc-detailrow"><span>ကြာချိန်</span><strong>${time}</strong></div><div class="lc-detailrow"><span>ကြည့်ရှုခွင့်</span><strong>${available?(mode==='paid'?'MEMBER':'FREE'):'🔒 LOCKED'}</strong></div></div><div class="lc-protection">${icon('lock')}<div><strong>Streaming Only · Protected</strong>Video နှင့် Audio Download Button ထည့်မထားပါ။</div></div><button class="lc-primary" data-play>${icon(available?'play':'lock')}${available?'စတင်နားထောင်ရန်':mode==='guest'?'အကောင့်ဝင်ရန်':'အဖွဲ့ဝင်အစီအစဉ် ကြည့်ရန်'}</button><div class="lc-prevnext"><button data-step="-1" ${i===0?'disabled':''}>${icon('back')} Prev</button><button data-step="1" ${i===catalog[c].length-1?'disabled':''}>Next ${icon('right')}</button></div>${available?`<button class="lc-mark" data-complete>${complete?'✓ လေ့လာပြီး (နမူနာ)':'လေ့လာပြီးအဖြစ် မှတ်ရန် (နမူနာ)'}</button>`:''}</div>`;
+ return `<div class="lc-detail"><a class="lc-back" href="${route}" data-list-back>${icon('back')} Listening Center</a><p class="lc-kicker">STUDYING WITH YE KUN · LISTENING · ${c}</p><h1 class="lc-title lc-detailtitle" lang="ja">${title}</h1><p class="lc-sub">${c} · VIDEO ${String(i+1).padStart(2,'0')} · 2 Questions</p><div class="lc-player" aria-label="Protected video player">${coverMarkup(c,i)}<span class="lc-player-caption">${c} · VIDEO ${String(i+1).padStart(2,'0')}</span><button class="lc-player-center ${available?'':'lock'}" data-play aria-label="${available?'Play protected video':'Locked video'}">${icon(available?'play':'lock')}</button></div><p class="lc-headphone-note">🎧 နားကြပ်အသုံးပြု၍ နားထောင်ပါ</p><div class="lc-panel"><div class="lc-detailrow"><span>Category</span><strong>${c}</strong></div><div class="lc-detailrow"><span>မေးခွန်း</span><strong>${p}${i*2+1}–${p}${i*2+2} · 2 Questions</strong></div><div class="lc-detailrow"><span>ကြာချိန်</span><strong>${time}</strong></div><div class="lc-detailrow"><span>ကြည့်ရှုခွင့်</span><strong>${available?(mode==='admin'?'ADMIN':mode==='paid'?'MEMBER':'FREE'):'🔒 LOCKED'}</strong></div></div><button class="lc-primary" data-play>${icon(available?'play':'lock')}${available?'စတင်နားထောင်ရန်':mode==='guest'?'အကောင့်ဝင်ရန်':'အဖွဲ့ဝင်အစီအစဉ် ကြည့်ရန်'}</button><div class="lc-prevnext"><button data-step="-1" ${i===0?'disabled':''}>${icon('back')} Prev</button><button data-step="1" ${i===catalog[c].length-1?'disabled':''}>Next ${icon('right')}</button></div>${available?`<button class="lc-mark" data-complete>${complete?'✓ လေ့လာပြီး (နမူနာ)':'လေ့လာပြီးအဖြစ် မှတ်ရန် (နမူနာ)'}</button>`:''}</div>`;
 }
 function fromURL(){
  const params=new URLSearchParams(location.search),c=params.get('category'),i=Number(params.get('video'))-1;
  return Object.hasOwn(catalog,c)&&Number.isInteger(i)&&i>=0&&i<catalog[c].length?[c,i]:null;
 }
 function render({scroll=true}={}){
- stopPlayback();selected=fromURL();root.innerHTML=selected?detail():center();
+ stopPlayback();selected=fromURL();root.innerHTML=selected?detail():center();mountCovers();
  if(scroll)window.scrollTo({top:0,behavior:'instant'});
 }
 function routeTo(c,i){
@@ -109,16 +152,17 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-step')){e.preventDefault();routeTo(selected[0],selected[1]+Number(t.dataset.step));return}
  if(t.hasAttribute('data-retry-access')){refreshAccess();return}
  if(t.hasAttribute('data-account-action')){location.assign(loginRoute());return}
+ if(t.hasAttribute('data-fullscreen')){toggleFullscreen();return}
  if(t.hasAttribute('data-play')){playVideo();return}
  if(t.hasAttribute('data-complete')){if(!selected||!availableFor(...selected))return;const k=dataKey(...selected);if(done.has(k))done.delete(k);else done.add(k);render({scroll:false});return}
  if(t.hasAttribute('data-listening-tile')){setMenu(false)}
 });
 $('menuBackdrop').addEventListener('click',()=>setMenu(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeExpandedPlayer();if(document.body.classList.contains('menu-open'))setMenu(false)}});
 document.addEventListener('input',e=>{if(e.target.id==='moreSearchInput'){let q=e.target.value.toLowerCase().trim();for(const t of document.querySelectorAll('.shortcuts [data-menu-search]'))t.hidden=!t.dataset.menuSearch.toLowerCase().includes(q)}});
 window.addEventListener('popstate',()=>{render();if(!selected)window.scrollTo({top:listY,behavior:'instant'})});
 function stopPlayback(){
- playEpoch++;clearTimeout(expiryTimer);expiryTimer=null;playerFrame?.remove();playerFrame=null;playing=false;playLoading=false;
+ closeExpandedPlayer();playEpoch++;clearTimeout(expiryTimer);expiryTimer=null;playerFrame?.remove();playerFrame=null;playing=false;playLoading=false;
 }
 async function requestAccess(action,params={}){
  const body={action,...params};
@@ -128,7 +172,7 @@ async function requestAccess(action,params={}){
  return data;
 }
 async function refreshAccess(){
- const n=++epoch;mode='guest';allowed.clear();statusLoading=true;statusFailed=false;menuAccount();render({scroll:false});
+ const n=++epoch;clearCovers();mode='guest';allowed.clear();statusLoading=true;statusFailed=false;menuAccount();render({scroll:false});
  try{
   const data=await requestAccess('status');
   if(n!==epoch)return;
@@ -154,14 +198,15 @@ async function playVideo(){
   const url=new URL(data.iframeUrl);
   if(url.protocol!=='https:'||!/^customer-[a-z0-9]+\.cloudflarestream\.com$/i.test(url.host)||url.username||url.password||!/^\/[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\/iframe$/.test(url.pathname)||url.search||url.hash||!Number.isFinite(data.expiresAt)||!Number.isFinite(data.leaseMs)||data.leaseMs<=0||data.leaseMs>180000)throw Error('invalid_playback');
   const player=root.querySelector('.lc-player');if(!player)throw Error('missing_player');
-  const frame=document.createElement('iframe');frame.title=c+' Listening Video '+(i+1);frame.src=url.href;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';player.replaceChildren(frame);playerFrame=frame;playing=true;
+  const frame=document.createElement('iframe');frame.title=c+' Listening Video '+(i+1);url.searchParams.set('controls','true');frame.src=url.href;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';player.replaceChildren(frame);playerFrame=frame;playing=true;
+  const full=document.createElement('button');full.type='button';full.className='lc-fullscreen';full.setAttribute('data-fullscreen','');full.setAttribute('aria-label','Full screen / Exit full screen');full.textContent='⛶ Full screen';player.append(full);
   root.querySelector('.lc-primary').textContent='🎧 ကြည့်ရှုနေပါသည်';
   toast('ကြည့်ခွင့် အတည်ပြုပြီးပါပြီ။');
   expiryTimer=setTimeout(()=>{if(n===playEpoch){stopPlayback();render({scroll:false});refreshAccess();toast('ကြည့်ရှုချိန်ကုန်ဆုံးပါပြီ။ ပြန်စမ်းနိုင်ပါသည်။')}},Math.max(0,data.leaseMs-1000));
  }catch(e){if(n===playEpoch){toast(e.message==='stream_config_missing'?'Stream ချိတ်ဆက်မှု မပြီးသေးပါ။':e.message==='access_required'?'ကြည့်ခွင့် သက်တမ်းကုန်ဆုံးပါပြီ။':'Video ဖွင့်မရသေးပါ။ ထပ်မံစမ်းပါ။');if(['access_required','login_required','access_expiring'].includes(e.message))refreshAccess()}}
  finally{if(n===playEpoch){playLoading=false;if(!playing)buttons.forEach(b=>b.disabled=false)}}
 }
-window.addEventListener('pagehide',stopPlayback);
+window.addEventListener('pagehide',()=>{stopPlayback();clearCovers()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshAccess()});
 window.addEventListener('yk-identity-ready',refreshAccess);window.addEventListener('yk-identity-callback',refreshAccess);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshAccess();else stopPlayback()});
 shell();render();setMenu(false);refreshAccess();

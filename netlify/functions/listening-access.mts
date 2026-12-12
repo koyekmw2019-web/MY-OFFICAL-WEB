@@ -13,7 +13,7 @@ export default async(req:Request,ctx:any)=>{
  return createHandler({
   siteId:MAIN.site,origin:MAIN.origin,
   authenticate:async()=>verifiedUser(req,ctx,{getUser}),
-  getEntitlement:async(user)=>mainEntitlement({getConnectionString,getDatabase,expectedFingerprint:env('LISTENING_PRODUCTION_DB_FINGERPRINT')},user),
+  getEntitlement:async(user)=>user.admin===true?{authenticated:true,admin:true}:mainEntitlement({getConnectionString,getDatabase,expectedFingerprint:env('LISTENING_PRODUCTION_DB_FINGERPRINT')},user),
   getEnv:env
  })(req,ctx);
 };
