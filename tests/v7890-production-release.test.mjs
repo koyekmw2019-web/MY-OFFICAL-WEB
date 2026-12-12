@@ -376,3 +376,15 @@ test('all generated app drawers use approved social links and the supplied MRYE 
  assert.equal(logo.subarray(0,4).toString(),'RIFF');
  assert.equal(logo.subarray(8,12).toString(),'WEBP');
 });
+
+test('Google Search favicon is a stable, crawlable copy of the existing YKOC icon',()=>{
+ const original=readFileSync('yk-192.png');
+ const icon=readFileSync('dist/favicon.png');
+ assert.deepEqual(icon,original);
+ assert.equal(icon.readUInt32BE(16),192);
+ assert.equal(icon.readUInt32BE(20),192);
+ const head=readFileSync('dist/index.html','utf8').split('</head>')[0];
+ assert.equal((head.match(/<link rel="icon" type="image\/png" sizes="192x192" href="\/favicon\.png"\/>/g)||[]).length,1);
+ assert.match(readFileSync('dist/robots.txt','utf8'),/User-agent: \*\s*Allow: \//);
+ assert.deepEqual(readFileSync('dist/yk-192.png'),original);
+});

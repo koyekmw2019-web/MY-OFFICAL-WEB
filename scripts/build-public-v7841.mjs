@@ -12,7 +12,7 @@ const preview=process.argv.includes('--preview-allow-missing-generated-bundle');
 const reads=p=>readFileSync(join(root,p),'utf8');
 const publicRoots=['index.html','video-class.html','login.html','dashboard.html','admin-dashboard.html',
   'student-dashboard.html','member-dashboard.html','dictionary-reports.html',
-  'manifest.webmanifest','robots.txt','sitemap.xml','service-worker.js','yk-192.png','yk-512.png'];
+  'manifest.webmanifest','robots.txt','sitemap.xml','service-worker.js','yk-192.png','yk-512.png','favicon.png'];
 const legacyAssets=new Set([
   'yk-dictionary-v768.js','yk-dictionary-v769.js','yk-dictionary-v770.js','yk-dictionary-v772.js',
   'yk-dictionary-v774.js','yk-dictionary-v778.js',
