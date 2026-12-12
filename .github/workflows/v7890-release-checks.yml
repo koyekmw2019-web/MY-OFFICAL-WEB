@@ -13,6 +13,7 @@ on:
       - 'assets/yk-ordinary-second-online.js'
       - 'tests/**'
       - 'package.json'
+      - 'features/listening/**'
   workflow_dispatch:
 jobs:
   verify:
@@ -69,6 +70,16 @@ jobs:
         env:
           YKOC_CONFIRMATION_CI: '1'
         run: node --experimental-strip-types --test tests/customer-email-approval.test.mjs
+      - name: Listening Practice tests and candidate overlay (no production access)
+        run: |
+          node --test features/listening/tests/*.test.mjs
+          npx esbuild netlify/functions/listening-access.mts --bundle --platform=node --format=esm --packages=external --outdir=/tmp/ykoc-listening-function-check
+          test ! -e dist/study/listening-center.html
+          candidate="$(mktemp -d)"
+          cp -a dist/. "$candidate/"
+          node features/listening/integration/apply-listening-ui.mjs --candidate "$candidate"
+          node features/listening/tests/check-generated-candidate.mjs dist "$candidate"
+          rm -rf "$candidate"
       - name: Static-source safety conditions
         run: |
           test ! -e dist/mock-second-license-qa.html
